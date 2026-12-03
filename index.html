@@ -1,0 +1,3112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Simple CRM</title>
+  <meta name="theme-color" content="#0F0F0F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root {
+      --main-teal: #6BAAAE;
+      --bg-light: #181818;
+      --bg-deep: #0F0F0F;
+      --card: #071A1D;
+      --panel-dark-teal: #0B2528;
+      --border-teal: #6BAAAE;
+      --btn-teal: #6BAAAE;
+      --input-bg: #050D0E;
+      --text-primary: #FFFFFF;
+      --text-secondary: #B8C7D1;
+      --progress-track: #020708;
+      --progress-fill: #6BAAAE;
+      --danger: #ff5c77;
+      --warning: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-light);
+      color: var(--text-primary);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    /* ================= LOCK SCREEN ================= */
+    .lock-screen {
+      width: 100%;
+      max-width: 420px;
+      min-height: calc(100dvh - 24px);
+      background: var(--bg-deep);
+      border: 1.5px solid var(--border-teal);
+      border-radius: 26px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      padding: 24px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .lock-screen.hidden {
+      display: none;
+    }
+
+    .lock-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--panel-dark-teal);
+      border: 1.5px solid var(--border-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .lock-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .lock-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      min-height: 20px;
+    }
+
+    .lock-switcher {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--progress-track);
+      border: 1px solid rgba(107, 170, 174, 0.4);
+      border-radius: 12px;
+      padding: 4px;
+      width: 100%;
+      max-width: 240px;
+      margin-bottom: 18px;
+    }
+
+    .lock-switcher.visible {
+      display: grid;
+    }
+
+    .switch-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .switch-tab.active {
+      background: var(--btn-teal);
+      color: var(--input-bg);
+      font-weight: 700;
+    }
+
+    .lock-error {
+      color: var(--danger);
+      font-size: 13px;
+      min-height: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* PIN Area */
+    .pin-area {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pin-area.hidden {
+      display: none;
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--border-teal);
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--main-teal);
+      border-color: var(--main-teal);
+      transform: scale(1.1);
+    }
+
+    .pin-dots.shake,
+    .pattern-pad.shake {
+      animation: shake 0.28s;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      width: 100%;
+      max-width: 264px;
+    }
+
+    .key-btn {
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid rgba(107, 170, 174, 0.45);
+      background: var(--card);
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s, transform 0.1s;
+    }
+
+    .key-btn:active {
+      background: var(--btn-teal);
+      color: var(--input-bg);
+      transform: scale(0.95);
+    }
+
+    .key-btn.action {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--panel-dark-teal);
+    }
+
+    /* Pattern Lock Area */
+    .pattern-area {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pattern-area.hidden {
+      display: none;
+    }
+
+    .pattern-pad {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      background: var(--card);
+      border: 1.5px solid rgba(107, 170, 174, 0.5);
+      border-radius: 22px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .pattern-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .pattern-line {
+      fill: none;
+      stroke: var(--main-teal);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pattern-pad.error .pattern-line {
+      stroke: var(--danger);
+    }
+
+    .p-node {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border-radius: 50%;
+      border: 2px solid rgba(107, 170, 174, 0.45);
+      background: var(--input-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.14s ease, border-color 0.14s;
+    }
+
+    .p-node::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--main-teal);
+      opacity: 0.65;
+      transition: opacity 0.14s, transform 0.14s;
+    }
+
+    .p-node.active {
+      border-color: var(--main-teal);
+      background: var(--panel-dark-teal);
+      transform: scale(1.12);
+    }
+
+    .p-node.active::after {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    .pattern-pad.error .p-node.active {
+      border-color: var(--danger);
+    }
+
+    .pattern-pad.error .p-node.active::after {
+      background: var(--danger);
+    }
+
+    .lock-footer {
+      margin-top: 20px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .text-link {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .text-link.danger {
+      color: #ff8ea1;
+    }
+
+    /* ================= MAIN APP SHELL ================= */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      min-height: calc(100dvh - 24px);
+      background: var(--bg-deep);
+      border: 1.5px solid var(--border-teal);
+      border-radius: 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .app-shell.unlocked {
+      display: flex;
+    }
+
+    header {
+      padding: 18px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      background: var(--main-teal);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .e2ee-tag {
+      font-size: 10.5px;
+      color: var(--main-teal);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding-left: 20px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .outline-btn {
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+      border: 1px solid var(--border-teal);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .outline-btn:active {
+      background: var(--card);
+    }
+
+    .install-btn {
+      background: var(--btn-teal);
+      color: var(--input-bg);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 6px 18px 14px;
+    }
+
+    .tab-btn {
+      padding: 13px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(107, 170, 174, 0.55);
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-teal);
+      border-color: var(--border-teal);
+      color: var(--input-bg);
+      font-weight: 700;
+    }
+
+    main {
+      flex: 1;
+      padding: 0 18px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Extra bottom space only on Customers List so FAB doesn't cover last card */
+    #viewList {
+      padding-bottom: 84px;
+    }
+
+    /* Step-by-Step Card */
+    .wizard-card {
+      background: var(--card);
+      border: 1.5px solid var(--border-teal);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .wizard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .step-counter {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--main-teal);
+    }
+
+    .cancel-edit {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--progress-track);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(107, 170, 174, 0.25);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--progress-fill);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      background: var(--panel-dark-teal);
+      border: 1px solid rgba(107, 170, 174, 0.45);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pill strong {
+      color: var(--text-primary);
+    }
+
+    .step-panel {
+      display: none;
+      animation: stepIn 0.22s ease;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .step-label {
+      display: block;
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .step-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-teal);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 17px;
+      outline: none;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .step-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .step-input:focus {
+      box-shadow: 0 0 0 3px rgba(107, 170, 174, 0.25);
+    }
+
+    .step-input.error {
+      border-color: var(--danger);
+      animation: shake 0.25s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .wizard-actions {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-back {
+      padding: 14px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-teal);
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-back:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-tick {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: none;
+      background: var(--btn-teal);
+      color: var(--input-bg);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-tick:active {
+      opacity: 0.88;
+      transform: scale(0.98);
+    }
+
+    /* Customers List View */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid rgba(107, 170, 174, 0.4);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .stat-card.active {
+      border-color: var(--border-teal);
+      background: var(--panel-dark-teal);
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-teal);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .search-box::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .bulk-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--panel-dark-teal);
+      border: 1px solid rgba(107, 170, 174, 0.45);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+
+    .bulk-bar.visible {
+      display: flex;
+    }
+
+    .bulk-left,
+    .bulk-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bulk-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-teal);
+      background: var(--card);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .bulk-btn.primary {
+      background: var(--btn-teal);
+      color: var(--input-bg);
+      font-weight: 700;
+    }
+
+    .bulk-btn.danger {
+      background: rgba(255, 92, 119, 0.2);
+      border-color: var(--danger);
+      color: #ffb3c0;
+    }
+
+    .bulk-btn.danger:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .bulk-btn.cancel {
+      background: transparent;
+      border-color: rgba(184, 199, 209, 0.35);
+      color: var(--text-secondary);
+    }
+
+    .customer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .customer-card {
+      background: var(--card);
+      border: 1px solid rgba(107, 170, 174, 0.5);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .customer-card.selecting {
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .customer-card.selected {
+      border-color: var(--border-teal);
+      background: var(--panel-dark-teal);
+    }
+
+    .select-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-teal);
+      background: var(--input-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--input-bg);
+    }
+
+    .customer-card.selected .select-check {
+      background: var(--btn-teal);
+      border-color: var(--btn-teal);
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .c-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .date-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .date-badge.today {
+      background: var(--warning);
+      color: var(--input-bg);
+    }
+
+    .date-badge.past {
+      background: rgba(255, 92, 119, 0.2);
+      color: #ff99ab;
+      border: 1px solid rgba(255, 92, 119, 0.45);
+    }
+
+    .date-badge.upcoming {
+      background: var(--panel-dark-teal);
+      color: var(--main-teal);
+      border: 1px solid var(--border-teal);
+    }
+
+    .c-phone {
+      font-size: 14px;
+      color: var(--main-teal);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .c-purpose {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .act-btn {
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .act-call {
+      background: var(--btn-teal);
+      color: var(--input-bg);
+    }
+
+    .act-wa {
+      background: var(--panel-dark-teal);
+      border-color: var(--border-teal);
+    }
+
+    .act-edit {
+      background: var(--input-bg);
+      border-color: rgba(107, 170, 174, 0.45);
+    }
+
+    .act-del {
+      background: rgba(255, 92, 119, 0.18);
+      border-color: rgba(255, 92, 119, 0.45);
+      color: #ffb3c0;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 40px 16px;
+      font-size: 14px;
+    }
+
+    /* ================= CENTER QUICK-ADD (+) BUTTON (CUSTOMERS LIST ONLY) ================= */
+    .center-fab {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--btn-teal);
+      color: var(--input-bg);
+      border: 3px solid var(--bg-deep);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(107, 170, 174, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 40;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .center-fab.visible {
+      display: flex;
+      animation: popIn 0.18s ease;
+    }
+
+    .center-fab:active {
+      transform: translateX(-50%) scale(0.92);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--border-teal);
+    }
+
+    /* ================= MODALS & CUSTOM POPUPS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 7, 8, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1.5px solid var(--border-teal);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 360px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      max-height: 90dvh;
+      overflow-y: auto;
+      animation: popIn 0.18s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    /* Custom Delete / Confirm Popup */
+    .confirm-modal {
+      text-align: center;
+      max-width: 330px;
+      padding: 22px 18px 18px;
+    }
+
+    .confirm-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: rgba(255, 92, 119, 0.16);
+      border: 1.5px solid rgba(255, 92, 119, 0.55);
+    }
+
+    .confirm-icon.teal {
+      background: var(--panel-dark-teal);
+      border-color: var(--border-teal);
+    }
+
+    .confirm-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .confirm-msg {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .c-btn {
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .c-btn-cancel {
+      background: var(--input-bg);
+      border-color: rgba(184, 199, 209, 0.35);
+      color: var(--text-secondary);
+    }
+
+    .c-btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .c-btn-teal {
+      background: var(--btn-teal);
+      color: var(--input-bg);
+    }
+
+    /* Passcode Modal Input */
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-teal);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .modal-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .sec-section {
+      background: var(--input-bg);
+      border: 1px solid rgba(107, 170, 174, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .e2ee-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(107, 170, 174, 0.2);
+    }
+
+    .e2ee-note strong {
+      color: var(--main-teal);
+    }
+
+    .sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .sec-row + .sec-row {
+      border-top: 1px solid rgba(107, 170, 174, 0.2);
+    }
+
+    .sec-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sec-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sec-change {
+      background: transparent;
+      border: none;
+      color: var(--main-teal);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+      display: none;
+    }
+
+    .sec-change.visible {
+      display: inline-block;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--panel-dark-teal);
+      border: 1px solid rgba(107, 170, 174, 0.5);
+      border-radius: 99px;
+      transition: 0.22s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: var(--text-secondary);
+      border-radius: 50%;
+      transition: 0.22s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--btn-teal);
+      border-color: var(--border-teal);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+      background: var(--input-bg);
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-teal);
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .modal-btn.highlight {
+      background: var(--btn-teal);
+      color: var(--input-bg);
+      font-weight: 700;
+    }
+
+    .modal-btn:active {
+      opacity: 0.85;
+    }
+
+    .modal-btn.close {
+      background: var(--input-bg);
+      border: 1px solid rgba(184, 199, 209, 0.3);
+      color: var(--text-secondary);
+      margin-top: 4px;
+      margin-bottom: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 96px;
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--btn-teal);
+      color: var(--input-bg);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 99px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOCK SCREEN (PIN & PATTERN) ================= -->
+  <section id="lockScreen" class="lock-screen hidden">
+    <div class="lock-badge">🔒</div>
+    <h2 id="lockTitle" class="lock-title">Simple CRM Locked</h2>
+    <p id="lockSub" class="lock-sub">Unlock to view encrypted records</p>
+
+    <div id="lockSwitcher" class="lock-switcher">
+      <button id="switchPinBtn" class="switch-tab active" type="button">PIN Lock</button>
+      <button id="switchPatBtn" class="switch-tab" type="button">Pattern Lock</button>
+    </div>
+
+    <div id="lockError" class="lock-error"></div>
+
+    <!-- PIN PAD -->
+    <div id="pinArea" class="pin-area">
+      <div id="pinDots" class="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div class="keypad">
+        <button class="key-btn" data-key="1">1</button>
+        <button class="key-btn" data-key="2">2</button>
+        <button class="key-btn" data-key="3">3</button>
+        <button class="key-btn" data-key="4">4</button>
+        <button class="key-btn" data-key="5">5</button>
+        <button class="key-btn" data-key="6">6</button>
+        <button class="key-btn" data-key="7">7</button>
+        <button class="key-btn" data-key="8">8</button>
+        <button class="key-btn" data-key="9">9</button>
+        <button class="key-btn action" data-key="clear">Clear</button>
+        <button class="key-btn" data-key="0">0</button>
+        <button class="key-btn action" data-key="back">⌫</button>
+      </div>
+    </div>
+
+    <!-- PATTERN PAD -->
+    <div id="patternArea" class="pattern-area hidden">
+      <div id="patternPad" class="pattern-pad">
+        <svg id="patternSvg" class="pattern-svg" viewBox="0 0 250 250">
+          <polyline id="patternLine" class="pattern-line" points=""></polyline>
+        </svg>
+        <div class="p-node" data-idx="0" style="left:45px; top:45px;"></div>
+        <div class="p-node" data-idx="1" style="left:125px; top:45px;"></div>
+        <div class="p-node" data-idx="2" style="left:205px; top:45px;"></div>
+        <div class="p-node" data-idx="3" style="left:45px; top:125px;"></div>
+        <div class="p-node" data-idx="4" style="left:125px; top:125px;"></div>
+        <div class="p-node" data-idx="5" style="left:205px; top:125px;"></div>
+        <div class="p-node" data-idx="6" style="left:45px; top:205px;"></div>
+        <div class="p-node" data-idx="7" style="left:125px; top:205px;"></div>
+        <div class="p-node" data-idx="8" style="left:205px; top:205px;"></div>
+      </div>
+    </div>
+
+    <div class="lock-footer">
+      <button id="cancelLockSetupBtn" class="text-link" style="display:none;">Cancel</button>
+      <button id="resetAppBtn" class="text-link danger" style="display:none;">Forgot Lock? Reset App</button>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP ================= -->
+  <div id="appShell" class="app-shell">
+    <header>
+      <div class="brand-wrap">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>Simple CRM</span>
+        </div>
+        <span class="e2ee-tag">🔒 AES-256 End-to-End Encrypted</span>
+      </div>
+      <div class="header-actions">
+        <button id="installBtn" class="install-btn">Install</button>
+        <button id="lockNowBtn" class="outline-btn" title="Lock / Security">🔓</button>
+        <button id="dataBtn" class="outline-btn">Menu</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button id="tabAdd" class="tab-btn active">+ New Entry</button>
+      <button id="tabList" class="tab-btn">Customers (<span id="countBadge">0</span>)</button>
+    </div>
+
+    <main>
+      <!-- STEP-BY-STEP WIZARD VIEW -->
+      <section id="viewAdd" class="view active">
+        <div class="wizard-card">
+          <div class="wizard-top">
+            <span id="stepCounter" class="step-counter">STEP 1 OF 4</span>
+            <button id="cancelEditBtn" class="cancel-edit">Cancel Edit</button>
+          </div>
+
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="summaryPills" class="summary-pills"></div>
+
+          <div class="step-panel active" data-step="1">
+            <label class="step-label" for="inputName">Customer Name</label>
+            <input id="inputName" class="step-input" type="text" placeholder="Enter customer name" autocomplete="off">
+          </div>
+
+          <div class="step-panel" data-step="2">
+            <label class="step-label" for="inputMobile">Mobile Number</label>
+            <input id="inputMobile" class="step-input" type="tel" inputmode="numeric" placeholder="Enter 10-digit mobile number" autocomplete="off">
+          </div>
+
+          <div class="step-panel" data-step="3">
+            <label class="step-label" for="inputPurpose">Purpose</label>
+            <input id="inputPurpose" class="step-input" type="text" placeholder="Enter purpose / requirement" autocomplete="off">
+          </div>
+
+          <div class="step-panel" data-step="4">
+            <label class="step-label" for="inputDate">Purpose Date</label>
+            <input id="inputDate" class="step-input" type="date">
+          </div>
+
+          <div id="errorMsg" class="error-msg"></div>
+
+          <div class="wizard-actions">
+            <button id="backBtn" class="btn-back" disabled>← Back</button>
+            <button id="tickBtn" class="btn-tick">✓ Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS LIST VIEW -->
+      <section id="viewList" class="view">
+        <div class="stats-row">
+          <div class="stat-card active" data-filter="all">
+            <div id="statAll" class="stat-num">0</div>
+            <div class="stat-lbl">All</div>
+          </div>
+          <div class="stat-card" data-filter="today">
+            <div id="statToday" class="stat-num">0</div>
+            <div class="stat-lbl">Today</div>
+          </div>
+          <div class="stat-card" data-filter="upcoming">
+            <div id="statUpcoming" class="stat-num">0</div>
+            <div class="stat-lbl">Upcoming</div>
+          </div>
+        </div>
+
+        <input id="searchInput" class="search-box" type="search" placeholder="Search name, mobile, or purpose...">
+
+        <div id="bulkBar" class="bulk-bar">
+          <div class="bulk-left">
+            <button id="selectToggleBtn" class="bulk-btn">Select</button>
+            <button id="selectAllBtn" class="bulk-btn primary">Select All</button>
+          </div>
+          <div class="bulk-right">
+            <button id="deleteSelectedBtn" class="bulk-btn danger" style="display:none;" disabled>Delete (0)</button>
+            <button id="cancelSelectBtn" class="bulk-btn cancel" style="display:none;">Cancel</button>
+          </div>
+        </div>
+
+        <div id="customerList" class="customer-list"></div>
+      </section>
+    </main>
+
+    <!-- CENTER QUICK-ADD (+) BUTTON — VISIBLE ONLY IN CUSTOMERS LIST -->
+    <button id="quickAddFab" class="center-fab" type="button" aria-label="Add Customer" title="Add Customer">+</button>
+  </div>
+
+  <!-- ================= MENU & SECURITY MODAL ================= -->
+  <div id="dataModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Privacy &amp; App Lock</h3>
+
+      <div class="sec-section">
+        <div class="e2ee-note">
+          <strong>🔒 Always-On AES-256 Encryption:</strong> Every customer record is individually encrypted on this device. No data is ever sent to any server.
+        </div>
+
+        <div class="sec-row">
+          <div class="sec-info">
+            <span class="sec-title">4-Digit PIN Lock</span>
+            <button id="changePinBtn" class="sec-change" type="button">Change PIN</button>
+          </div>
+          <label class="switch">
+            <input id="pinToggle" type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="sec-row">
+          <div class="sec-info">
+            <span class="sec-title">Pattern Lock</span>
+            <button id="changePatternBtn" class="sec-change" type="button">Change Pattern</button>
+          </div>
+          <label class="switch">
+            <input id="patternToggle" type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <h3>Encrypted Backup &amp; Export</h3>
+      <button id="exportEncBtn" class="modal-btn highlight">🔒 Download Encrypted Backup (.crmenc)</button>
+      <button id="importBackupBtn" class="modal-btn">Restore Backup (.crmenc / .json)</button>
+      <button id="exportCsvBtn" class="modal-btn">Download CSV (Excel)</button>
+      <input id="importFile" type="file" accept=".crmenc,.json" style="display:none">
+      <button id="closeModalBtn" class="modal-btn close">Close</button>
+    </div>
+  </div>
+
+  <!-- ================= CUSTOM INSTANT DELETE / CONFIRM POPUP ================= -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal confirm-modal">
+      <div id="confirmIcon" class="confirm-icon">🗑️</div>
+      <div id="confirmTitle" class="confirm-title">Delete Customer?</div>
+      <div id="confirmMsg" class="confirm-msg">This action cannot be undone.</div>
+      <div class="confirm-actions">
+        <button id="confirmCancelBtn" class="c-btn c-btn-cancel" type="button">Cancel</button>
+        <button id="confirmOkBtn" class="c-btn c-btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PASSCODE MODAL FOR ENCRYPTED BACKUP ================= -->
+  <div id="passcodeModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="passcodeTitle">Backup Passcode</h3>
+      <p id="passcodeSub" style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">
+        Enter a secret passcode to encrypt this backup file.
+      </p>
+      <input id="passcodeInput" class="modal-input" type="password" placeholder="Enter passcode (min 4 chars)" autocomplete="off">
+      <div id="passcodeErr" style="color:var(--danger); font-size:12.5px; min-height:18px; margin-bottom:10px;"></div>
+      <div class="confirm-actions">
+        <button id="passcodeCancelBtn" class="c-btn c-btn-cancel" type="button">Cancel</button>
+        <button id="passcodeOkBtn" class="c-btn c-btn-teal" type="button">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Saved ✓</div>
+
+  <script>
+    // Storage Keys
+    const LEGACY_PLAIN_KEY = "simple_crm_wizard_v1";
+    const LEGACY_ENC_V1_KEY = "simple_crm_encrypted_v1";
+    const LEGACY_PLAIN_V2_KEY = "simple_crm_plain_v2";
+    const LEGACY_SECURE_V2_KEY = "simple_crm_secure_v2";
+    const SEC_CONFIG_KEY = "simple_crm_security_v2";
+    const E2EE_RECORDS_KEY = "simple_crm_e2ee_v3";
+
+    // IndexedDB for device-bound non-extractable AES-256 key (when screen lock is OFF)
+    const IDB_NAME = "simple_crm_vault_db";
+    const IDB_STORE = "keys";
+    const IDB_DEVICE_KEY_ID = "device_e2ee_key";
+
+    // App State
+    let secConfig = loadSecConfig();
+    let masterKeyBytes = null;     // 32-byte key in RAM when PIN/Pattern Lock is ON & unlocked
+    let deviceCryptoKey = null;    // Non-extractable CryptoKey when Lock is OFF
+    let customers = [];
+    let isUnlocked = false;
+
+    let currentStep = 1;
+    let editingId = null;
+    let activeFilter = "all";
+    let selectMode = false;
+    let selectedIds = new Set();
+
+    let lockMode = "unlock";
+    let pinBuffer = "";
+    let tempSecret = "";
+    let isBusy = false;
+    let hiddenAt = null;
+
+    // Elements
+    const lockScreen = document.getElementById("lockScreen");
+    const appShell = document.getElementById("appShell");
+    const lockTitle = document.getElementById("lockTitle");
+    const lockSub = document.getElementById("lockSub");
+    const lockError = document.getElementById("lockError");
+    const lockSwitcher = document.getElementById("lockSwitcher");
+    const switchPinBtn = document.getElementById("switchPinBtn");
+    const switchPatBtn = document.getElementById("switchPatBtn");
+    const pinArea = document.getElementById("pinArea");
+    const patternArea = document.getElementById("patternArea");
+    const pinDotsWrap = document.getElementById("pinDots");
+    const pinDots = document.querySelectorAll(".pin-dot");
+    const resetAppBtn = document.getElementById("resetAppBtn");
+    const cancelLockSetupBtn = document.getElementById("cancelLockSetupBtn");
+
+    // Pattern Elements
+    const patternPad = document.getElementById("patternPad");
+    const patternLine = document.getElementById("patternLine");
+    const pNodes = Array.from(document.querySelectorAll(".p-node"));
+    const DOT_COORDS = [
+      { x: 45, y: 45 },  { x: 125, y: 45 },  { x: 205, y: 45 },
+      { x: 45, y: 125 }, { x: 125, y: 125 }, { x: 205, y: 125 },
+      { x: 45, y: 205 }, { x: 125, y: 205 }, { x: 205, y: 205 }
+    ];
+    const SKIP_MAP = {
+      "0-2": 1, "2-0": 1, "0-6": 3, "6-0": 3, "0-8": 4, "8-0": 4,
+      "1-7": 4, "7-1": 4, "2-6": 4, "6-2": 4, "2-8": 5, "8-2": 5,
+      "3-5": 4, "5-3": 4, "6-8": 7, "8-6": 7
+    };
+    let isDrawingPattern = false;
+    let currentPattern = [];
+
+    // Main UI Elements
+    const lockNowBtn = document.getElementById("lockNowBtn");
+    const quickAddFab = document.getElementById("quickAddFab");
+    const tabAdd = document.getElementById("tabAdd");
+    const tabList = document.getElementById("tabList");
+    const viewAdd = document.getElementById("viewAdd");
+    const viewList = document.getElementById("viewList");
+    const countBadge = document.getElementById("countBadge");
+    const stepPanels = document.querySelectorAll(".step-panel");
+    const stepCounter = document.getElementById("stepCounter");
+    const progressFill = document.getElementById("progressFill");
+    const summaryPills = document.getElementById("summaryPills");
+    const errorMsg = document.getElementById("errorMsg");
+    const backBtn = document.getElementById("backBtn");
+    const tickBtn = document.getElementById("tickBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    const inputs = {
+      1: document.getElementById("inputName"),
+      2: document.getElementById("inputMobile"),
+      3: document.getElementById("inputPurpose"),
+      4: document.getElementById("inputDate")
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const customerList = document.getElementById("customerList");
+    const statAll = document.getElementById("statAll");
+    const statToday = document.getElementById("statToday");
+    const statUpcoming = document.getElementById("statUpcoming");
+    const toastEl = document.getElementById("toast");
+
+    const bulkBar = document.getElementById("bulkBar");
+    const selectToggleBtn = document.getElementById("selectToggleBtn");
+    const selectAllBtn = document.getElementById("selectAllBtn");
+    const deleteSelectedBtn = document.getElementById("deleteSelectedBtn");
+    const cancelSelectBtn = document.getElementById("cancelSelectBtn");
+
+    const dataModal = document.getElementById("dataModal");
+    const pinToggle = document.getElementById("pinToggle");
+    const patternToggle = document.getElementById("patternToggle");
+    const changePinBtn = document.getElementById("changePinBtn");
+    const changePatternBtn = document.getElementById("changePatternBtn");
+
+    // Custom Confirm Modal Elements
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmIcon = document.getElementById("confirmIcon");
+    const confirmTitle = document.getElementById("confirmTitle");
+    const confirmMsg = document.getElementById("confirmMsg");
+    const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+    const confirmOkBtn = document.getElementById("confirmOkBtn");
+    let confirmCallback = null;
+
+    // Passcode Modal Elements
+    const passcodeModal = document.getElementById("passcodeModal");
+    const passcodeTitle = document.getElementById("passcodeTitle");
+    const passcodeSub = document.getElementById("passcodeSub");
+    const passcodeInput = document.getElementById("passcodeInput");
+    const passcodeErr = document.getElementById("passcodeErr");
+    const passcodeCancelBtn = document.getElementById("passcodeCancelBtn");
+    const passcodeOkBtn = document.getElementById("passcodeOkBtn");
+    let passcodeCallback = null;
+
+    /* ================= CUSTOM POPUPS ================= */
+    function openConfirmPopup({ icon = "🗑️", title, message, okText = "Delete", danger = true, onConfirm }) {
+      confirmIcon.textContent = icon;
+      confirmIcon.className = danger ? "confirm-icon" : "confirm-icon teal";
+      confirmTitle.textContent = title;
+      confirmMsg.textContent = message;
+      confirmOkBtn.textContent = okText;
+      confirmOkBtn.className = danger ? "c-btn c-btn-danger" : "c-btn c-btn-teal";
+      confirmCallback = onConfirm;
+      confirmModal.classList.add("open");
+    }
+
+    function closeConfirmPopup() {
+      confirmModal.classList.remove("open");
+      confirmCallback = null;
+    }
+
+    confirmCancelBtn.addEventListener("click", closeConfirmPopup);
+    confirmModal.addEventListener("click", (e) => {
+      if (e.target === confirmModal) closeConfirmPopup();
+    });
+    confirmOkBtn.addEventListener("click", async () => {
+      const cb = confirmCallback;
+      closeConfirmPopup();
+      if (cb) await cb();
+    });
+
+    function openPasscodePopup({ title, subtitle, okText = "Continue", onSubmit }) {
+      passcodeTitle.textContent = title;
+      passcodeSub.textContent = subtitle;
+      passcodeOkBtn.textContent = okText;
+      passcodeInput.value = "";
+      passcodeErr.textContent = "";
+      passcodeCallback = onSubmit;
+      passcodeModal.classList.add("open");
+      setTimeout(() => passcodeInput.focus(), 50);
+    }
+
+    function closePasscodePopup() {
+      passcodeModal.classList.remove("open");
+      passcodeCallback = null;
+    }
+
+    passcodeCancelBtn.addEventListener("click", closePasscodePopup);
+    passcodeModal.addEventListener("click", (e) => {
+      if (e.target === passcodeModal) closePasscodePopup();
+    });
+
+    async function submitPasscode() {
+      const val = passcodeInput.value.trim();
+      if (val.length < 4) {
+        passcodeErr.textContent = "Enter at least 4 characters.";
+        passcodeInput.focus();
+        return;
+      }
+      if (passcodeCallback) {
+        const ok = await passcodeCallback(val);
+        if (ok !== false) closePasscodePopup();
+      }
+    }
+
+    passcodeOkBtn.addEventListener("click", submitPasscode);
+    passcodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitPasscode();
+      }
+    });
+
+    /* ================= INDEXEDDB DEVICE KEY VAULT ================= */
+    function openKeyDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("No IDB"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+            req.result.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getOrCreateDeviceKey() {
+      if (!hasWebCrypto) return null;
+      if (deviceCryptoKey) return deviceCryptoKey;
+      try {
+        const db = await openKeyDB();
+        const existing = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(IDB_DEVICE_KEY_ID);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        if (existing) {
+          deviceCryptoKey = existing;
+          return existing;
+        }
+        // Generate a non-extractable AES-256-GCM key bound to this device
+        const newKey = await crypto.subtle.generateKey(
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const req = tx.objectStore(IDB_STORE).put(newKey, IDB_DEVICE_KEY_ID);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+        deviceCryptoKey = newKey;
+        return newKey;
+      } catch {
+        return null;
+      }
+    }
+
+    async function clearDeviceKey() {
+      deviceCryptoKey = null;
+      try {
+        const db = await openKeyDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).delete(IDB_DEVICE_KEY_ID);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch {}
+    }
+
+    /* ================= SECURITY CONFIG ================= */
+    function loadSecConfig() {
+      try {
+        const raw = localStorage.getItem(SEC_CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return {
+        pinEnabled: false,
+        patternEnabled: false,
+        pinWrapped: null,
+        patternWrapped: null,
+        preferred: "pin"
+      };
+    }
+
+    function saveSecConfig() {
+      localStorage.setItem(SEC_CONFIG_KEY, JSON.stringify(secConfig));
+      syncSecurityUI();
+    }
+
+    function anyLockEnabled() {
+      return !!(secConfig.pinEnabled || secConfig.patternEnabled);
+    }
+
+    function syncSecurityUI() {
+      pinToggle.checked = !!secConfig.pinEnabled;
+      patternToggle.checked = !!secConfig.patternEnabled;
+      changePinBtn.classList.toggle("visible", !!secConfig.pinEnabled);
+      changePatternBtn.classList.toggle("visible", !!secConfig.patternEnabled);
+      lockNowBtn.textContent = anyLockEnabled() ? "🔒" : "🔓";
+      lockNowBtn.title = anyLockEnabled() ? "Lock Now" : "Turn On App Lock";
+    }
+
+    /* ================= END-TO-END CRYPTO ENGINE (AES-256-GCM) ================= */
+    const hasWebCrypto = !!(window.crypto && window.crypto.subtle);
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    function bytesToB64(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function generateMasterKeyBytes() {
+      const arr = new Uint8Array(32);
+      if (window.crypto && window.crypto.getRandomValues) {
+        crypto.getRandomValues(arr);
+      } else {
+        for (let i = 0; i < 32; i++) arr[i] = Math.floor(Math.random() * 256);
+      }
+      return arr;
+    }
+
+    async function deriveKeyFromSecret(secret, saltBytes, iterations = 150000) {
+      const baseKey = await crypto.subtle.importKey(
+        "raw", enc.encode(secret), "PBKDF2", false, ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function wrapMasterKey(mkBytes, secret) {
+      const payload = "MK_OK:" + bytesToB64(mkBytes);
+      const plainBytes = enc.encode(payload);
+      if (hasWebCrypto) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveKeyFromSecret(secret, salt, 150000);
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plainBytes);
+        return JSON.stringify({
+          m: "aes",
+          it: 150000,
+          s: bytesToB64(salt),
+          i: bytesToB64(iv),
+          c: bytesToB64(new Uint8Array(ct))
+        });
+      }
+      const keyBytes = enc.encode(secret + "_crm_mk_v2");
+      const out = new Uint8Array(plainBytes.length);
+      for (let i = 0; i < plainBytes.length; i++) out[i] = plainBytes[i] ^ keyBytes[i % keyBytes.length];
+      return JSON.stringify({ m: "xor", c: bytesToB64(out) });
+    }
+
+    async function unwrapMasterKey(wrappedStr, secret) {
+      const pkg = JSON.parse(wrappedStr);
+      let text = "";
+      if (pkg.m === "aes") {
+        const iters = pkg.it || 100000;
+        const key = await deriveKeyFromSecret(secret, b64ToBytes(pkg.s), iters);
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(pkg.i) },
+          key,
+          b64ToBytes(pkg.c)
+        );
+        text = dec.decode(plainBuf);
+      } else {
+        const ct = b64ToBytes(pkg.c);
+        const keyBytes = enc.encode(secret + "_crm_mk_v2");
+        const out = new Uint8Array(ct.length);
+        for (let i = 0; i < ct.length; i++) out[i] = ct[i] ^ keyBytes[i % keyBytes.length];
+        text = dec.decode(out);
+      }
+      if (!text.startsWith("MK_OK:")) throw new Error("Wrong secret");
+      return b64ToBytes(text.slice("MK_OK:".length));
+    }
+
+    async function getActiveAesCryptoKey() {
+      if (anyLockEnabled() && masterKeyBytes) {
+        if (!hasWebCrypto) return null;
+        return crypto.subtle.importKey("raw", masterKeyBytes, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+      }
+      return getOrCreateDeviceKey();
+    }
+
+    // Encrypt EVERY SINGLE customer record individually with its own random IV
+    async function encryptSingleRecord(record, aesKey) {
+      const plainBytes = enc.encode(JSON.stringify(record));
+      if (hasWebCrypto && aesKey) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, plainBytes);
+        return { v: 3, m: "aes", i: bytesToB64(iv), c: bytesToB64(new Uint8Array(ct)) };
+      }
+      const fallbackKey = masterKeyBytes || enc.encode("crm_local_fallback_key");
+      const out = new Uint8Array(plainBytes.length);
+      for (let i = 0; i < plainBytes.length; i++) out[i] = plainBytes[i] ^ fallbackKey[i % fallbackKey.length];
+      return { v: 3, m: "xor", c: bytesToB64(out) };
+    }
+
+    async function decryptSingleRecord(envelope, aesKey) {
+      if (envelope.m === "aes" && hasWebCrypto && aesKey) {
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(envelope.i) },
+          aesKey,
+          b64ToBytes(envelope.c)
+        );
+        return JSON.parse(dec.decode(plainBuf));
+      }
+      if (envelope.m === "xor") {
+        const fallbackKey = masterKeyBytes || enc.encode("crm_local_fallback_key");
+        const ct = b64ToBytes(envelope.c);
+        const out = new Uint8Array(ct.length);
+        for (let i = 0; i < ct.length; i++) out[i] = ct[i] ^ fallbackKey[i % fallbackKey.length];
+        return JSON.parse(dec.decode(out));
+      }
+      throw new Error("Decryption failed");
+    }
+
+    async function persistCustomers() {
+      updateCounts();
+      const aesKey = await getActiveAesCryptoKey();
+      const encryptedList = [];
+      for (const c of customers) {
+        encryptedList.push(await encryptSingleRecord(c, aesKey));
+      }
+      localStorage.setItem(E2EE_RECORDS_KEY, JSON.stringify(encryptedList));
+      // Purge any legacy unencrypted or old-format keys
+      localStorage.removeItem(LEGACY_PLAIN_KEY);
+      localStorage.removeItem(LEGACY_PLAIN_V2_KEY);
+      localStorage.removeItem(LEGACY_SECURE_V2_KEY);
+    }
+
+    async function loadE2EERecordsWithKey(aesKey) {
+      const raw = localStorage.getItem(E2EE_RECORDS_KEY);
+      if (!raw) return null;
+      const list = JSON.parse(raw);
+      if (!Array.isArray(list)) return [];
+      const result = [];
+      for (const env of list) {
+        result.push(await decryptSingleRecord(env, aesKey));
+      }
+      return result;
+    }
+
+    // Legacy v2 & v1 decryptors for seamless migration
+    async function decryptLegacyV2Blob(cipherStr, mkBytes) {
+      const pkg = JSON.parse(cipherStr);
+      if (pkg.m === "aes" && hasWebCrypto) {
+        const aesKey = await crypto.subtle.importKey("raw", mkBytes, { name: "AES-GCM" }, false, ["decrypt"]);
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(pkg.i) },
+          aesKey,
+          b64ToBytes(pkg.c)
+        );
+        return JSON.parse(dec.decode(plainBuf));
+      }
+      const ct = b64ToBytes(pkg.c);
+      const out = new Uint8Array(ct.length);
+      for (let i = 0; i < ct.length; i++) out[i] = ct[i] ^ mkBytes[i % mkBytes.length];
+      return JSON.parse(dec.decode(out));
+    }
+
+    async function decryptLegacyV1(rawStr, pin) {
+      const pkg = JSON.parse(rawStr);
+      if (pkg.mode === "aes") {
+        const key = await deriveKeyFromSecret(pin, b64ToBytes(pkg.salt), 100000);
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(pkg.iv) },
+          key,
+          b64ToBytes(pkg.ct)
+        );
+        return JSON.parse(dec.decode(plainBuf));
+      }
+      const ct = b64ToBytes(pkg.ct);
+      const keyBytes = enc.encode(pin + "_crm_salt");
+      const out = new Uint8Array(ct.length);
+      for (let i = 0; i < ct.length; i++) out[i] = ct[i] ^ keyBytes[i % keyBytes.length];
+      const text = dec.decode(out);
+      if (!text.startsWith("CRM_LOCK_OK:")) throw new Error("Wrong PIN");
+      return JSON.parse(text.slice("CRM_LOCK_OK:".length));
+    }
+
+    // Encrypted Backup File Crypto (.crmenc)
+    async function encryptBackupFile(dataArray, passcode) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKeyFromSecret(passcode, salt, 150000);
+      const plain = enc.encode(JSON.stringify({ app: "SimpleCRM", records: dataArray }));
+      const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain);
+      return JSON.stringify({
+        type: "SIMPLE_CRM_E2EE_BACKUP",
+        v: 1,
+        s: bytesToB64(salt),
+        i: bytesToB64(iv),
+        c: bytesToB64(new Uint8Array(ct))
+      });
+    }
+
+    async function decryptBackupFile(pkg, passcode) {
+      const key = await deriveKeyFromSecret(passcode, b64ToBytes(pkg.s), 150000);
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(pkg.i) },
+        key,
+        b64ToBytes(pkg.c)
+      );
+      const parsed = JSON.parse(dec.decode(plainBuf));
+      if (!parsed || !Array.isArray(parsed.records)) throw new Error("Invalid");
+      return parsed.records;
+    }
+
+    /* ================= LOCK SCREEN UI ================= */
+    function showLockMethodUI(method) {
+      pinBuffer = "";
+      updatePinDots();
+      clearPatternUI();
+      lockError.textContent = "";
+
+      if (method === "pin") {
+        pinArea.classList.remove("hidden");
+        patternArea.classList.add("hidden");
+        switchPinBtn.classList.add("active");
+        switchPatBtn.classList.remove("active");
+      } else {
+        pinArea.classList.add("hidden");
+        patternArea.classList.remove("hidden");
+        switchPinBtn.classList.remove("active");
+        switchPatBtn.classList.add("active");
+      }
+    }
+
+    function openLockScreen(mode) {
+      lockMode = mode;
+      pinBuffer = "";
+      tempSecret = "";
+      lockError.textContent = "";
+      updatePinDots();
+      clearPatternUI();
+
+      appShell.classList.remove("unlocked");
+      lockScreen.classList.remove("hidden");
+      lockSwitcher.classList.remove("visible");
+      resetAppBtn.style.display = "none";
+      cancelLockSetupBtn.style.display = "none";
+
+      if (mode === "unlock") {
+        lockTitle.textContent = "Simple CRM Locked";
+        resetAppBtn.style.display = "inline-block";
+        if (secConfig.pinEnabled && secConfig.patternEnabled) {
+          lockSwitcher.classList.add("visible");
+          const pref = secConfig.preferred === "pattern" ? "pattern" : "pin";
+          showLockMethodUI(pref);
+          lockSub.textContent = pref === "pin" ? "Enter PIN or switch to Pattern" : "Draw Pattern or switch to PIN";
+        } else if (secConfig.patternEnabled) {
+          showLockMethodUI("pattern");
+          lockSub.textContent = "Draw your pattern to unlock";
+        } else {
+          showLockMethodUI("pin");
+          lockSub.textContent = "Enter your 4-digit PIN to unlock";
+        }
+      } else if (mode === "migrate_v1") {
+        lockTitle.textContent = "Simple CRM Locked";
+        lockSub.textContent = "Enter your 4-digit PIN to unlock";
+        resetAppBtn.style.display = "inline-block";
+        showLockMethodUI("pin");
+      } else if (mode === "setup_pin1") {
+        lockTitle.textContent = "Set 4-Digit PIN";
+        lockSub.textContent = "Enter a new 4-digit PIN";
+        cancelLockSetupBtn.style.display = "inline-block";
+        showLockMethodUI("pin");
+      } else if (mode === "setup_pin2") {
+        lockTitle.textContent = "Confirm PIN";
+        lockSub.textContent = "Re-enter the same 4-digit PIN";
+        cancelLockSetupBtn.style.display = "inline-block";
+        showLockMethodUI("pin");
+      } else if (mode === "change_pin1") {
+        lockTitle.textContent = "New 4-Digit PIN";
+        lockSub.textContent = "Enter new 4-digit PIN";
+        cancelLockSetupBtn.style.display = "inline-block";
+        showLockMethodUI("pin");
+      } else if (mode === "change_pin2") {
+        lockTitle.textContent = "Confirm New PIN";
+        lockSub.textContent = "Re-enter new 4-digit PIN";
+        cancelLockSetupBtn.style.display = "inline-block";
+        showLockMethodUI("pin");
+      } else if (mode === "setup_pat1") {
+        lockTitle.textContent = "Set Pattern Lock";
+        lockSub.textContent = "Connect at least 4 dots";
+        cancelLockSetupBtn.style.display = "inline-block";
+        showLockMethodUI("pattern");
+      } else if (mode === "setup_pat2") {
+        lockTitle.textContent = "Confirm Pattern";
+        lockSub.textContent = "Draw the same pattern again";
+        cancelLockSetupBtn.style.display = "inline-block";
+        showLockMethodUI("pattern");
+      } else if (mode === "change_pat1") {
+        lockTitle.textContent = "New Pattern Lock";
+        lockSub.textContent = "Draw new pattern (at least 4 dots)";
+        cancelLockSetupBtn.style.display = "inline-block";
+        showLockMethodUI("pattern");
+      } else if (mode === "change_pat2") {
+        lockTitle.textContent = "Confirm New Pattern";
+        lockSub.textContent = "Draw the same pattern again";
+        cancelLockSetupBtn.style.display = "inline-block";
+        showLockMethodUI("pattern");
+      }
+    }
+
+    function updateFabVisibility() {
+      const isListActive = viewList.classList.contains("active");
+      quickAddFab.classList.toggle("visible", isUnlocked && isListActive);
+    }
+
+    function showUnlockedApp() {
+      isUnlocked = true;
+      lockScreen.classList.add("hidden");
+      appShell.classList.add("unlocked");
+      syncSecurityUI();
+      if (!inputs[4].value) inputs[4].value = getTodayISO();
+      updateCounts();
+      updateWizardUI(false);
+      updateFabVisibility();
+      if (viewList.classList.contains("active")) renderList();
+    }
+
+    function lockAppNow() {
+      if (!anyLockEnabled()) return;
+      isUnlocked = false;
+      masterKeyBytes = null;
+      customers = [];
+      customerList.innerHTML = "";
+      exitSelectMode();
+      dataModal.classList.remove("open");
+      closeConfirmPopup();
+      closePasscodePopup();
+      updateFabVisibility();
+      openLockScreen("unlock");
+    }
+
+    async function unlockWithMasterKey(mkBytes) {
+      masterKeyBytes = mkBytes;
+      const aesKey = await getActiveAesCryptoKey();
+      const loaded = await loadE2EERecordsWithKey(aesKey);
+      if (loaded !== null) {
+        customers = loaded;
+      } else {
+        const legacyV2 = localStorage.getItem(LEGACY_SECURE_V2_KEY);
+        customers = legacyV2 ? await decryptLegacyV2Blob(legacyV2, mkBytes) : [];
+        await persistCustomers();
+      }
+    }
+
+    switchPinBtn.addEventListener("click", () => {
+      if (lockMode !== "unlock") return;
+      showLockMethodUI("pin");
+      lockSub.textContent = "Enter PIN or switch to Pattern";
+    });
+
+    switchPatBtn.addEventListener("click", () => {
+      if (lockMode !== "unlock") return;
+      showLockMethodUI("pattern");
+      lockSub.textContent = "Draw Pattern or switch to PIN";
+    });
+
+    cancelLockSetupBtn.addEventListener("click", () => showUnlockedApp());
+
+    /* ================= PIN INPUT ================= */
+    function updatePinDots() {
+      pinDots.forEach((dot, idx) => dot.classList.toggle("filled", idx < pinBuffer.length));
+    }
+
+    function showPinError(msg) {
+      lockError.textContent = msg;
+      pinDotsWrap.classList.remove("shake");
+      void pinDotsWrap.offsetWidth;
+      pinDotsWrap.classList.add("shake");
+      pinBuffer = "";
+      updatePinDots();
+    }
+
+    async function handlePinComplete(enteredPin) {
+      isBusy = true;
+      try {
+        if (lockMode === "migrate_v1") {
+          const oldRaw = localStorage.getItem(LEGACY_ENC_V1_KEY);
+          try {
+            const decrypted = await decryptLegacyV1(oldRaw, enteredPin);
+            customers = Array.isArray(decrypted) ? decrypted : [];
+            masterKeyBytes = generateMasterKeyBytes();
+            secConfig = {
+              pinEnabled: true,
+              patternEnabled: false,
+              pinWrapped: await wrapMasterKey(masterKeyBytes, enteredPin),
+              patternWrapped: null,
+              preferred: "pin"
+            };
+            saveSecConfig();
+            await clearDeviceKey();
+            await persistCustomers();
+            localStorage.removeItem(LEGACY_ENC_V1_KEY);
+            showUnlockedApp();
+          } catch {
+            showPinError("Incorrect PIN. Try again.");
+          }
+        } else if (lockMode === "unlock") {
+          try {
+            const mk = await unwrapMasterKey(secConfig.pinWrapped, enteredPin);
+            await unlockWithMasterKey(mk);
+            secConfig.preferred = "pin";
+            saveSecConfig();
+            showUnlockedApp();
+          } catch {
+            showPinError("Incorrect PIN. Try again.");
+          }
+        } else if (lockMode === "setup_pin1") {
+          tempSecret = enteredPin;
+          lockMode = "setup_pin2";
+          lockTitle.textContent = "Confirm PIN";
+          lockSub.textContent = "Re-enter the same 4-digit PIN";
+          pinBuffer = "";
+          updatePinDots();
+        } else if (lockMode === "setup_pin2") {
+          if (enteredPin !== tempSecret) {
+            tempSecret = "";
+            lockMode = "setup_pin1";
+            lockTitle.textContent = "Set 4-Digit PIN";
+            lockSub.textContent = "Enter a new 4-digit PIN";
+            showPinError("PINs did not match. Try again.");
+            return;
+          }
+          if (!masterKeyBytes) masterKeyBytes = generateMasterKeyBytes();
+          secConfig.pinWrapped = await wrapMasterKey(masterKeyBytes, enteredPin);
+          secConfig.pinEnabled = true;
+          secConfig.preferred = "pin";
+          saveSecConfig();
+          await clearDeviceKey();
+          await persistCustomers();
+          showUnlockedApp();
+          showToast("PIN Lock & E2EE Active 🔒");
+        } else if (lockMode === "change_pin1") {
+          tempSecret = enteredPin;
+          lockMode = "change_pin2";
+          lockTitle.textContent = "Confirm New PIN";
+          lockSub.textContent = "Re-enter new 4-digit PIN";
+          pinBuffer = "";
+          updatePinDots();
+        } else if (lockMode === "change_pin2") {
+          if (enteredPin !== tempSecret) {
+            tempSecret = "";
+            lockMode = "change_pin1";
+            lockTitle.textContent = "New 4-Digit PIN";
+            lockSub.textContent = "Enter new 4-digit PIN";
+            showPinError("PINs did not match. Try again.");
+            return;
+          }
+          secConfig.pinWrapped = await wrapMasterKey(masterKeyBytes, enteredPin);
+          saveSecConfig();
+          showUnlockedApp();
+          showToast("PIN Updated ✓");
+        }
+      } finally {
+        isBusy = false;
+      }
+    }
+
+    function handleKeyInput(key) {
+      if (isBusy || lockScreen.classList.contains("hidden") || pinArea.classList.contains("hidden")) return;
+      lockError.textContent = "";
+
+      if (key === "clear") {
+        pinBuffer = "";
+        updatePinDots();
+        return;
+      }
+      if (key === "back") {
+        pinBuffer = pinBuffer.slice(0, -1);
+        updatePinDots();
+        return;
+      }
+      if (/^\d$/.test(key) && pinBuffer.length < 4) {
+        pinBuffer += key;
+        updatePinDots();
+        if (pinBuffer.length === 4) {
+          const val = pinBuffer;
+          setTimeout(() => handlePinComplete(val), 110);
+        }
+      }
+    }
+
+    document.querySelectorAll(".key-btn").forEach(btn => {
+      btn.addEventListener("click", () => handleKeyInput(btn.dataset.key));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lockScreen.classList.contains("hidden") || pinArea.classList.contains("hidden")) return;
+      if (e.key >= "0" && e.key <= "9") handleKeyInput(e.key);
+      else if (e.key === "Backspace") handleKeyInput("back");
+      else if (e.key === "Escape") handleKeyInput("clear");
+    });
+
+    /* ================= PATTERN LOCK ================= */
+    function clearPatternUI() {
+      currentPattern = [];
+      isDrawingPattern = false;
+      pNodes.forEach(n => n.classList.remove("active"));
+      patternPad.classList.remove("error");
+      patternLine.setAttribute("points", "");
+    }
+
+    function showPatternError(msg) {
+      lockError.textContent = msg;
+      patternPad.classList.add("error");
+      patternPad.classList.remove("shake");
+      void patternPad.offsetWidth;
+      patternPad.classList.add("shake");
+      setTimeout(() => clearPatternUI(), 480);
+    }
+
+    function drawPatternLines(pointerCoord = null) {
+      const pts = currentPattern.map(i => `${DOT_COORDS[i].x},${DOT_COORDS[i].y}`);
+      if (pointerCoord && currentPattern.length > 0) {
+        pts.push(`${pointerCoord.x},${pointerCoord.y}`);
+      }
+      patternLine.setAttribute("points", pts.join(" "));
+    }
+
+    function getPadCoord(e) {
+      const rect = patternPad.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * 250,
+        y: ((e.clientY - rect.top) / rect.height) * 250
+      };
+    }
+
+    function hitTestDot(coord) {
+      const HIT_RADIUS = 28;
+      for (let i = 0; i < DOT_COORDS.length; i++) {
+        const dx = coord.x - DOT_COORDS[i].x;
+        const dy = coord.y - DOT_COORDS[i].y;
+        if (Math.hypot(dx, dy) <= HIT_RADIUS) return i;
+      }
+      return -1;
+    }
+
+    function addPatternDot(idx) {
+      if (idx === -1 || currentPattern.includes(idx)) return;
+      if (currentPattern.length > 0) {
+        const prev = currentPattern[currentPattern.length - 1];
+        const skipped = SKIP_MAP[`${prev}-${idx}`];
+        if (skipped !== undefined && !currentPattern.includes(skipped)) {
+          currentPattern.push(skipped);
+          pNodes[skipped].classList.add("active");
+        }
+      }
+      currentPattern.push(idx);
+      pNodes[idx].classList.add("active");
+    }
+
+    async function handlePatternComplete(patternStr, dotCount) {
+      if (dotCount < 4) {
+        showPatternError("Connect at least 4 dots.");
+        return;
+      }
+
+      isBusy = true;
+      try {
+        if (lockMode === "unlock") {
+          try {
+            const mk = await unwrapMasterKey(secConfig.patternWrapped, patternStr);
+            await unlockWithMasterKey(mk);
+            secConfig.preferred = "pattern";
+            saveSecConfig();
+            clearPatternUI();
+            showUnlockedApp();
+          } catch {
+            showPatternError("Wrong pattern. Try again.");
+          }
+        } else if (lockMode === "setup_pat1") {
+          tempSecret = patternStr;
+          lockMode = "setup_pat2";
+          lockTitle.textContent = "Confirm Pattern";
+          lockSub.textContent = "Draw the same pattern again";
+          setTimeout(clearPatternUI, 180);
+        } else if (lockMode === "setup_pat2") {
+          if (patternStr !== tempSecret) {
+            tempSecret = "";
+            lockMode = "setup_pat1";
+            lockTitle.textContent = "Set Pattern Lock";
+            lockSub.textContent = "Connect at least 4 dots";
+            showPatternError("Patterns did not match. Try again.");
+            return;
+          }
+          if (!masterKeyBytes) masterKeyBytes = generateMasterKeyBytes();
+          secConfig.patternWrapped = await wrapMasterKey(masterKeyBytes, patternStr);
+          secConfig.patternEnabled = true;
+          secConfig.preferred = "pattern";
+          saveSecConfig();
+          await clearDeviceKey();
+          await persistCustomers();
+          clearPatternUI();
+          showUnlockedApp();
+          showToast("Pattern Lock & E2EE Active 🔒");
+        } else if (lockMode === "change_pat1") {
+          tempSecret = patternStr;
+          lockMode = "change_pat2";
+          lockTitle.textContent = "Confirm New Pattern";
+          lockSub.textContent = "Draw the same pattern again";
+          setTimeout(clearPatternUI, 180);
+        } else if (lockMode === "change_pat2") {
+          if (patternStr !== tempSecret) {
+            tempSecret = "";
+            lockMode = "change_pat1";
+            lockTitle.textContent = "New Pattern Lock";
+            lockSub.textContent = "Draw new pattern (at least 4 dots)";
+            showPatternError("Patterns did not match. Try again.");
+            return;
+          }
+          secConfig.patternWrapped = await wrapMasterKey(masterKeyBytes, patternStr);
+          saveSecConfig();
+          clearPatternUI();
+          showUnlockedApp();
+          showToast("Pattern Updated ✓");
+        }
+      } finally {
+        isBusy = false;
+      }
+    }
+
+    patternPad.addEventListener("pointerdown", (e) => {
+      if (isBusy || patternArea.classList.contains("hidden")) return;
+      e.preventDefault();
+      patternPad.setPointerCapture(e.pointerId);
+      clearPatternUI();
+      lockError.textContent = "";
+      isDrawingPattern = true;
+      const coord = getPadCoord(e);
+      addPatternDot(hitTestDot(coord));
+      drawPatternLines(coord);
+    });
+
+    patternPad.addEventListener("pointermove", (e) => {
+      if (!isDrawingPattern || isBusy) return;
+      e.preventDefault();
+      const coord = getPadCoord(e);
+      addPatternDot(hitTestDot(coord));
+      drawPatternLines(coord);
+    });
+
+    function finishPatternDraw() {
+      if (!isDrawingPattern) return;
+      isDrawingPattern = false;
+      drawPatternLines(null);
+      if (currentPattern.length > 0) {
+        handlePatternComplete(currentPattern.join("-"), currentPattern.length);
+      }
+    }
+
+    patternPad.addEventListener("pointerup", finishPatternDraw);
+    patternPad.addEventListener("pointercancel", clearPatternUI);
+
+    /* ================= SECURITY TOGGLES ================= */
+    pinToggle.addEventListener("change", () => {
+      if (pinToggle.checked) {
+        pinToggle.checked = false;
+        dataModal.classList.remove("open");
+        openLockScreen("setup_pin1");
+      } else {
+        pinToggle.checked = true;
+        const msg = secConfig.patternEnabled
+          ? "Turn OFF PIN Lock? Pattern Lock will stay active."
+          : "Turn OFF PIN Lock? Data remains AES-256 encrypted on device, but the app will open without asking for a PIN.";
+        openConfirmPopup({
+          icon: "🔓",
+          title: "Turn Off PIN Lock?",
+          message: msg,
+          okText: "Turn Off",
+          danger: false,
+          onConfirm: async () => {
+            secConfig.pinEnabled = false;
+            secConfig.pinWrapped = null;
+            if (!secConfig.patternEnabled) {
+              masterKeyBytes = null;
+              saveSecConfig();
+              await persistCustomers();
+              showToast("PIN Lock OFF (E2EE Still Active)");
+            } else {
+              secConfig.preferred = "pattern";
+              saveSecConfig();
+              showToast("PIN Lock OFF");
+            }
+          }
+        });
+      }
+    });
+
+    patternToggle.addEventListener("change", () => {
+      if (patternToggle.checked) {
+        patternToggle.checked = false;
+        dataModal.classList.remove("open");
+        openLockScreen("setup_pat1");
+      } else {
+        patternToggle.checked = true;
+        const msg = secConfig.pinEnabled
+          ? "Turn OFF Pattern Lock? PIN Lock will stay active."
+          : "Turn OFF Pattern Lock? Data remains AES-256 encrypted on device, but the app will open without asking for a pattern.";
+        openConfirmPopup({
+          icon: "🔓",
+          title: "Turn Off Pattern Lock?",
+          message: msg,
+          okText: "Turn Off",
+          danger: false,
+          onConfirm: async () => {
+            secConfig.patternEnabled = false;
+            secConfig.patternWrapped = null;
+            if (!secConfig.pinEnabled) {
+              masterKeyBytes = null;
+              saveSecConfig();
+              await persistCustomers();
+              showToast("Pattern Lock OFF (E2EE Still Active)");
+            } else {
+              secConfig.preferred = "pin";
+              saveSecConfig();
+              showToast("Pattern Lock OFF");
+            }
+          }
+        });
+      }
+    });
+
+    changePinBtn.addEventListener("click", () => {
+      dataModal.classList.remove("open");
+      openLockScreen("change_pin1");
+    });
+
+    changePatternBtn.addEventListener("click", () => {
+      dataModal.classList.remove("open");
+      openLockScreen("change_pat1");
+    });
+
+    lockNowBtn.addEventListener("click", () => {
+      if (anyLockEnabled()) {
+        lockAppNow();
+        showToast("Locked 🔒");
+      } else {
+        syncSecurityUI();
+        dataModal.classList.add("open");
+      }
+    });
+
+    resetAppBtn.addEventListener("click", () => {
+      openConfirmPopup({
+        icon: "⚠️",
+        title: "Reset App & Erase Data?",
+        message: "Because records are end-to-end encrypted, resetting the forgotten lock will permanently erase all saved customers on this phone.",
+        okText: "Erase & Reset",
+        danger: true,
+        onConfirm: async () => {
+          localStorage.removeItem(SEC_CONFIG_KEY);
+          localStorage.removeItem(E2EE_RECORDS_KEY);
+          localStorage.removeItem(LEGACY_SECURE_V2_KEY);
+          localStorage.removeItem(LEGACY_PLAIN_V2_KEY);
+          localStorage.removeItem(LEGACY_PLAIN_KEY);
+          localStorage.removeItem(LEGACY_ENC_V1_KEY);
+          await clearDeviceKey();
+          secConfig = loadSecConfig();
+          masterKeyBytes = null;
+          customers = [];
+          await persistCustomers();
+          showUnlockedApp();
+          showToast("App Reset Complete");
+        }
+      });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!isUnlocked || !anyLockEnabled()) return;
+      if (document.hidden) {
+        hiddenAt = Date.now();
+      } else if (hiddenAt && Date.now() - hiddenAt > 30000) {
+        lockAppNow();
+      }
+    });
+
+    /* ================= CRM CORE LOGIC ================= */
+    function getTodayISO() {
+      return new Date().toLocaleDateString("en-CA");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[m]);
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function exitSelectMode() {
+      selectMode = false;
+      selectedIds.clear();
+    }
+
+    function switchTab(tab) {
+      if (tab === "add") {
+        exitSelectMode();
+        tabAdd.classList.add("active");
+        tabList.classList.remove("active");
+        viewAdd.classList.add("active");
+        viewList.classList.remove("active");
+        updateFabVisibility();
+        setTimeout(() => inputs[currentStep].focus(), 50);
+      } else {
+        tabList.classList.add("active");
+        tabAdd.classList.remove("active");
+        viewList.classList.add("active");
+        viewAdd.classList.remove("active");
+        updateFabVisibility();
+        renderList();
+      }
+    }
+
+    tabAdd.addEventListener("click", () => switchTab("add"));
+    tabList.addEventListener("click", () => switchTab("list"));
+
+    // Center Quick-Add (+) Button — visible only on Customers list
+    quickAddFab.addEventListener("click", () => {
+      dataModal.classList.remove("open");
+      exitSelectMode();
+      resetWizard(false);
+      tabAdd.classList.add("active");
+      tabList.classList.remove("active");
+      viewAdd.classList.add("active");
+      viewList.classList.remove("active");
+      updateFabVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => inputs[1].focus(), 60);
+    });
+
+    function updateWizardUI(shouldFocus = true) {
+      stepPanels.forEach(p => {
+        p.classList.toggle("active", Number(p.dataset.step) === currentStep);
+      });
+
+      stepCounter.textContent = editingId
+        ? `EDITING • STEP ${currentStep} OF 4`
+        : `STEP ${currentStep} OF 4`;
+
+      progressFill.style.width = `${currentStep * 25}%`;
+      backBtn.disabled = currentStep === 1;
+      cancelEditBtn.style.display = editingId ? "inline-block" : "none";
+
+      if (currentStep === 4) {
+        tickBtn.textContent = editingId ? "✓ Update" : "✓ Save";
+        if (!inputs[4].value) inputs[4].value = getTodayISO();
+      } else {
+        tickBtn.textContent = "✓ Next";
+      }
+
+      const pills = [];
+      if (currentStep > 1 && inputs[1].value.trim()) {
+        pills.push(`<span class="pill">Name: <strong>${escapeHtml(inputs[1].value.trim())}</strong></span>`);
+      }
+      if (currentStep > 2 && inputs[2].value.trim()) {
+        pills.push(`<span class="pill">Mob: <strong>${escapeHtml(inputs[2].value.trim())}</strong></span>`);
+      }
+      if (currentStep > 3 && inputs[3].value.trim()) {
+        pills.push(`<span class="pill">Purpose: <strong>${escapeHtml(inputs[3].value.trim())}</strong></span>`);
+      }
+      summaryPills.innerHTML = pills.join("");
+
+      errorMsg.textContent = "";
+      Object.values(inputs).forEach(el => el.classList.remove("error"));
+
+      if (shouldFocus) inputs[currentStep].focus();
+    }
+
+    function validateCurrentStep() {
+      const el = inputs[currentStep];
+      const val = el.value.trim();
+
+      if (!val) {
+        el.classList.add("error");
+        errorMsg.textContent = "Please fill this field before continuing.";
+        el.focus();
+        return false;
+      }
+
+      if (currentStep === 2) {
+        const digits = val.replace(/\D/g, "");
+        if (digits.length < 10) {
+          el.classList.add("error");
+          errorMsg.textContent = "Enter a valid mobile number (at least 10 digits).";
+          el.focus();
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function resetWizard(shouldFocus = true) {
+      editingId = null;
+      currentStep = 1;
+      inputs[1].value = "";
+      inputs[2].value = "";
+      inputs[3].value = "";
+      inputs[4].value = getTodayISO();
+      updateWizardUI(shouldFocus);
+    }
+
+    async function handleNextOrSave() {
+      if (!validateCurrentStep()) return;
+
+      if (currentStep < 4) {
+        currentStep++;
+        updateWizardUI(true);
+      } else {
+        const record = {
+          id: editingId || Date.now().toString(),
+          name: inputs[1].value.trim(),
+          mobile: inputs[2].value.trim(),
+          purpose: inputs[3].value.trim(),
+          date: inputs[4].value,
+          updatedAt: new Date().toISOString()
+        };
+
+        if (editingId) {
+          customers = customers.map(c => c.id === editingId ? record : c);
+          showToast("Encrypted & Updated ✓");
+        } else {
+          customers.unshift(record);
+          showToast("Encrypted & Saved 🔒");
+        }
+
+        await persistCustomers();
+        resetWizard(true);
+      }
+    }
+
+    tickBtn.addEventListener("click", handleNextOrSave);
+
+    backBtn.addEventListener("click", () => {
+      if (currentStep > 1) {
+        currentStep--;
+        updateWizardUI(true);
+      }
+    });
+
+    cancelEditBtn.addEventListener("click", () => {
+      resetWizard(true);
+      showToast("Edit Cancelled");
+    });
+
+    Object.values(inputs).forEach(el => {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleNextOrSave();
+        }
+      });
+    });
+
+    function updateCounts() {
+      const today = getTodayISO();
+      const todayCount = customers.filter(c => c.date === today).length;
+      const upcomingCount = customers.filter(c => c.date > today).length;
+
+      countBadge.textContent = customers.length;
+      statAll.textContent = customers.length;
+      statToday.textContent = todayCount;
+      statUpcoming.textContent = upcomingCount;
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}-${m}-${y}`;
+    }
+
+    function getWhatsAppUrl(mobile) {
+      let digits = mobile.replace(/\D/g, "");
+      if (digits.length === 10) digits = "91" + digits;
+      return `https://wa.me/${digits}`;
+    }
+
+    function getFilteredCustomers() {
+      const today = getTodayISO();
+      const q = searchInput.value.trim().toLowerCase();
+
+      const filtered = customers.filter(c => {
+        if (activeFilter === "today" && c.date !== today) return false;
+        if (activeFilter === "upcoming" && c.date <= today) return false;
+        if (q) {
+          return (
+            c.name.toLowerCase().includes(q) ||
+            c.mobile.toLowerCase().includes(q) ||
+            c.purpose.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => a.date.localeCompare(b.date));
+      return filtered;
+    }
+
+    function updateBulkBar(filtered) {
+      if (!filtered.length) {
+        bulkBar.classList.remove("visible");
+        exitSelectMode();
+        return;
+      }
+
+      bulkBar.classList.add("visible");
+      const allVisibleSelected = filtered.every(c => selectedIds.has(c.id));
+
+      if (!selectMode) {
+        selectToggleBtn.style.display = "inline-block";
+        selectAllBtn.textContent = "Select All";
+        deleteSelectedBtn.style.display = "none";
+        cancelSelectBtn.style.display = "none";
+      } else {
+        selectToggleBtn.style.display = "none";
+        selectAllBtn.textContent = allVisibleSelected ? "Unselect All" : "Select All";
+        deleteSelectedBtn.style.display = "inline-block";
+        deleteSelectedBtn.textContent = `Delete (${selectedIds.size})`;
+        deleteSelectedBtn.disabled = selectedIds.size === 0;
+        cancelSelectBtn.style.display = "inline-block";
+      }
+    }
+
+    function renderList() {
+      const today = getTodayISO();
+      const filtered = getFilteredCustomers();
+
+      const validIds = new Set(customers.map(c => c.id));
+      selectedIds.forEach(id => {
+        if (!validIds.has(id)) selectedIds.delete(id);
+      });
+
+      updateBulkBar(filtered);
+
+      if (!filtered.length) {
+        customerList.innerHTML = `<div class="empty-state">No customer records found.</div>`;
+        return;
+      }
+
+      customerList.innerHTML = filtered.map(c => {
+        let badgeClass = "upcoming";
+        let badgeText = formatDisplayDate(c.date);
+        if (c.date === today) {
+          badgeClass = "today";
+          badgeText = `Today (${formatDisplayDate(c.date)})`;
+        } else if (c.date < today) {
+          badgeClass = "past";
+        }
+
+        const isSelected = selectedIds.has(c.id);
+        const cardClasses = `customer-card${selectMode ? " selecting" : ""}${isSelected ? " selected" : ""}`;
+        const clickAttr = selectMode ? `onclick="toggleSelect('${c.id}')"` : "";
+
+        return `
+          <div class="${cardClasses}" ${clickAttr}>
+            ${selectMode ? `<div class="select-check">${isSelected ? "✓" : ""}</div>` : ""}
+            <div class="card-body">
+              <div class="card-head">
+                <div class="c-name">${escapeHtml(c.name)}</div>
+                <span class="date-badge ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="c-phone">${escapeHtml(c.mobile)}</div>
+              <div class="c-purpose">${escapeHtml(c.purpose)}</div>
+              ${!selectMode ? `
+                <div class="card-actions">
+                  <a class="act-btn act-call" href="tel:${encodeURIComponent(c.mobile)}">Call</a>
+                  <a class="act-btn act-wa" href="${getWhatsAppUrl(c.mobile)}" target="_blank" rel="noopener">WhatsApp</a>
+                  <button class="act-btn act-edit" onclick="editCustomer('${c.id}')">Edit</button>
+                  <button class="act-btn act-del" onclick="deleteCustomer('${c.id}')">Delete</button>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    selectToggleBtn.addEventListener("click", () => {
+      selectMode = true;
+      renderList();
+    });
+
+    selectAllBtn.addEventListener("click", () => {
+      const filtered = getFilteredCustomers();
+      if (!filtered.length) return;
+
+      if (!selectMode) {
+        selectMode = true;
+        filtered.forEach(c => selectedIds.add(c.id));
+      } else {
+        const allVisibleSelected = filtered.every(c => selectedIds.has(c.id));
+        if (allVisibleSelected) filtered.forEach(c => selectedIds.delete(c.id));
+        else filtered.forEach(c => selectedIds.add(c.id));
+      }
+      renderList();
+    });
+
+    cancelSelectBtn.addEventListener("click", () => {
+      exitSelectMode();
+      renderList();
+    });
+
+    // Instant Custom Popup for Bulk Delete
+    deleteSelectedBtn.addEventListener("click", () => {
+      const count = selectedIds.size;
+      if (!count) return;
+      openConfirmPopup({
+        icon: "🗑️",
+        title: `Delete ${count} Customer${count > 1 ? "s" : ""}?`,
+        message: `Selected ${count} customer record${count > 1 ? "s" : ""} will be permanently deleted.`,
+        okText: `Delete (${count})`,
+        danger: true,
+        onConfirm: async () => {
+          customers = customers.filter(c => !selectedIds.has(c.id));
+          exitSelectMode();
+          await persistCustomers();
+          renderList();
+          showToast(`${count} Deleted ✓`);
+        }
+      });
+    });
+
+    window.toggleSelect = function(id) {
+      if (!selectMode) return;
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      renderList();
+    };
+
+    window.editCustomer = function(id) {
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+      editingId = c.id;
+      inputs[1].value = c.name;
+      inputs[2].value = c.mobile;
+      inputs[3].value = c.purpose;
+      inputs[4].value = c.date;
+      currentStep = 1;
+      switchTab("add");
+      updateWizardUI(true);
+    };
+
+    // Instant Custom Popup for Single Delete
+    window.deleteCustomer = function(id) {
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+      openConfirmPopup({
+        icon: "🗑️",
+        title: "Delete Customer?",
+        message: `${c.name} (${c.mobile}) — Delete this record?`,
+        okText: "Delete",
+        danger: true,
+        onConfirm: async () => {
+          customers = customers.filter(x => x.id !== id);
+          selectedIds.delete(id);
+          await persistCustomers();
+          renderList();
+          showToast("Deleted ✓");
+        }
+      });
+    };
+
+    document.querySelectorAll(".stat-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".stat-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        activeFilter = card.dataset.filter;
+        renderList();
+      });
+    });
+
+    searchInput.addEventListener("input", renderList);
+
+    // Menu Modal
+    document.getElementById("dataBtn").addEventListener("click", () => {
+      syncSecurityUI();
+      dataModal.classList.add("open");
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => dataModal.classList.remove("open"));
+    dataModal.addEventListener("click", (e) => {
+      if (e.target === dataModal) dataModal.classList.remove("open");
+    });
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Encrypted Backup Export (.crmenc)
+    document.getElementById("exportEncBtn").addEventListener("click", () => {
+      if (!customers.length) return showToast("No data to backup");
+      dataModal.classList.remove("open");
+      if (!hasWebCrypto) {
+        showToast("HTTPS required for encrypted backup");
+        return;
+      }
+      openPasscodePopup({
+        title: "Encrypt Backup File",
+        subtitle: "Set a secret passcode for this backup. Nobody can read it without this passcode.",
+        okText: "Download",
+        onSubmit: async (pass) => {
+          const encryptedText = await encryptBackupFile(customers, pass);
+          downloadFile(encryptedText, `crm-e2ee-backup-${getTodayISO()}.crmenc`, "application/octet-stream");
+          showToast("Encrypted Backup Saved 🔒");
+        }
+      });
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!customers.length) return showToast("No data to export");
+      const rows = [["Customer Name", "Mobile Number", "Purpose", "Purpose Date"]];
+      customers.forEach(c => rows.push([c.name, c.mobile, c.purpose, c.date]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadFile(csv, `crm-export-${getTodayISO()}.csv`, "text/csv;charset=utf-8;");
+      dataModal.classList.remove("open");
+    });
+
+    // Restore Encrypted (.crmenc) or Legacy (.json) Backup
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBackupBtn").addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          dataModal.classList.remove("open");
+
+          if (parsed && parsed.type === "SIMPLE_CRM_E2EE_BACKUP") {
+            openPasscodePopup({
+              title: "Unlock Encrypted Backup",
+              subtitle: "Enter the passcode used when creating this backup.",
+              okText: "Restore",
+              onSubmit: async (pass) => {
+                try {
+                  const records = await decryptBackupFile(parsed, pass);
+                  customers = records;
+                  exitSelectMode();
+                  await persistCustomers();
+                  renderList();
+                  showToast("Encrypted Backup Restored ✓");
+                  return true;
+                } catch {
+                  passcodeErr.textContent = "Wrong passcode. Try again.";
+                  passcodeInput.focus();
+                  return false;
+                }
+              }
+            });
+          } else if (Array.isArray(parsed)) {
+            customers = parsed;
+            exitSelectMode();
+            await persistCustomers();
+            renderList();
+            showToast("Backup Restored & Encrypted 🔒");
+          } else {
+            showToast("Invalid backup file");
+          }
+        } catch {
+          showToast("Invalid backup file");
+        }
+      };
+      reader.readAsText(file);
+      importFile.value = "";
+    });
+
+    // PWA Install & Service Worker
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-block";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(console.error);
+      });
+    }
+
+    /* ================= APP STARTUP ================= */
+    async function initApp() {
+      // Case 1: PIN or Pattern lock is ON -> stay locked until user unlocks
+      if (anyLockEnabled()) {
+        openLockScreen("unlock");
+        return;
+      }
+
+      // Case 2: Migrating from older v1 PIN-encrypted storage
+      if (localStorage.getItem(LEGACY_ENC_V1_KEY)) {
+        openLockScreen("migrate_v1");
+        return;
+      }
+
+      // Case 3: No screen lock ON -> still decrypt per-record E2EE using device-bound IndexedDB key
+      const devKey = await getOrCreateDeviceKey();
+      try {
+        const loaded = await loadE2EERecordsWithKey(devKey);
+        if (loaded !== null) {
+          customers = loaded;
+        } else {
+          // Migrate any old plain records into per-record AES-256-GCM encryption
+          const rawLegacy = localStorage.getItem(LEGACY_PLAIN_V2_KEY) || localStorage.getItem(LEGACY_PLAIN_KEY);
+          if (rawLegacy) {
+            const parsed = JSON.parse(rawLegacy);
+            if (Array.isArray(parsed)) customers = parsed;
+            await persistCustomers();
+          }
+        }
+      } catch {
+        customers = [];
+      }
+      showUnlockedApp();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
