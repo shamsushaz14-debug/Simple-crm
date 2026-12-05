@@ -1,31 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="teal" data-mode="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Simple CRM</title>
-  <meta name="theme-color" content="#0F0F0F">
+  <meta id="themeColorMeta" name="theme-color" content="#0F0F0F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
-    :root {
+    /* ================= THEME 1: TEAL - DARK (DEFAULT) ================= */
+    :root,
+    [data-theme="teal"][data-mode="dark"] {
       --main-teal: #6BAAAE;
       --bg-light: #181818;
       --bg-deep: #0F0F0F;
       --card: #071A1D;
       --panel-dark-teal: #0B2528;
       --border-teal: #6BAAAE;
+      --border-soft: rgba(107, 170, 174, 0.45);
+      --border-subtle: rgba(107, 170, 174, 0.25);
       --btn-teal: #6BAAAE;
+      --on-accent: #050D0E;
       --input-bg: #050D0E;
       --text-primary: #FFFFFF;
       --text-secondary: #B8C7D1;
       --progress-track: #020708;
       --progress-fill: #6BAAAE;
       --danger: #ff5c77;
+      --danger-bg: rgba(255, 92, 119, 0.18);
+      --danger-border: rgba(255, 92, 119, 0.45);
+      --danger-text: #ffb3c0;
       --warning: #fbbf24;
+      --warning-text: #050D0E;
+      --shadow-shell: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.4);
+      --modal-backdrop: rgba(2, 7, 8, 0.82);
+      --focus-ring: rgba(107, 170, 174, 0.25);
+      --cancel-border: rgba(184, 199, 209, 0.35);
+      --date-icon-filter: invert(1);
+    }
+
+    /* ================= THEME 1: TEAL - LIGHT ================= */
+    [data-theme="teal"][data-mode="light"] {
+      --main-teal: #45858A;
+      --bg-light: #EEF5F5;
+      --bg-deep: #FFFFFF;
+      --card: #FFFFFF;
+      --panel-dark-teal: #EDF6F6;
+      --border-teal: #6BAAAE;
+      --border-soft: rgba(107, 170, 174, 0.48);
+      --border-subtle: rgba(107, 170, 174, 0.25);
+      --btn-teal: #6BAAAE;
+      --on-accent: #071A1D;
+      --input-bg: #FFFFFF;
+      --text-primary: #0F2326;
+      --text-secondary: #4E6A6F;
+      --progress-track: #DFECEC;
+      --progress-fill: #6BAAAE;
+      --danger: #d93654;
+      --danger-bg: rgba(217, 54, 84, 0.1);
+      --danger-border: rgba(217, 54, 84, 0.38);
+      --danger-text: #c22745;
+      --warning: #d97706;
+      --warning-text: #FFFFFF;
+      --shadow-shell: 0 12px 30px rgba(7, 26, 29, 0.12);
+      --shadow-card: 0 6px 20px rgba(7, 26, 29, 0.08);
+      --modal-backdrop: rgba(7, 26, 29, 0.52);
+      --focus-ring: rgba(107, 170, 174, 0.28);
+      --cancel-border: rgba(78, 106, 111, 0.32);
+      --date-icon-filter: none;
+    }
+
+    /* ================= THEME 2: FOREST - LIGHT (#365947 & #FFFFFF) ================= */
+    [data-theme="forest"][data-mode="light"] {
+      --main-teal: #365947;
+      --bg-light: #EEF3F0;
+      --bg-deep: #FFFFFF;
+      --card: #FFFFFF;
+      --panel-dark-teal: #F2F6F4;
+      --border-teal: #365947;
+      --border-soft: rgba(54, 89, 71, 0.34);
+      --border-subtle: rgba(54, 89, 71, 0.18);
+      --btn-teal: #365947;
+      --on-accent: #FFFFFF;
+      --input-bg: #FFFFFF;
+      --text-primary: #1B2D24;
+      --text-secondary: #536B5E;
+      --progress-track: #E4ECE8;
+      --progress-fill: #365947;
+      --danger: #d93654;
+      --danger-bg: rgba(217, 54, 84, 0.1);
+      --danger-border: rgba(217, 54, 84, 0.38);
+      --danger-text: #c22745;
+      --warning: #d97706;
+      --warning-text: #FFFFFF;
+      --shadow-shell: 0 12px 30px rgba(54, 89, 71, 0.14);
+      --shadow-card: 0 6px 20px rgba(54, 89, 71, 0.1);
+      --modal-backdrop: rgba(20, 36, 28, 0.55);
+      --focus-ring: rgba(54, 89, 71, 0.2);
+      --cancel-border: rgba(54, 89, 71, 0.3);
+      --date-icon-filter: none;
+    }
+
+    /* ================= THEME 2: FOREST - DARK (#365947 & DARK) ================= */
+    [data-theme="forest"][data-mode="dark"] {
+      --main-teal: #73B091;
+      --bg-light: #101714;
+      --bg-deep: #0A0F0D;
+      --card: #122019;
+      --panel-dark-teal: #1A2E24;
+      --border-teal: #4E7F66;
+      --border-soft: rgba(115, 176, 145, 0.38);
+      --border-subtle: rgba(115, 176, 145, 0.22);
+      --btn-teal: #365947;
+      --on-accent: #FFFFFF;
+      --input-bg: #080E0B;
+      --text-primary: #FFFFFF;
+      --text-secondary: #B7C9BF;
+      --progress-track: #060B09;
+      --progress-fill: #73B091;
+      --danger: #ff5c77;
+      --danger-bg: rgba(255, 92, 119, 0.18);
+      --danger-border: rgba(255, 92, 119, 0.45);
+      --danger-text: #ffb3c0;
+      --warning: #fbbf24;
+      --warning-text: #0A0F0D;
+      --shadow-shell: 0 14px 36px rgba(0, 0, 0, 0.6);
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.45);
+      --modal-backdrop: rgba(4, 9, 7, 0.82);
+      --focus-ring: rgba(115, 176, 145, 0.26);
+      --cancel-border: rgba(183, 201, 191, 0.32);
+      --date-icon-filter: invert(1);
     }
 
     * {
@@ -43,6 +151,7 @@
       display: flex;
       justify-content: center;
       padding: 12px;
+      transition: background 0.22s ease, color 0.22s ease;
     }
 
     /* ================= LOCK SCREEN ================= */
@@ -53,13 +162,14 @@
       background: var(--bg-deep);
       border: 1.5px solid var(--border-teal);
       border-radius: 26px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--shadow-shell);
       padding: 24px 20px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      position: relative;
     }
 
     .lock-screen.hidden {
@@ -98,7 +208,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       background: var(--progress-track);
-      border: 1px solid rgba(107, 170, 174, 0.4);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 4px;
       width: 100%;
@@ -124,7 +234,7 @@
 
     .switch-tab.active {
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       font-weight: 700;
     }
 
@@ -184,7 +294,7 @@
     .key-btn {
       height: 56px;
       border-radius: 16px;
-      border: 1px solid rgba(107, 170, 174, 0.45);
+      border: 1px solid var(--border-soft);
       background: var(--card);
       color: var(--text-primary);
       font-size: 22px;
@@ -195,7 +305,7 @@
 
     .key-btn:active {
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       transform: scale(0.95);
     }
 
@@ -223,7 +333,7 @@
       width: 250px;
       height: 250px;
       background: var(--card);
-      border: 1.5px solid rgba(107, 170, 174, 0.5);
+      border: 1.5px solid var(--border-soft);
       border-radius: 22px;
       touch-action: none;
       user-select: none;
@@ -257,7 +367,7 @@
       margin-left: -22px;
       margin-top: -22px;
       border-radius: 50%;
-      border: 2px solid rgba(107, 170, 174, 0.45);
+      border: 2px solid var(--border-soft);
       background: var(--input-bg);
       display: flex;
       align-items: center;
@@ -312,7 +422,7 @@
     }
 
     .text-link.danger {
-      color: #ff8ea1;
+      color: var(--danger-text);
     }
 
     /* ================= MAIN APP SHELL ================= */
@@ -324,7 +434,7 @@
       background: var(--bg-deep);
       border: 1.5px solid var(--border-teal);
       border-radius: 26px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-shell);
       display: none;
       flex-direction: column;
       overflow: hidden;
@@ -335,60 +445,66 @@
     }
 
     header {
-      padding: 18px 18px 12px;
+      padding: 16px 14px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .brand-wrap {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 19px;
+      font-size: 18px;
       letter-spacing: -0.3px;
       color: var(--text-primary);
     }
 
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       background: var(--main-teal);
       border-radius: 50%;
       flex-shrink: 0;
     }
 
     .e2ee-tag {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--main-teal);
       font-weight: 600;
-      letter-spacing: 0.3px;
-      padding-left: 20px;
+      letter-spacing: 0.2px;
+      padding-left: 18px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .outline-btn {
       background: var(--panel-dark-teal);
       color: var(--text-primary);
       border: 1px solid var(--border-teal);
-      padding: 8px 12px;
-      border-radius: 12px;
+      padding: 7px 9px;
+      border-radius: 11px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      line-height: 1.1;
     }
 
     .outline-btn:active {
@@ -397,11 +513,11 @@
 
     .install-btn {
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       border: none;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: none;
@@ -411,13 +527,13 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      padding: 6px 18px 14px;
+      padding: 6px 16px 14px;
     }
 
     .tab-btn {
       padding: 13px 10px;
       border-radius: 14px;
-      border: 1px solid rgba(107, 170, 174, 0.55);
+      border: 1px solid var(--border-soft);
       background: var(--panel-dark-teal);
       color: var(--text-primary);
       font-weight: 600;
@@ -429,13 +545,13 @@
     .tab-btn.active {
       background: var(--btn-teal);
       border-color: var(--border-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       font-weight: 700;
     }
 
     main {
       flex: 1;
-      padding: 0 18px 24px;
+      padding: 0 16px 24px;
       display: flex;
       flex-direction: column;
     }
@@ -448,7 +564,6 @@
       display: block;
     }
 
-    /* Extra bottom space only on Customers List so FAB doesn't cover last card */
     #viewList {
       padding-bottom: 84px;
     }
@@ -459,7 +574,7 @@
       border: 1.5px solid var(--border-teal);
       border-radius: 20px;
       padding: 20px 18px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      box-shadow: var(--shadow-card);
     }
 
     .wizard-top {
@@ -493,7 +608,7 @@
       border-radius: 99px;
       overflow: hidden;
       margin-bottom: 16px;
-      border: 1px solid rgba(107, 170, 174, 0.25);
+      border: 1px solid var(--border-subtle);
     }
 
     .progress-fill {
@@ -514,7 +629,7 @@
 
     .pill {
       background: var(--panel-dark-teal);
-      border: 1px solid rgba(107, 170, 174, 0.45);
+      border: 1px solid var(--border-soft);
       color: var(--text-secondary);
       font-size: 12px;
       padding: 4px 10px;
@@ -551,6 +666,12 @@
       color: var(--text-primary);
     }
 
+    .input-copy-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
     .step-input {
       width: 100%;
       padding: 15px 16px;
@@ -563,17 +684,50 @@
       transition: box-shadow 0.2s, border-color 0.2s;
     }
 
+    .step-input.has-copy {
+      padding-right: 48px;
+    }
+
     .step-input::placeholder {
       color: var(--text-secondary);
     }
 
     .step-input:focus {
-      box-shadow: 0 0 0 3px rgba(107, 170, 174, 0.25);
+      box-shadow: 0 0 0 3px var(--focus-ring);
     }
 
     .step-input.error {
       border-color: var(--danger);
       animation: shake 0.25s;
+    }
+
+    /* Small Copy Button inside Input Box (Right Side) */
+    .inline-copy-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--panel-dark-teal);
+      color: var(--main-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .inline-copy-btn:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    .inline-copy-btn.copied {
+      background: var(--btn-teal);
+      border-color: var(--border-teal);
+      color: var(--on-accent);
     }
 
     @keyframes shake {
@@ -617,7 +771,7 @@
       border-radius: 14px;
       border: none;
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       font-size: 18px;
       font-weight: 700;
       cursor: pointer;
@@ -642,7 +796,7 @@
 
     .stat-card {
       background: var(--card);
-      border: 1px solid rgba(107, 170, 174, 0.4);
+      border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 10px 8px;
       text-align: center;
@@ -688,7 +842,7 @@
       justify-content: space-between;
       gap: 8px;
       background: var(--panel-dark-teal);
-      border: 1px solid rgba(107, 170, 174, 0.45);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 8px 10px;
       margin-bottom: 12px;
@@ -719,14 +873,14 @@
 
     .bulk-btn.primary {
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       font-weight: 700;
     }
 
     .bulk-btn.danger {
-      background: rgba(255, 92, 119, 0.2);
+      background: var(--danger-bg);
       border-color: var(--danger);
-      color: #ffb3c0;
+      color: var(--danger-text);
     }
 
     .bulk-btn.danger:disabled {
@@ -736,7 +890,7 @@
 
     .bulk-btn.cancel {
       background: transparent;
-      border-color: rgba(184, 199, 209, 0.35);
+      border-color: var(--cancel-border);
       color: var(--text-secondary);
     }
 
@@ -748,9 +902,9 @@
 
     .customer-card {
       background: var(--card);
-      border: 1px solid rgba(107, 170, 174, 0.5);
+      border: 1px solid var(--border-soft);
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px 13px;
     }
 
     .customer-card.selecting {
@@ -778,7 +932,7 @@
       margin-top: 2px;
       font-size: 14px;
       font-weight: 800;
-      color: var(--input-bg);
+      color: var(--on-accent);
     }
 
     .customer-card.selected .select-check {
@@ -791,16 +945,64 @@
       min-width: 0;
     }
 
-    .card-head {
+    .card-top {
       display: flex;
+      justify-content: flex-end;
+      margin-bottom: 7px;
+    }
+
+    .card-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .field-box {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 8px;
-      margin-bottom: 6px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 6px 6px 10px;
+    }
+
+    .field-val {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-copy-btn {
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--panel-dark-teal);
+      color: var(--main-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .card-copy-btn:active {
+      transform: scale(0.9);
+    }
+
+    .card-copy-btn.copied {
+      background: var(--btn-teal);
+      border-color: var(--border-teal);
+      color: var(--on-accent);
     }
 
     .c-name {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -808,7 +1010,7 @@
     .date-badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3.5px 9px;
       border-radius: 99px;
       background: var(--panel-dark-teal);
       color: var(--text-primary);
@@ -817,13 +1019,13 @@
 
     .date-badge.today {
       background: var(--warning);
-      color: var(--input-bg);
+      color: var(--warning-text);
     }
 
     .date-badge.past {
-      background: rgba(255, 92, 119, 0.2);
-      color: #ff99ab;
-      border: 1px solid rgba(255, 92, 119, 0.45);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
     }
 
     .date-badge.upcoming {
@@ -835,21 +1037,21 @@
     .c-phone {
       font-size: 14px;
       color: var(--main-teal);
-      margin-bottom: 4px;
       font-weight: 600;
     }
 
     .c-purpose {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-secondary);
       line-height: 1.4;
+      padding: 0 2px;
     }
 
     .card-actions {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .act-btn {
@@ -866,7 +1068,7 @@
 
     .act-call {
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
     }
 
     .act-wa {
@@ -876,13 +1078,13 @@
 
     .act-edit {
       background: var(--input-bg);
-      border-color: rgba(107, 170, 174, 0.45);
+      border-color: var(--border-soft);
     }
 
     .act-del {
-      background: rgba(255, 92, 119, 0.18);
-      border-color: rgba(255, 92, 119, 0.45);
-      color: #ffb3c0;
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
     }
 
     .empty-state {
@@ -902,9 +1104,9 @@
       height: 60px;
       border-radius: 50%;
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       border: 3px solid var(--bg-deep);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(107, 170, 174, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 2px var(--border-soft);
       display: none;
       align-items: center;
       justify-content: center;
@@ -923,14 +1125,14 @@
 
     .center-fab:active {
       transform: translateX(-50%) scale(0.92);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--border-teal);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 2px var(--border-teal);
     }
 
     /* ================= MODALS & CUSTOM POPUPS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 7, 8, 0.82);
+      background: var(--modal-backdrop);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -950,7 +1152,7 @@
       width: 100%;
       max-width: 360px;
       padding: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      box-shadow: var(--shadow-shell);
       max-height: 90dvh;
       overflow-y: auto;
       animation: popIn 0.18s ease;
@@ -962,9 +1164,91 @@
     }
 
     .modal h3 {
-      margin-bottom: 12px;
-      font-size: 17px;
+      margin-bottom: 10px;
+      font-size: 16px;
       color: var(--text-primary);
+    }
+
+    /* Theme & Mode Selector inside Menu */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .theme-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .theme-option.active {
+      border-color: var(--border-teal);
+      background: var(--panel-dark-teal);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    .theme-swatches {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(128, 128, 128, 0.35);
+    }
+
+    .theme-name {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .theme-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--main-teal);
+      min-height: 14px;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--progress-track);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--btn-teal);
+      color: var(--on-accent);
+      font-weight: 700;
     }
 
     /* Custom Delete / Confirm Popup */
@@ -983,8 +1267,8 @@
       align-items: center;
       justify-content: center;
       font-size: 24px;
-      background: rgba(255, 92, 119, 0.16);
-      border: 1.5px solid rgba(255, 92, 119, 0.55);
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
     }
 
     .confirm-icon.teal {
@@ -1024,7 +1308,7 @@
 
     .c-btn-cancel {
       background: var(--input-bg);
-      border-color: rgba(184, 199, 209, 0.35);
+      border-color: var(--cancel-border);
       color: var(--text-secondary);
     }
 
@@ -1035,7 +1319,7 @@
 
     .c-btn-teal {
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
     }
 
     /* Passcode Modal Input */
@@ -1057,7 +1341,7 @@
 
     .sec-section {
       background: var(--input-bg);
-      border: 1px solid rgba(107, 170, 174, 0.35);
+      border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 10px 12px;
       margin-bottom: 14px;
@@ -1069,7 +1353,7 @@
       line-height: 1.45;
       padding-bottom: 8px;
       margin-bottom: 4px;
-      border-bottom: 1px solid rgba(107, 170, 174, 0.2);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .e2ee-note strong {
@@ -1085,7 +1369,7 @@
     }
 
     .sec-row + .sec-row {
-      border-top: 1px solid rgba(107, 170, 174, 0.2);
+      border-top: 1px solid var(--border-subtle);
     }
 
     .sec-info {
@@ -1135,7 +1419,7 @@
       cursor: pointer;
       inset: 0;
       background: var(--panel-dark-teal);
-      border: 1px solid rgba(107, 170, 174, 0.5);
+      border: 1px solid var(--border-soft);
       border-radius: 99px;
       transition: 0.22s;
     }
@@ -1159,7 +1443,7 @@
 
     .switch input:checked + .slider::before {
       transform: translateX(22px);
-      background: var(--input-bg);
+      background: var(--on-accent);
     }
 
     .modal-btn {
@@ -1177,7 +1461,7 @@
 
     .modal-btn.highlight {
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       font-weight: 700;
     }
 
@@ -1187,7 +1471,7 @@
 
     .modal-btn.close {
       background: var(--input-bg);
-      border: 1px solid rgba(184, 199, 209, 0.3);
+      border: 1px solid var(--cancel-border);
       color: var(--text-secondary);
       margin-top: 4px;
       margin-bottom: 0;
@@ -1202,12 +1486,12 @@
       opacity: 0;
       pointer-events: none;
       background: var(--btn-teal);
-      color: var(--input-bg);
+      color: var(--on-accent);
       font-weight: 700;
       font-size: 14px;
       padding: 10px 22px;
       border-radius: 99px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease, opacity 0.25s ease;
       z-index: 60;
       white-space: nowrap;
@@ -1219,7 +1503,7 @@
     }
 
     input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(1);
+      filter: var(--date-icon-filter);
     }
   </style>
 </head>
@@ -1295,10 +1579,12 @@
           <span class="brand-dot"></span>
           <span>Simple CRM</span>
         </div>
-        <span class="e2ee-tag">🔒 AES-256 End-to-End Encrypted</span>
+        <span class="e2ee-tag">🔒 AES-256 Encrypted</span>
       </div>
       <div class="header-actions">
         <button id="installBtn" class="install-btn">Install</button>
+        <button id="quickThemeBtn" class="outline-btn" title="Switch Theme Color">🎨</button>
+        <button id="quickModeBtn" class="outline-btn" title="Switch Dark / Light Mode">☀️</button>
         <button id="lockNowBtn" class="outline-btn" title="Lock / Security">🔓</button>
         <button id="dataBtn" class="outline-btn">Menu</button>
       </div>
@@ -1310,7 +1596,7 @@
     </div>
 
     <main>
-      <!-- STEP-BY-STEP WIZARD VIEW -->
+      <!-- STEP-BY-STEP WIZARD VIEW (1: Mobile -> 2: Name -> 3: Purpose -> 4: Date) -->
       <section id="viewAdd" class="view active">
         <div class="wizard-card">
           <div class="wizard-top">
@@ -1325,18 +1611,28 @@
           <div id="summaryPills" class="summary-pills"></div>
 
           <div class="step-panel active" data-step="1">
-            <label class="step-label" for="inputName">Customer Name</label>
-            <input id="inputName" class="step-input" type="text" placeholder="Enter customer name" autocomplete="off">
+            <label class="step-label" for="inputMobile">Mobile Number</label>
+            <div class="input-copy-wrap">
+              <input id="inputMobile" class="step-input has-copy" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" placeholder="Enter 10-digit mobile number" autocomplete="off">
+              <button id="copyMobileInputBtn" class="inline-copy-btn" type="button" title="Copy Mobile Number" aria-label="Copy Mobile Number">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
           </div>
 
           <div class="step-panel" data-step="2">
-            <label class="step-label" for="inputMobile">Mobile Number</label>
-            <input id="inputMobile" class="step-input" type="tel" inputmode="numeric" placeholder="Enter 10-digit mobile number" autocomplete="off">
+            <label class="step-label" for="inputName">Customer Name</label>
+            <div class="input-copy-wrap">
+              <input id="inputName" class="step-input has-copy" type="text" enterkeyhint="next" placeholder="Enter customer name" autocomplete="off">
+              <button id="copyNameInputBtn" class="inline-copy-btn" type="button" title="Copy Customer Name" aria-label="Copy Customer Name">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
           </div>
 
           <div class="step-panel" data-step="3">
             <label class="step-label" for="inputPurpose">Purpose</label>
-            <input id="inputPurpose" class="step-input" type="text" placeholder="Enter purpose / requirement" autocomplete="off">
+            <input id="inputPurpose" class="step-input" type="text" enterkeyhint="next" placeholder="Enter purpose / requirement" autocomplete="off">
           </div>
 
           <div class="step-panel" data-step="4">
@@ -1370,7 +1666,7 @@
           </div>
         </div>
 
-        <input id="searchInput" class="search-box" type="search" placeholder="Search name, mobile, or purpose...">
+        <input id="searchInput" class="search-box" type="search" placeholder="Search mobile, name, or purpose...">
 
         <div id="bulkBar" class="bulk-bar">
           <div class="bulk-left">
@@ -1391,11 +1687,36 @@
     <button id="quickAddFab" class="center-fab" type="button" aria-label="Add Customer" title="Add Customer">+</button>
   </div>
 
-  <!-- ================= MENU & SECURITY MODAL ================= -->
+  <!-- ================= MENU, THEME & SECURITY MODAL ================= -->
   <div id="dataModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Privacy &amp; App Lock</h3>
+      <h3>App Theme &amp; Mode</h3>
+      <div class="theme-grid">
+        <button id="themeTealBtn" class="theme-option" type="button">
+          <div class="theme-swatches">
+            <span class="swatch" style="background:#0F0F0F;"></span>
+            <span class="swatch" style="background:#6BAAAE;"></span>
+          </div>
+          <span class="theme-name">Teal</span>
+          <span class="theme-badge" id="badgeTeal"></span>
+        </button>
 
+        <button id="themeForestBtn" class="theme-option" type="button">
+          <div class="theme-swatches">
+            <span class="swatch" style="background:#365947;"></span>
+            <span class="swatch" style="background:#FFFFFF;"></span>
+          </div>
+          <span class="theme-name">Forest</span>
+          <span class="theme-badge" id="badgeForest"></span>
+        </button>
+      </div>
+
+      <div class="mode-switcher">
+        <button id="modeDarkBtn" class="mode-btn" type="button">🌙 Dark Mode</button>
+        <button id="modeLightBtn" class="mode-btn" type="button">☀️ Light Mode</button>
+      </div>
+
+      <h3>Privacy &amp; App Lock</h3>
       <div class="sec-section">
         <div class="e2ee-note">
           <strong>🔒 Always-On AES-256 Encryption:</strong> Every customer record is individually encrypted on this device. No data is ever sent to any server.
@@ -1466,6 +1787,9 @@
 
   <script>
     // Storage Keys
+    const LEGACY_THEME_KEY = "simple_crm_theme_v1";
+    const THEME_STORAGE_KEY = "simple_crm_theme_v2";
+    const MODE_STORAGE_KEY = "simple_crm_mode_v2";
     const LEGACY_PLAIN_KEY = "simple_crm_wizard_v1";
     const LEGACY_ENC_V1_KEY = "simple_crm_encrypted_v1";
     const LEGACY_PLAIN_V2_KEY = "simple_crm_plain_v2";
@@ -1478,10 +1802,44 @@
     const IDB_STORE = "keys";
     const IDB_DEVICE_KEY_ID = "device_e2ee_key";
 
+    // SVG Icons for Copy Buttons
+    const COPY_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const CHECK_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    // Theme & Mode Config (Both Themes support Dark & Light)
+    const THEME_META = {
+      teal: { name: "Teal", dark: "#0F0F0F", light: "#6BAAAE" },
+      forest: { name: "Forest", dark: "#0A0F0D", light: "#365947" }
+    };
+
+    function loadInitialAppearance() {
+      let theme = localStorage.getItem(THEME_STORAGE_KEY);
+      let mode = localStorage.getItem(MODE_STORAGE_KEY);
+
+      if (!theme || !mode) {
+        const legacy = localStorage.getItem(LEGACY_THEME_KEY);
+        if (legacy === "forest-white") {
+          theme = theme || "forest";
+          mode = mode || "light";
+        } else {
+          theme = theme || "teal";
+          mode = mode || "dark";
+        }
+      }
+
+      if (!THEME_META[theme]) theme = "teal";
+      if (mode !== "dark" && mode !== "light") mode = "dark";
+      return { theme, mode };
+    }
+
+    const initialAppearance = loadInitialAppearance();
+    let currentTheme = initialAppearance.theme;
+    let currentMode = initialAppearance.mode;
+
     // App State
     let secConfig = loadSecConfig();
-    let masterKeyBytes = null;     // 32-byte key in RAM when PIN/Pattern Lock is ON & unlocked
-    let deviceCryptoKey = null;    // Non-extractable CryptoKey when Lock is OFF
+    let masterKeyBytes = null;
+    let deviceCryptoKey = null;
     let customers = [];
     let isUnlocked = false;
 
@@ -1497,7 +1855,18 @@
     let isBusy = false;
     let hiddenAt = null;
 
-    // Elements
+    // Theme & Mode Elements
+    const themeColorMeta = document.getElementById("themeColorMeta");
+    const quickThemeBtn = document.getElementById("quickThemeBtn");
+    const quickModeBtn = document.getElementById("quickModeBtn");
+    const themeTealBtn = document.getElementById("themeTealBtn");
+    const themeForestBtn = document.getElementById("themeForestBtn");
+    const badgeTeal = document.getElementById("badgeTeal");
+    const badgeForest = document.getElementById("badgeForest");
+    const modeDarkBtn = document.getElementById("modeDarkBtn");
+    const modeLightBtn = document.getElementById("modeLightBtn");
+
+    // Lock Screen Elements
     const lockScreen = document.getElementById("lockScreen");
     const appShell = document.getElementById("appShell");
     const lockTitle = document.getElementById("lockTitle");
@@ -1546,10 +1915,13 @@
     const backBtn = document.getElementById("backBtn");
     const tickBtn = document.getElementById("tickBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const copyMobileInputBtn = document.getElementById("copyMobileInputBtn");
+    const copyNameInputBtn = document.getElementById("copyNameInputBtn");
 
+    // Step Input Order: 1 = Mobile Number, 2 = Customer Name, 3 = Purpose, 4 = Purpose Date
     const inputs = {
-      1: document.getElementById("inputName"),
-      2: document.getElementById("inputMobile"),
+      1: document.getElementById("inputMobile"),
+      2: document.getElementById("inputName"),
       3: document.getElementById("inputPurpose"),
       4: document.getElementById("inputDate")
     };
@@ -1591,6 +1963,129 @@
     const passcodeCancelBtn = document.getElementById("passcodeCancelBtn");
     const passcodeOkBtn = document.getElementById("passcodeOkBtn");
     let passcodeCallback = null;
+
+    /* ================= COPY HELPERS ================= */
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function flashCopyBtn(btn) {
+      if (!btn) return;
+      btn.classList.add("copied");
+      btn.innerHTML = CHECK_ICON_SVG;
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = COPY_ICON_SVG;
+      }, 1200);
+    }
+
+    copyMobileInputBtn.addEventListener("click", async () => {
+      const val = inputs[1].value.trim();
+      if (!val) return showToast("Enter mobile number first");
+      const ok = await copyToClipboard(val);
+      if (ok) {
+        flashCopyBtn(copyMobileInputBtn);
+        showToast("Mobile Copied ✓");
+      }
+    });
+
+    copyNameInputBtn.addEventListener("click", async () => {
+      const val = inputs[2].value.trim();
+      if (!val) return showToast("Enter name first");
+      const ok = await copyToClipboard(val);
+      if (ok) {
+        flashCopyBtn(copyNameInputBtn);
+        showToast("Name Copied ✓");
+      }
+    });
+
+    window.copyCardField = async function(btn, id, field) {
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+      const text = field === "mobile" ? c.mobile : c.name;
+      if (!text) return;
+      const ok = await copyToClipboard(text);
+      if (ok) {
+        flashCopyBtn(btn);
+        showToast(field === "mobile" ? "Mobile Copied ✓" : "Name Copied ✓");
+      }
+    };
+
+    // Keep mobile number strictly numeric (allow optional leading + for country code pastes)
+    inputs[1].addEventListener("input", (e) => {
+      const cleaned = e.target.value.replace(/(?!^\+)[^\d]/g, "");
+      if (e.target.value !== cleaned) e.target.value = cleaned;
+    });
+
+    /* ================= THEME & DARK/LIGHT MODE ENGINE ================= */
+    function applyAppearance(themeKey, modeKey, notify = false) {
+      if (!THEME_META[themeKey]) themeKey = "teal";
+      if (modeKey !== "dark" && modeKey !== "light") modeKey = "dark";
+
+      currentTheme = themeKey;
+      currentMode = modeKey;
+
+      document.documentElement.setAttribute("data-theme", themeKey);
+      document.documentElement.setAttribute("data-mode", modeKey);
+      themeColorMeta.setAttribute("content", THEME_META[themeKey][modeKey]);
+
+      localStorage.setItem(THEME_STORAGE_KEY, themeKey);
+      localStorage.setItem(MODE_STORAGE_KEY, modeKey);
+
+      quickModeBtn.textContent = modeKey === "dark" ? "☀️" : "🌙";
+      quickModeBtn.title = modeKey === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+
+      themeTealBtn.classList.toggle("active", themeKey === "teal");
+      themeForestBtn.classList.toggle("active", themeKey === "forest");
+      badgeTeal.textContent = themeKey === "teal" ? "Active ✓" : "";
+      badgeForest.textContent = themeKey === "forest" ? "Active ✓" : "";
+
+      modeDarkBtn.classList.toggle("active", modeKey === "dark");
+      modeLightBtn.classList.toggle("active", modeKey === "light");
+
+      if (notify) {
+        const modeLabel = modeKey === "dark" ? "Dark" : "Light";
+        showToast(`${THEME_META[themeKey].name} • ${modeLabel}`);
+      }
+    }
+
+    applyAppearance(currentTheme, currentMode, false);
+
+    quickThemeBtn.addEventListener("click", () => {
+      const nextTheme = currentTheme === "teal" ? "forest" : "teal";
+      applyAppearance(nextTheme, currentMode, true);
+    });
+
+    quickModeBtn.addEventListener("click", () => {
+      const nextMode = currentMode === "dark" ? "light" : "dark";
+      applyAppearance(currentTheme, nextMode, true);
+    });
+
+    themeTealBtn.addEventListener("click", () => applyAppearance("teal", currentMode, true));
+    themeForestBtn.addEventListener("click", () => applyAppearance("forest", currentMode, true));
+    modeDarkBtn.addEventListener("click", () => applyAppearance(currentTheme, "dark", true));
+    modeLightBtn.addEventListener("click", () => applyAppearance(currentTheme, "light", true));
 
     /* ================= CUSTOM POPUPS ================= */
     function openConfirmPopup({ icon = "🗑️", title, message, okText = "Delete", danger = true, onConfirm }) {
@@ -1691,7 +2186,6 @@
           deviceCryptoKey = existing;
           return existing;
         }
-        // Generate a non-extractable AES-256-GCM key bound to this device
         const newKey = await crypto.subtle.generateKey(
           { name: "AES-GCM", length: 256 },
           false,
@@ -1850,7 +2344,6 @@
       return getOrCreateDeviceKey();
     }
 
-    // Encrypt EVERY SINGLE customer record individually with its own random IV
     async function encryptSingleRecord(record, aesKey) {
       const plainBytes = enc.encode(JSON.stringify(record));
       if (hasWebCrypto && aesKey) {
@@ -1891,7 +2384,6 @@
         encryptedList.push(await encryptSingleRecord(c, aesKey));
       }
       localStorage.setItem(E2EE_RECORDS_KEY, JSON.stringify(encryptedList));
-      // Purge any legacy unencrypted or old-format keys
       localStorage.removeItem(LEGACY_PLAIN_KEY);
       localStorage.removeItem(LEGACY_PLAIN_V2_KEY);
       localStorage.removeItem(LEGACY_SECURE_V2_KEY);
@@ -1909,7 +2401,6 @@
       return result;
     }
 
-    // Legacy v2 & v1 decryptors for seamless migration
     async function decryptLegacyV2Blob(cipherStr, mkBytes) {
       const pkg = JSON.parse(cipherStr);
       if (pkg.m === "aes" && hasWebCrypto) {
@@ -1947,7 +2438,6 @@
       return JSON.parse(text.slice("CRM_LOCK_OK:".length));
     }
 
-    // Encrypted Backup File Crypto (.crmenc)
     async function encryptBackupFile(dataArray, passcode) {
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -2591,7 +3081,6 @@
     tabAdd.addEventListener("click", () => switchTab("add"));
     tabList.addEventListener("click", () => switchTab("list"));
 
-    // Center Quick-Add (+) Button — visible only on Customers list
     quickAddFab.addEventListener("click", () => {
       dataModal.classList.remove("open");
       exitSelectMode();
@@ -2627,10 +3116,10 @@
 
       const pills = [];
       if (currentStep > 1 && inputs[1].value.trim()) {
-        pills.push(`<span class="pill">Name: <strong>${escapeHtml(inputs[1].value.trim())}</strong></span>`);
+        pills.push(`<span class="pill">Mob: <strong>${escapeHtml(inputs[1].value.trim())}</strong></span>`);
       }
       if (currentStep > 2 && inputs[2].value.trim()) {
-        pills.push(`<span class="pill">Mob: <strong>${escapeHtml(inputs[2].value.trim())}</strong></span>`);
+        pills.push(`<span class="pill">Name: <strong>${escapeHtml(inputs[2].value.trim())}</strong></span>`);
       }
       if (currentStep > 3 && inputs[3].value.trim()) {
         pills.push(`<span class="pill">Purpose: <strong>${escapeHtml(inputs[3].value.trim())}</strong></span>`);
@@ -2654,7 +3143,8 @@
         return false;
       }
 
-      if (currentStep === 2) {
+      // Step 1 is Mobile Number
+      if (currentStep === 1) {
         const digits = val.replace(/\D/g, "");
         if (digits.length < 10) {
           el.classList.add("error");
@@ -2686,8 +3176,8 @@
       } else {
         const record = {
           id: editingId || Date.now().toString(),
-          name: inputs[1].value.trim(),
-          mobile: inputs[2].value.trim(),
+          mobile: inputs[1].value.trim(),
+          name: inputs[2].value.trim(),
           purpose: inputs[3].value.trim(),
           date: inputs[4].value,
           updatedAt: new Date().toISOString()
@@ -2832,11 +3322,19 @@
           <div class="${cardClasses}" ${clickAttr}>
             ${selectMode ? `<div class="select-check">${isSelected ? "✓" : ""}</div>` : ""}
             <div class="card-body">
-              <div class="card-head">
-                <div class="c-name">${escapeHtml(c.name)}</div>
+              <div class="card-top">
                 <span class="date-badge ${badgeClass}">${badgeText}</span>
               </div>
-              <div class="c-phone">${escapeHtml(c.mobile)}</div>
+              <div class="card-fields">
+                <div class="field-box">
+                  <div class="c-phone field-val">${escapeHtml(c.mobile)}</div>
+                  ${!selectMode ? `<button type="button" class="card-copy-btn" title="Copy Mobile" aria-label="Copy Mobile" onclick="copyCardField(this, '${c.id}', 'mobile')">${COPY_ICON_SVG}</button>` : ""}
+                </div>
+                <div class="field-box">
+                  <div class="c-name field-val">${escapeHtml(c.name)}</div>
+                  ${!selectMode ? `<button type="button" class="card-copy-btn" title="Copy Name" aria-label="Copy Name" onclick="copyCardField(this, '${c.id}', 'name')">${COPY_ICON_SVG}</button>` : ""}
+                </div>
+              </div>
               <div class="c-purpose">${escapeHtml(c.purpose)}</div>
               ${!selectMode ? `
                 <div class="card-actions">
@@ -2877,7 +3375,6 @@
       renderList();
     });
 
-    // Instant Custom Popup for Bulk Delete
     deleteSelectedBtn.addEventListener("click", () => {
       const count = selectedIds.size;
       if (!count) return;
@@ -2908,8 +3405,8 @@
       const c = customers.find(x => x.id === id);
       if (!c) return;
       editingId = c.id;
-      inputs[1].value = c.name;
-      inputs[2].value = c.mobile;
+      inputs[1].value = c.mobile;
+      inputs[2].value = c.name;
       inputs[3].value = c.purpose;
       inputs[4].value = c.date;
       currentStep = 1;
@@ -2917,7 +3414,6 @@
       updateWizardUI(true);
     };
 
-    // Instant Custom Popup for Single Delete
     window.deleteCustomer = function(id) {
       const c = customers.find(x => x.id === id);
       if (!c) return;
@@ -2968,7 +3464,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // Encrypted Backup Export (.crmenc)
     document.getElementById("exportEncBtn").addEventListener("click", () => {
       if (!customers.length) return showToast("No data to backup");
       dataModal.classList.remove("open");
@@ -2990,14 +3485,13 @@
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       if (!customers.length) return showToast("No data to export");
-      const rows = [["Customer Name", "Mobile Number", "Purpose", "Purpose Date"]];
-      customers.forEach(c => rows.push([c.name, c.mobile, c.purpose, c.date]));
+      const rows = [["Mobile Number", "Customer Name", "Purpose", "Purpose Date"]];
+      customers.forEach(c => rows.push([c.mobile, c.name, c.purpose, c.date]));
       const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       downloadFile(csv, `crm-export-${getTodayISO()}.csv`, "text/csv;charset=utf-8;");
       dataModal.classList.remove("open");
     });
 
-    // Restore Encrypted (.crmenc) or Legacy (.json) Backup
     const importFile = document.getElementById("importFile");
     document.getElementById("importBackupBtn").addEventListener("click", () => importFile.click());
     importFile.addEventListener("change", (e) => {
@@ -3073,26 +3567,22 @@
 
     /* ================= APP STARTUP ================= */
     async function initApp() {
-      // Case 1: PIN or Pattern lock is ON -> stay locked until user unlocks
       if (anyLockEnabled()) {
         openLockScreen("unlock");
         return;
       }
 
-      // Case 2: Migrating from older v1 PIN-encrypted storage
       if (localStorage.getItem(LEGACY_ENC_V1_KEY)) {
         openLockScreen("migrate_v1");
         return;
       }
 
-      // Case 3: No screen lock ON -> still decrypt per-record E2EE using device-bound IndexedDB key
       const devKey = await getOrCreateDeviceKey();
       try {
         const loaded = await loadE2EERecordsWithKey(devKey);
         if (loaded !== null) {
           customers = loaded;
         } else {
-          // Migrate any old plain records into per-record AES-256-GCM encryption
           const rawLegacy = localStorage.getItem(LEGACY_PLAIN_V2_KEY) || localStorage.getItem(LEGACY_PLAIN_KEY);
           if (rawLegacy) {
             const parsed = JSON.parse(rawLegacy);
