@@ -1,11 +1,14 @@
 {
+  "id": "./",
   "name": "Simple CRM",
   "short_name": "Simple CRM",
+  "description": "Offline AES-256 Encrypted Simple CRM",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#354E3D",
-  "theme_color": "#354E3D",
+  "orientation": "portrait",
+  "background_color": "#365947",
+  "theme_color": "#365947",
   "icons": [
     {
       "src": "./icon-512.png",
