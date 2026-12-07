@@ -524,22 +524,24 @@
       display: none;
     }
 
+    /* 3 Mode Tabs: + Entry | Customers | Report */
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       padding: 6px 16px 14px;
     }
 
     .tab-btn {
-      padding: 13px 10px;
-      border-radius: 14px;
+      padding: 11px 6px;
+      border-radius: 13px;
       border: 1px solid var(--border-soft);
       background: var(--panel-dark-teal);
       color: var(--text-primary);
       font-weight: 600;
-      font-size: 15px;
+      font-size: 13.5px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -787,7 +789,7 @@
       transform: scale(0.98);
     }
 
-    /* Customers List View */
+    /* ================= CUSTOMERS LIST VIEW ================= */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -905,7 +907,7 @@
       background: var(--card);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
-      padding: 12px 13px;
+      padding: 11px 12px;
     }
 
     .customer-card.selecting {
@@ -946,10 +948,44 @@
       min-width: 0;
     }
 
+    /* Card Top: Date badge on left, small Edit & Delete icon buttons on right */
     .card-top {
       display: flex;
-      justify-content: flex-end;
-      margin-bottom: 7px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .top-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--panel-dark-teal);
+      color: var(--main-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .top-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .top-icon-btn.del {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
     }
 
     .card-fields {
@@ -1002,9 +1038,17 @@
       color: var(--on-accent);
     }
 
+    /* Mobile Number: Extra Bold (800) vs Customer Name: Medium (500) */
+    .c-phone {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      color: var(--main-teal);
+    }
+
     .c-name {
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 500;
       color: var(--text-primary);
     }
 
@@ -1035,12 +1079,6 @@
       border: 1px solid var(--border-teal);
     }
 
-    .c-phone {
-      font-size: 14px;
-      color: var(--main-teal);
-      font-weight: 600;
-    }
-
     .c-purpose {
       font-size: 13.5px;
       color: var(--text-secondary);
@@ -1048,51 +1086,304 @@
       padding: 0 2px;
     }
 
-    .card-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .act-btn {
-      padding: 9px 4px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .act-call {
-      background: var(--btn-teal);
-      color: var(--on-accent);
-    }
-
-    .act-wa {
-      background: var(--panel-dark-teal);
-      border-color: var(--border-teal);
-    }
-
-    .act-edit {
-      background: var(--input-bg);
-      border-color: var(--border-soft);
-    }
-
-    .act-del {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
     .empty-state {
       text-align: center;
       color: var(--text-secondary);
       padding: 40px 16px;
       font-size: 14px;
+    }
+
+    /* ================= DAILY MANAGER REPORT VIEW ================= */
+    .report-date-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .date-nav-btn {
+      width: 38px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .date-nav-btn:active {
+      background: var(--btn-teal);
+      color: var(--on-accent);
+    }
+
+    .report-date-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-teal);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .report-today-btn {
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-teal);
+      background: var(--panel-dark-teal);
+      color: var(--main-teal);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .report-summary-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rep-sum-box {
+      background: var(--panel-dark-teal);
+      border: 1.5px solid var(--border-teal);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rep-sum-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .rep-sum-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--main-teal);
+    }
+
+    .report-section {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .report-sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--main-teal);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+    }
+
+    .metric-row + .metric-row {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .metric-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .step-mini-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-mini-btn.plus {
+      background: var(--btn-teal);
+      border-color: var(--border-teal);
+      color: var(--on-accent);
+    }
+
+    .step-mini-btn:active {
+      transform: scale(0.9);
+    }
+
+    .metric-input {
+      width: 48px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .metric-input::-webkit-outer-spin-button,
+    .metric-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .metric-input:focus {
+      border-color: var(--border-teal);
+    }
+
+    .reason-group {
+      margin-bottom: 10px;
+    }
+
+    .reason-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .reason-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .reason-label span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .reason-textarea {
+      width: 100%;
+      min-height: 62px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.2px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.4;
+      resize: vertical;
+      outline: none;
+    }
+
+    .reason-textarea::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .reason-textarea:focus {
+      border-color: var(--border-teal);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    .report-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .rep-act-btn {
+      padding: 13px 10px;
+      border-radius: 13px;
+      border: 1px solid var(--border-teal);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .rep-act-btn.primary {
+      background: var(--btn-teal);
+      color: var(--on-accent);
+    }
+
+    .rep-act-btn.secondary {
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+    }
+
+    .rep-act-btn:active {
+      transform: scale(0.97);
+    }
+
+    .report-preview-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    .report-reset-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     /* ================= CENTER QUICK-ADD (+) BUTTON (CUSTOMERS LIST ONLY) ================= */
@@ -1592,8 +1883,9 @@
     </header>
 
     <div class="tabs">
-      <button id="tabAdd" class="tab-btn active">+ New Entry</button>
+      <button id="tabAdd" class="tab-btn active">+ Entry</button>
       <button id="tabList" class="tab-btn">Customers (<span id="countBadge">0</span>)</button>
+      <button id="tabReport" class="tab-btn">📊 Report</button>
     </div>
 
     <main>
@@ -1682,6 +1974,169 @@
 
         <div id="customerList" class="customer-list"></div>
       </section>
+
+      <!-- DAILY MANAGER REPORT VIEW -->
+      <section id="viewReport" class="view">
+        <div class="report-date-bar">
+          <button id="repPrevDateBtn" class="date-nav-btn" type="button" title="Previous Day">‹</button>
+          <input id="reportDateInput" class="report-date-input" type="date">
+          <button id="repNextDateBtn" class="date-nav-btn" type="button" title="Next Day">›</button>
+          <button id="repTodayBtn" class="report-today-btn" type="button">Today</button>
+        </div>
+
+        <div class="report-summary-strip">
+          <div class="rep-sum-box">
+            <span class="rep-sum-lbl">Total Calls</span>
+            <span id="repTotalCalls" class="rep-sum-val">0</span>
+          </div>
+          <div class="rep-sum-box">
+            <span class="rep-sum-lbl">Total Sales</span>
+            <span id="repTotalSales" class="rep-sum-val">0</span>
+          </div>
+        </div>
+
+        <!-- Call Metrics -->
+        <div class="report-section">
+          <div class="report-sec-title">
+            <span>📞 Call Report</span>
+            <span>Auto-saved 🔒</span>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-info">
+              <span class="metric-label">Outgoing Calls</span>
+              <span class="metric-sub">അങ്ങോട്ട് വിളിച്ച കോൾ</span>
+            </div>
+            <div class="stepper">
+              <button class="step-mini-btn" type="button" data-field="outgoingCalls" data-delta="-1">−</button>
+              <input class="metric-input" type="number" inputmode="numeric" min="0" data-field="outgoingCalls" value="0">
+              <button class="step-mini-btn plus" type="button" data-field="outgoingCalls" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-info">
+              <span class="metric-label">Incoming Calls Attended</span>
+              <span class="metric-sub">ഇങ്ങോട്ട് വന്ന് അറ്റൻഡ് ചെയ്തത്</span>
+            </div>
+            <div class="stepper">
+              <button class="step-mini-btn" type="button" data-field="incomingCalls" data-delta="-1">−</button>
+              <input class="metric-input" type="number" inputmode="numeric" min="0" data-field="incomingCalls" value="0">
+              <button class="step-mini-btn plus" type="button" data-field="incomingCalls" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-info">
+              <span class="metric-label">Outgoing Call Visits</span>
+              <span class="metric-sub">വിളിച്ചതിൽ സ്റ്റോറിൽ വിസിറ്റ് ചെയ്തവർ</span>
+            </div>
+            <div class="stepper">
+              <button class="step-mini-btn" type="button" data-field="callVisits" data-delta="-1">−</button>
+              <input class="metric-input" type="number" inputmode="numeric" min="0" data-field="callVisits" value="0">
+              <button class="step-mini-btn plus" type="button" data-field="callVisits" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-info">
+              <span class="metric-label">Call Follow-up Sales</span>
+              <span class="metric-sub">കോൾ ഫോളോ-അപ്പ് വഴി ലഭിച്ച സെയിൽ</span>
+            </div>
+            <div class="stepper">
+              <button class="step-mini-btn" type="button" data-field="callSales" data-delta="-1">−</button>
+              <input class="metric-input" type="number" inputmode="numeric" min="0" data-field="callSales" value="0">
+              <button class="step-mini-btn plus" type="button" data-field="callSales" data-delta="1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Walk-in & Store Metrics -->
+        <div class="report-section">
+          <div class="report-sec-title">
+            <span>🚶 Walk-in &amp; Store</span>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-info">
+              <span class="metric-label">Walk-in Attended</span>
+              <span class="metric-sub">അറ്റൻഡ് ചെയ്ത വോക്ക്-ഇൻ കസ്റ്റമർ</span>
+            </div>
+            <div class="stepper">
+              <button class="step-mini-btn" type="button" data-field="walkinAttended" data-delta="-1">−</button>
+              <input class="metric-input" type="number" inputmode="numeric" min="0" data-field="walkinAttended" value="0">
+              <button class="step-mini-btn plus" type="button" data-field="walkinAttended" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-info">
+              <span class="metric-label">Walk-in Sales</span>
+              <span class="metric-sub">വോക്ക്-ഇൻ സെയിൽ ലഭിച്ചത്</span>
+            </div>
+            <div class="stepper">
+              <button class="step-mini-btn" type="button" data-field="walkinSales" data-delta="-1">−</button>
+              <input class="metric-input" type="number" inputmode="numeric" min="0" data-field="walkinSales" value="0">
+              <button class="step-mini-btn plus" type="button" data-field="walkinSales" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-info">
+              <span class="metric-label">Accessories Sold</span>
+              <span class="metric-sub">വിറ്റ ആക്സസറീസ് എണ്ണം</span>
+            </div>
+            <div class="stepper">
+              <button class="step-mini-btn" type="button" data-field="accessoriesSold" data-delta="-1">−</button>
+              <input class="metric-input" type="number" inputmode="numeric" min="0" data-field="accessoriesSold" value="0">
+              <button class="step-mini-btn plus" type="button" data-field="accessoriesSold" data-delta="1">+</button>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-info">
+              <span class="metric-label">Reviews Done</span>
+              <span class="metric-sub">ചെയ്യിപ്പിച്ച റിവ്യൂ എണ്ണം</span>
+            </div>
+            <div class="stepper">
+              <button class="step-mini-btn" type="button" data-field="reviewsDone" data-delta="-1">−</button>
+              <input class="metric-input" type="number" inputmode="numeric" min="0" data-field="reviewsDone" value="0">
+              <button class="step-mini-btn plus" type="button" data-field="reviewsDone" data-delta="1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reasons / Remarks -->
+        <div class="report-section">
+          <div class="report-sec-title">
+            <span>📝 Reasons / Remarks</span>
+          </div>
+
+          <div class="reason-group">
+            <label class="reason-label" for="repCallReason">
+              Call Customer Reason <span>(കോൾ വഴി വന്ന കസ്റ്റമർ കാരണം)</span>
+            </label>
+            <textarea id="repCallReason" class="reason-textarea" placeholder="e.g., Price inquiry, exchange check, stock enquiry..."></textarea>
+          </div>
+
+          <div class="reason-group">
+            <label class="reason-label" for="repWalkinLostReason">
+              Walk-in Lost Reason <span>(വോക്ക്-ഇൻ ലോസ്റ്റ് ആയ കാരണം)</span>
+            </label>
+            <textarea id="repWalkinLostReason" class="reason-textarea" placeholder="e.g., Color out of stock, budget mismatch, EMI issue..."></textarea>
+          </div>
+        </div>
+
+        <!-- Copy & WhatsApp Share for Manager -->
+        <div class="report-actions">
+          <button id="copyReportBtn" class="rep-act-btn primary" type="button">📋 Copy Report</button>
+          <button id="shareReportWaBtn" class="rep-act-btn secondary" type="button">📤 WhatsApp</button>
+        </div>
+
+        <div id="reportPreview" class="report-preview-box"></div>
+
+        <button id="clearReportBtn" class="report-reset-btn" type="button">Reset This Day's Report</button>
+      </section>
     </main>
 
     <!-- CENTER QUICK-ADD (+) BUTTON — VISIBLE ONLY IN CUSTOMERS LIST -->
@@ -1720,7 +2175,7 @@
       <h3>Privacy &amp; App Lock</h3>
       <div class="sec-section">
         <div class="e2ee-note">
-          <strong>🔒 Always-On AES-256 Encryption:</strong> Every customer record is individually encrypted on this device. No data is ever sent to any server.
+          <strong>🔒 Always-On AES-256 Encryption:</strong> Every customer record and daily report is encrypted on this device. No data is ever sent to any server.
         </div>
 
         <div class="sec-row">
@@ -1749,7 +2204,7 @@
       <h3>Encrypted Backup &amp; Export</h3>
       <button id="exportEncBtn" class="modal-btn highlight">🔒 Download Encrypted Backup (.crmenc)</button>
       <button id="importBackupBtn" class="modal-btn">Restore Backup (.crmenc / .json)</button>
-      <button id="exportCsvBtn" class="modal-btn">Download CSV (Excel)</button>
+      <button id="exportCsvBtn" class="modal-btn">Download Customers CSV (Excel)</button>
       <input id="importFile" type="file" accept=".crmenc,.json" style="display:none">
       <button id="closeModalBtn" class="modal-btn close">Close</button>
     </div>
@@ -1797,17 +2252,20 @@
     const LEGACY_SECURE_V2_KEY = "simple_crm_secure_v2";
     const SEC_CONFIG_KEY = "simple_crm_security_v2";
     const E2EE_RECORDS_KEY = "simple_crm_e2ee_v3";
+    const E2EE_REPORTS_KEY = "simple_crm_reports_e2ee_v1";
 
     // IndexedDB for device-bound non-extractable AES-256 key (when screen lock is OFF)
     const IDB_NAME = "simple_crm_vault_db";
     const IDB_STORE = "keys";
     const IDB_DEVICE_KEY_ID = "device_e2ee_key";
 
-    // SVG Icons for Copy Buttons
+    // SVG Icons
     const COPY_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
     const CHECK_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    const EDIT_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+    const DELETE_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>`;
 
-    // Theme & Mode Config (Both Themes support Dark & Light)
+    // Theme & Mode Config
     const THEME_META = {
       teal: { name: "Teal", dark: "#0F0F0F", light: "#6BAAAE" },
       forest: { name: "Forest", dark: "#0A0F0D", light: "#365947" }
@@ -1842,6 +2300,7 @@
     let masterKeyBytes = null;
     let deviceCryptoKey = null;
     let customers = [];
+    let dailyReports = {};
     let isUnlocked = false;
 
     let currentStep = 1;
@@ -1855,6 +2314,20 @@
     let tempSecret = "";
     let isBusy = false;
     let hiddenAt = null;
+
+    // Report State
+    let selectedReportDate = getTodayISO();
+    let reportSaveTimer = null;
+    const REPORT_NUMERIC_FIELDS = [
+      "outgoingCalls",
+      "incomingCalls",
+      "callVisits",
+      "callSales",
+      "walkinAttended",
+      "walkinSales",
+      "accessoriesSold",
+      "reviewsDone"
+    ];
 
     // Theme & Mode Elements
     const themeColorMeta = document.getElementById("themeColorMeta");
@@ -1905,8 +2378,10 @@
     const quickAddFab = document.getElementById("quickAddFab");
     const tabAdd = document.getElementById("tabAdd");
     const tabList = document.getElementById("tabList");
+    const tabReport = document.getElementById("tabReport");
     const viewAdd = document.getElementById("viewAdd");
     const viewList = document.getElementById("viewList");
+    const viewReport = document.getElementById("viewReport");
     const countBadge = document.getElementById("countBadge");
     const stepPanels = document.querySelectorAll(".step-panel");
     const stepCounter = document.getElementById("stepCounter");
@@ -1940,6 +2415,22 @@
     const deleteSelectedBtn = document.getElementById("deleteSelectedBtn");
     const cancelSelectBtn = document.getElementById("cancelSelectBtn");
 
+    // Report UI Elements
+    const reportDateInput = document.getElementById("reportDateInput");
+    const repPrevDateBtn = document.getElementById("repPrevDateBtn");
+    const repNextDateBtn = document.getElementById("repNextDateBtn");
+    const repTodayBtn = document.getElementById("repTodayBtn");
+    const repTotalCalls = document.getElementById("repTotalCalls");
+    const repTotalSales = document.getElementById("repTotalSales");
+    const repCallReason = document.getElementById("repCallReason");
+    const repWalkinLostReason = document.getElementById("repWalkinLostReason");
+    const reportPreview = document.getElementById("reportPreview");
+    const copyReportBtn = document.getElementById("copyReportBtn");
+    const shareReportWaBtn = document.getElementById("shareReportWaBtn");
+    const clearReportBtn = document.getElementById("clearReportBtn");
+    const metricInputs = document.querySelectorAll(".metric-input");
+    const stepperButtons = document.querySelectorAll(".step-mini-btn");
+
     const dataModal = document.getElementById("dataModal");
     const pinToggle = document.getElementById("pinToggle");
     const patternToggle = document.getElementById("patternToggle");
@@ -1964,6 +2455,17 @@
     const passcodeCancelBtn = document.getElementById("passcodeCancelBtn");
     const passcodeOkBtn = document.getElementById("passcodeOkBtn");
     let passcodeCallback = null;
+
+    function getTodayISO() {
+      return new Date().toLocaleDateString("en-CA");
+    }
+
+    function shiftISODate(isoStr, days) {
+      const [y, m, d] = isoStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + days);
+      return dt.toLocaleDateString("en-CA");
+    }
 
     /* ================= COPY HELPERS ================= */
     async function copyToClipboard(text) {
@@ -2033,7 +2535,7 @@
       }
     };
 
-    // Keep mobile number strictly numeric (allow optional leading + for country code pastes)
+    // Keep mobile number strictly numeric (allow optional leading +)
     inputs[1].addEventListener("input", (e) => {
       const cleaned = e.target.value.replace(/(?!^\+)[^\d]/g, "");
       if (e.target.value !== cleaned) e.target.value = cleaned;
@@ -2390,6 +2892,17 @@
       localStorage.removeItem(LEGACY_SECURE_V2_KEY);
     }
 
+    async function persistReports() {
+      const aesKey = await getActiveAesCryptoKey();
+      const env = await encryptSingleRecord(dailyReports, aesKey);
+      localStorage.setItem(E2EE_REPORTS_KEY, JSON.stringify(env));
+    }
+
+    async function persistAllData() {
+      await persistCustomers();
+      await persistReports();
+    }
+
     async function loadE2EERecordsWithKey(aesKey) {
       const raw = localStorage.getItem(E2EE_RECORDS_KEY);
       if (!raw) return null;
@@ -2400,6 +2913,18 @@
         result.push(await decryptSingleRecord(env, aesKey));
       }
       return result;
+    }
+
+    async function loadE2EEReportsWithKey(aesKey) {
+      const raw = localStorage.getItem(E2EE_REPORTS_KEY);
+      if (!raw) return {};
+      try {
+        const env = JSON.parse(raw);
+        const parsed = await decryptSingleRecord(env, aesKey);
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch {
+        return {};
+      }
     }
 
     async function decryptLegacyV2Blob(cipherStr, mkBytes) {
@@ -2439,15 +2964,15 @@
       return JSON.parse(text.slice("CRM_LOCK_OK:".length));
     }
 
-    async function encryptBackupFile(dataArray, passcode) {
+    async function encryptBackupFile(dataArray, reportsObj, passcode) {
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const key = await deriveKeyFromSecret(passcode, salt, 150000);
-      const plain = enc.encode(JSON.stringify({ app: "SimpleCRM", records: dataArray }));
+      const plain = enc.encode(JSON.stringify({ app: "SimpleCRM", records: dataArray, reports: reportsObj }));
       const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain);
       return JSON.stringify({
         type: "SIMPLE_CRM_E2EE_BACKUP",
-        v: 1,
+        v: 2,
         s: bytesToB64(salt),
         i: bytesToB64(iv),
         c: bytesToB64(new Uint8Array(ct))
@@ -2463,7 +2988,10 @@
       );
       const parsed = JSON.parse(dec.decode(plainBuf));
       if (!parsed || !Array.isArray(parsed.records)) throw new Error("Invalid");
-      return parsed.records;
+      return {
+        records: parsed.records,
+        reports: parsed.reports && typeof parsed.reports === "object" ? parsed.reports : null
+      };
     }
 
     /* ================= LOCK SCREEN UI ================= */
@@ -2578,6 +3106,7 @@
       updateWizardUI(false);
       updateFabVisibility();
       if (viewList.classList.contains("active")) renderList();
+      if (viewReport.classList.contains("active")) renderReportUI();
     }
 
     function lockAppNow() {
@@ -2585,6 +3114,7 @@
       isUnlocked = false;
       masterKeyBytes = null;
       customers = [];
+      dailyReports = {};
       customerList.innerHTML = "";
       exitSelectMode();
       dataModal.classList.remove("open");
@@ -2605,6 +3135,7 @@
         customers = legacyV2 ? await decryptLegacyV2Blob(legacyV2, mkBytes) : [];
         await persistCustomers();
       }
+      dailyReports = await loadE2EEReportsWithKey(aesKey);
     }
 
     switchPinBtn.addEventListener("click", () => {
@@ -2643,6 +3174,7 @@
           try {
             const decrypted = await decryptLegacyV1(oldRaw, enteredPin);
             customers = Array.isArray(decrypted) ? decrypted : [];
+            dailyReports = {};
             masterKeyBytes = generateMasterKeyBytes();
             secConfig = {
               pinEnabled: true,
@@ -2653,7 +3185,7 @@
             };
             saveSecConfig();
             await clearDeviceKey();
-            await persistCustomers();
+            await persistAllData();
             localStorage.removeItem(LEGACY_ENC_V1_KEY);
             showUnlockedApp();
           } catch {
@@ -2691,7 +3223,7 @@
           secConfig.preferred = "pin";
           saveSecConfig();
           await clearDeviceKey();
-          await persistCustomers();
+          await persistAllData();
           showUnlockedApp();
           showToast("PIN Lock & E2EE Active 🔒");
         } else if (lockMode === "change_pin1") {
@@ -2853,7 +3385,7 @@
           secConfig.preferred = "pattern";
           saveSecConfig();
           await clearDeviceKey();
-          await persistCustomers();
+          await persistAllData();
           clearPatternUI();
           showUnlockedApp();
           showToast("Pattern Lock & E2EE Active 🔒");
@@ -2938,7 +3470,7 @@
             if (!secConfig.patternEnabled) {
               masterKeyBytes = null;
               saveSecConfig();
-              await persistCustomers();
+              await persistAllData();
               showToast("PIN Lock OFF (E2EE Still Active)");
             } else {
               secConfig.preferred = "pattern";
@@ -2972,7 +3504,7 @@
             if (!secConfig.pinEnabled) {
               masterKeyBytes = null;
               saveSecConfig();
-              await persistCustomers();
+              await persistAllData();
               showToast("Pattern Lock OFF (E2EE Still Active)");
             } else {
               secConfig.preferred = "pin";
@@ -3008,12 +3540,13 @@
       openConfirmPopup({
         icon: "⚠️",
         title: "Reset App & Erase Data?",
-        message: "Because records are end-to-end encrypted, resetting the forgotten lock will permanently erase all saved customers on this phone.",
+        message: "Because records are end-to-end encrypted, resetting the forgotten lock will permanently erase all saved customers and reports on this phone.",
         okText: "Erase & Reset",
         danger: true,
         onConfirm: async () => {
           localStorage.removeItem(SEC_CONFIG_KEY);
           localStorage.removeItem(E2EE_RECORDS_KEY);
+          localStorage.removeItem(E2EE_REPORTS_KEY);
           localStorage.removeItem(LEGACY_SECURE_V2_KEY);
           localStorage.removeItem(LEGACY_PLAIN_V2_KEY);
           localStorage.removeItem(LEGACY_PLAIN_KEY);
@@ -3022,7 +3555,8 @@
           secConfig = loadSecConfig();
           masterKeyBytes = null;
           customers = [];
-          await persistCustomers();
+          dailyReports = {};
+          await persistAllData();
           showUnlockedApp();
           showToast("App Reset Complete");
         }
@@ -3038,11 +3572,187 @@
       }
     });
 
-    /* ================= CRM CORE LOGIC ================= */
-    function getTodayISO() {
-      return new Date().toLocaleDateString("en-CA");
+    /* ================= DAILY MANAGER REPORT ENGINE ================= */
+    function createEmptyReport() {
+      return {
+        outgoingCalls: 0,
+        incomingCalls: 0,
+        callVisits: 0,
+        callSales: 0,
+        walkinAttended: 0,
+        walkinSales: 0,
+        accessoriesSold: 0,
+        reviewsDone: 0,
+        callReason: "",
+        walkinLostReason: ""
+      };
     }
 
+    function getReportForDate(isoDate) {
+      const saved = dailyReports[isoDate];
+      if (!saved || typeof saved !== "object") return createEmptyReport();
+      return { ...createEmptyReport(), ...saved };
+    }
+
+    function buildFormattedReportText(isoDate, rep) {
+      const totalCalls = (Number(rep.outgoingCalls) || 0) + (Number(rep.incomingCalls) || 0);
+      const totalSales = (Number(rep.callSales) || 0) + (Number(rep.walkinSales) || 0);
+      const callReasonText = (rep.callReason || "").trim() || "Nil";
+      const walkinLostText = (rep.walkinLostReason || "").trim() || "Nil";
+
+      return [
+        `📊 *DAILY REPORT*`,
+        `📅 Date: ${formatDisplayDate(isoDate)}`,
+        ``,
+        `📞 *CALL SUMMARY*`,
+        `• Total Calls: ${totalCalls}`,
+        `• Outgoing Calls: ${rep.outgoingCalls}`,
+        `• Incoming Calls Attended: ${rep.incomingCalls}`,
+        `• Outgoing Call Store Visits: ${rep.callVisits}`,
+        `• Call Follow-up Sales: ${rep.callSales}`,
+        ``,
+        `🚶 *WALK-IN & STORE*`,
+        `• Walk-in Attended: ${rep.walkinAttended}`,
+        `• Walk-in Sales: ${rep.walkinSales}`,
+        `• Total Sales: ${totalSales}`,
+        `• Accessories Sold: ${rep.accessoriesSold}`,
+        `• Reviews Done: ${rep.reviewsDone}`,
+        ``,
+        `📝 *REASONS*`,
+        `• Call Customer Reason: ${callReasonText}`,
+        `• Walk-in Lost Reason: ${walkinLostText}`
+      ].join("\n");
+    }
+
+    function renderReportUI() {
+      reportDateInput.value = selectedReportDate;
+      const rep = getReportForDate(selectedReportDate);
+
+      metricInputs.forEach(inp => {
+        const field = inp.dataset.field;
+        inp.value = Number(rep[field]) || 0;
+      });
+
+      repCallReason.value = rep.callReason || "";
+      repWalkinLostReason.value = rep.walkinLostReason || "";
+
+      updateReportSummaryAndPreview(rep);
+    }
+
+    function updateReportSummaryAndPreview(rep) {
+      const totalCalls = (Number(rep.outgoingCalls) || 0) + (Number(rep.incomingCalls) || 0);
+      const totalSales = (Number(rep.callSales) || 0) + (Number(rep.walkinSales) || 0);
+      repTotalCalls.textContent = totalCalls;
+      repTotalSales.textContent = totalSales;
+      reportPreview.textContent = buildFormattedReportText(selectedReportDate, rep);
+    }
+
+    function saveReportField(field, value, immediate = false) {
+      const rep = getReportForDate(selectedReportDate);
+      if (REPORT_NUMERIC_FIELDS.includes(field)) {
+        const num = Math.max(0, parseInt(value, 10) || 0);
+        rep[field] = num;
+      } else {
+        rep[field] = String(value || "");
+      }
+      rep.updatedAt = new Date().toISOString();
+      dailyReports[selectedReportDate] = rep;
+      updateReportSummaryAndPreview(rep);
+
+      clearTimeout(reportSaveTimer);
+      if (immediate) {
+        persistReports();
+      } else {
+        reportSaveTimer = setTimeout(() => persistReports(), 300);
+      }
+    }
+
+    stepperButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const field = btn.dataset.field;
+        const delta = parseInt(btn.dataset.delta, 10) || 0;
+        const rep = getReportForDate(selectedReportDate);
+        const nextVal = Math.max(0, (Number(rep[field]) || 0) + delta);
+        const targetInput = document.querySelector(`.metric-input[data-field="${field}"]`);
+        if (targetInput) targetInput.value = nextVal;
+        saveReportField(field, nextVal, true);
+      });
+    });
+
+    metricInputs.forEach(inp => {
+      inp.addEventListener("input", () => {
+        const field = inp.dataset.field;
+        const raw = inp.value.replace(/\D/g, "");
+        const num = raw === "" ? 0 : parseInt(raw, 10);
+        saveReportField(field, num, false);
+      });
+      inp.addEventListener("blur", () => {
+        const field = inp.dataset.field;
+        const rep = getReportForDate(selectedReportDate);
+        inp.value = Number(rep[field]) || 0;
+      });
+    });
+
+    repCallReason.addEventListener("input", () => {
+      saveReportField("callReason", repCallReason.value, false);
+    });
+
+    repWalkinLostReason.addEventListener("input", () => {
+      saveReportField("walkinLostReason", repWalkinLostReason.value, false);
+    });
+
+    reportDateInput.addEventListener("change", () => {
+      if (!reportDateInput.value) return;
+      selectedReportDate = reportDateInput.value;
+      renderReportUI();
+    });
+
+    repPrevDateBtn.addEventListener("click", () => {
+      selectedReportDate = shiftISODate(selectedReportDate, -1);
+      renderReportUI();
+    });
+
+    repNextDateBtn.addEventListener("click", () => {
+      selectedReportDate = shiftISODate(selectedReportDate, 1);
+      renderReportUI();
+    });
+
+    repTodayBtn.addEventListener("click", () => {
+      selectedReportDate = getTodayISO();
+      renderReportUI();
+      showToast("Today's Report");
+    });
+
+    copyReportBtn.addEventListener("click", async () => {
+      const rep = getReportForDate(selectedReportDate);
+      const text = buildFormattedReportText(selectedReportDate, rep);
+      const ok = await copyToClipboard(text);
+      if (ok) showToast("Daily Report Copied ✓");
+    });
+
+    shareReportWaBtn.addEventListener("click", () => {
+      const rep = getReportForDate(selectedReportDate);
+      const text = buildFormattedReportText(selectedReportDate, rep);
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+
+    clearReportBtn.addEventListener("click", () => {
+      openConfirmPopup({
+        icon: "🗑️",
+        title: "Reset Report?",
+        message: `Clear all report values for ${formatDisplayDate(selectedReportDate)}?`,
+        okText: "Reset",
+        danger: true,
+        onConfirm: async () => {
+          delete dailyReports[selectedReportDate];
+          await persistReports();
+          renderReportUI();
+          showToast("Report Cleared ✓");
+        }
+      });
+    });
+
+    /* ================= CRM CORE LOGIC ================= */
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -3061,36 +3771,36 @@
     }
 
     function switchTab(tab) {
+      if (tab !== "list") exitSelectMode();
+
+      tabAdd.classList.toggle("active", tab === "add");
+      tabList.classList.toggle("active", tab === "list");
+      tabReport.classList.toggle("active", tab === "report");
+
+      viewAdd.classList.toggle("active", tab === "add");
+      viewList.classList.toggle("active", tab === "list");
+      viewReport.classList.toggle("active", tab === "report");
+
+      updateFabVisibility();
+
       if (tab === "add") {
-        exitSelectMode();
-        tabAdd.classList.add("active");
-        tabList.classList.remove("active");
-        viewAdd.classList.add("active");
-        viewList.classList.remove("active");
-        updateFabVisibility();
         setTimeout(() => inputs[currentStep].focus(), 50);
-      } else {
-        tabList.classList.add("active");
-        tabAdd.classList.remove("active");
-        viewList.classList.add("active");
-        viewAdd.classList.remove("active");
-        updateFabVisibility();
+      } else if (tab === "list") {
         renderList();
+      } else if (tab === "report") {
+        renderReportUI();
       }
     }
 
     tabAdd.addEventListener("click", () => switchTab("add"));
     tabList.addEventListener("click", () => switchTab("list"));
+    tabReport.addEventListener("click", () => switchTab("report"));
 
     quickAddFab.addEventListener("click", () => {
       dataModal.classList.remove("open");
       exitSelectMode();
       resetWizard(false);
-      tabAdd.classList.add("active");
-      tabList.classList.remove("active");
-      viewAdd.classList.add("active");
-      viewList.classList.remove("active");
-      updateFabVisibility();
+      switchTab("add");
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => inputs[1].focus(), 60);
     });
@@ -3236,12 +3946,6 @@
       return `${d}-${m}-${y}`;
     }
 
-    function getWhatsAppUrl(mobile) {
-      let digits = mobile.replace(/\D/g, "");
-      if (digits.length === 10) digits = "91" + digits;
-      return `https://wa.me/${digits}`;
-    }
-
     function getFilteredCustomers() {
       const today = getTodayISO();
       const q = searchInput.value.trim().toLowerCase();
@@ -3324,6 +4028,12 @@
             <div class="card-body">
               <div class="card-top">
                 <span class="date-badge ${badgeClass}">${badgeText}</span>
+                ${!selectMode ? `
+                  <div class="card-top-actions">
+                    <button type="button" class="top-icon-btn edit" title="Edit" aria-label="Edit Customer" onclick="editCustomer('${c.id}')">${EDIT_ICON_SVG}</button>
+                    <button type="button" class="top-icon-btn del" title="Delete" aria-label="Delete Customer" onclick="deleteCustomer('${c.id}')">${DELETE_ICON_SVG}</button>
+                  </div>
+                ` : ""}
               </div>
               <div class="card-fields">
                 <div class="field-box">
@@ -3336,14 +4046,6 @@
                 </div>
               </div>
               <div class="c-purpose">${escapeHtml(c.purpose)}</div>
-              ${!selectMode ? `
-                <div class="card-actions">
-                  <a class="act-btn act-call" href="tel:${encodeURIComponent(c.mobile)}">Call</a>
-                  <a class="act-btn act-wa" href="${getWhatsAppUrl(c.mobile)}" target="_blank" rel="noopener">WhatsApp</a>
-                  <button class="act-btn act-edit" onclick="editCustomer('${c.id}')">Edit</button>
-                  <button class="act-btn act-del" onclick="deleteCustomer('${c.id}')">Delete</button>
-                </div>
-              ` : ""}
             </div>
           </div>
         `;
@@ -3465,7 +4167,9 @@
     }
 
     document.getElementById("exportEncBtn").addEventListener("click", () => {
-      if (!customers.length) return showToast("No data to backup");
+      if (!customers.length && !Object.keys(dailyReports).length) {
+        return showToast("No data to backup");
+      }
       dataModal.classList.remove("open");
       if (!hasWebCrypto) {
         showToast("HTTPS required for encrypted backup");
@@ -3473,10 +4177,10 @@
       }
       openPasscodePopup({
         title: "Encrypt Backup File",
-        subtitle: "Set a secret passcode for this backup. Nobody can read it without this passcode.",
+        subtitle: "Set a secret passcode for this backup (includes customers & daily reports).",
         okText: "Download",
         onSubmit: async (pass) => {
-          const encryptedText = await encryptBackupFile(customers, pass);
+          const encryptedText = await encryptBackupFile(customers, dailyReports, pass);
           downloadFile(encryptedText, `crm-e2ee-backup-${getTodayISO()}.crmenc`, "application/octet-stream");
           showToast("Encrypted Backup Saved 🔒");
         }
@@ -3510,11 +4214,13 @@
               okText: "Restore",
               onSubmit: async (pass) => {
                 try {
-                  const records = await decryptBackupFile(parsed, pass);
-                  customers = records;
+                  const data = await decryptBackupFile(parsed, pass);
+                  customers = data.records;
+                  if (data.reports) dailyReports = data.reports;
                   exitSelectMode();
-                  await persistCustomers();
+                  await persistAllData();
                   renderList();
+                  if (viewReport.classList.contains("active")) renderReportUI();
                   showToast("Encrypted Backup Restored ✓");
                   return true;
                 } catch {
@@ -3596,8 +4302,10 @@
             await persistCustomers();
           }
         }
+        dailyReports = await loadE2EEReportsWithKey(devKey);
       } catch {
         customers = [];
+        dailyReports = {};
       }
       showUnlockedApp();
     }
