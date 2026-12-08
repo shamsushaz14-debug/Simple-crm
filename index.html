@@ -30,12 +30,22 @@
       --text-secondary: #B8C7D1;
       --progress-track: #020708;
       --progress-fill: #6BAAAE;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --success-border: rgba(34, 197, 94, 0.48);
+      --success-text: #86efac;
       --danger: #ff5c77;
       --danger-bg: rgba(255, 92, 119, 0.18);
       --danger-border: rgba(255, 92, 119, 0.45);
       --danger-text: #ffb3c0;
       --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.16);
+      --warning-border: rgba(251, 191, 36, 0.5);
       --warning-text: #050D0E;
+      --warning-soft-text: #fde68a;
+      --other-bg: rgba(148, 163, 184, 0.16);
+      --other-border: rgba(148, 163, 184, 0.45);
+      --other-text: #cbd5e1;
       --shadow-shell: 0 14px 36px rgba(0, 0, 0, 0.55);
       --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.4);
       --modal-backdrop: rgba(2, 7, 8, 0.82);
@@ -61,12 +71,22 @@
       --text-secondary: #4E6A6F;
       --progress-track: #DFECEC;
       --progress-fill: #6BAAAE;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --success-border: rgba(22, 163, 74, 0.42);
+      --success-text: #15803d;
       --danger: #d93654;
       --danger-bg: rgba(217, 54, 84, 0.1);
       --danger-border: rgba(217, 54, 84, 0.38);
       --danger-text: #c22745;
       --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --warning-border: rgba(217, 119, 6, 0.45);
       --warning-text: #FFFFFF;
+      --warning-soft-text: #b45309;
+      --other-bg: rgba(71, 85, 105, 0.1);
+      --other-border: rgba(71, 85, 105, 0.32);
+      --other-text: #475569;
       --shadow-shell: 0 12px 30px rgba(7, 26, 29, 0.12);
       --shadow-card: 0 6px 20px rgba(7, 26, 29, 0.08);
       --modal-backdrop: rgba(7, 26, 29, 0.52);
@@ -92,12 +112,22 @@
       --text-secondary: #536B5E;
       --progress-track: #E4ECE8;
       --progress-fill: #365947;
+      --success: #16a34a;
+      --success-bg: rgba(22, 163, 74, 0.12);
+      --success-border: rgba(22, 163, 74, 0.42);
+      --success-text: #15803d;
       --danger: #d93654;
       --danger-bg: rgba(217, 54, 84, 0.1);
       --danger-border: rgba(217, 54, 84, 0.38);
       --danger-text: #c22745;
       --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --warning-border: rgba(217, 119, 6, 0.45);
       --warning-text: #FFFFFF;
+      --warning-soft-text: #b45309;
+      --other-bg: rgba(71, 85, 105, 0.1);
+      --other-border: rgba(71, 85, 105, 0.32);
+      --other-text: #475569;
       --shadow-shell: 0 12px 30px rgba(54, 89, 71, 0.14);
       --shadow-card: 0 6px 20px rgba(54, 89, 71, 0.1);
       --modal-backdrop: rgba(20, 36, 28, 0.55);
@@ -123,12 +153,22 @@
       --text-secondary: #B7C9BF;
       --progress-track: #060B09;
       --progress-fill: #73B091;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --success-border: rgba(34, 197, 94, 0.48);
+      --success-text: #86efac;
       --danger: #ff5c77;
       --danger-bg: rgba(255, 92, 119, 0.18);
       --danger-border: rgba(255, 92, 119, 0.45);
       --danger-text: #ffb3c0;
       --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.16);
+      --warning-border: rgba(251, 191, 36, 0.5);
       --warning-text: #0A0F0D;
+      --warning-soft-text: #fde68a;
+      --other-bg: rgba(148, 163, 184, 0.16);
+      --other-border: rgba(148, 163, 184, 0.45);
+      --other-text: #cbd5e1;
       --shadow-shell: 0 14px 36px rgba(0, 0, 0, 0.6);
       --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.45);
       --modal-backdrop: rgba(4, 9, 7, 0.82);
@@ -246,7 +286,6 @@
       margin-bottom: 12px;
     }
 
-    /* PIN Area */
     .pin-area {
       width: 100%;
       display: flex;
@@ -317,7 +356,6 @@
       background: var(--panel-dark-teal);
     }
 
-    /* Pattern Lock Area */
     .pattern-area {
       width: 100%;
       display: flex;
@@ -571,12 +609,12 @@
       padding-bottom: 84px;
     }
 
-    /* Step-by-Step Card */
+    /* ================= STEP-BY-STEP WIZARD CARD ================= */
     .wizard-card {
       background: var(--card);
       border: 1.5px solid var(--border-teal);
       border-radius: 20px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       box-shadow: var(--shadow-card);
     }
 
@@ -610,7 +648,7 @@
       background: var(--progress-track);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border: 1px solid var(--border-subtle);
     }
 
@@ -627,15 +665,15 @@
       flex-wrap: wrap;
       gap: 6px;
       min-height: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .pill {
       background: var(--panel-dark-teal);
       border: 1px solid var(--border-soft);
       color: var(--text-secondary);
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 11.5px;
+      padding: 3.5px 9px;
       border-radius: 99px;
       max-width: 100%;
       overflow: hidden;
@@ -645,6 +683,13 @@
 
     .pill strong {
       color: var(--text-primary);
+    }
+
+    .pill.getlead-pill {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning-soft-text);
+      font-weight: 700;
     }
 
     .step-panel {
@@ -663,10 +708,86 @@
 
     .step-label {
       display: block;
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: var(--text-primary);
+    }
+
+    /* Call Status Selector Pills (Step 3) */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .status-chip {
+      padding: 9px 5px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .status-chip.active[data-status="interested"] {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .status-chip.active[data-status="not_interested"] {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .status-chip.active[data-status="other"] {
+      background: var(--panel-dark-teal);
+      border-color: var(--border-teal);
+      color: var(--text-primary);
+    }
+
+    /* GetLead Toggle Row (Step 3) */
+    .getlead-toggle-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .getlead-toggle-btn.active {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning-soft-text);
+    }
+
+    .gl-check {
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      background: var(--panel-dark-teal);
+      color: var(--text-secondary);
+    }
+
+    .getlead-toggle-btn.active .gl-check {
+      background: var(--warning);
+      color: var(--warning-text);
     }
 
     .input-copy-wrap {
@@ -677,12 +798,12 @@
 
     .step-input {
       width: 100%;
-      padding: 15px 16px;
+      padding: 14px 15px;
       border-radius: 14px;
       border: 1.5px solid var(--border-teal);
       background: var(--input-bg);
       color: var(--text-primary);
-      font-size: 17px;
+      font-size: 16.5px;
       outline: none;
       transition: box-shadow 0.2s, border-color 0.2s;
     }
@@ -704,7 +825,6 @@
       animation: shake 0.25s;
     }
 
-    /* Small Copy Button inside Input Box (Right Side) */
     .inline-copy-btn {
       position: absolute;
       right: 8px;
@@ -750,11 +870,11 @@
       display: grid;
       grid-template-columns: 0.72fr 1.28fr;
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .btn-back {
-      padding: 14px 12px;
+      padding: 13px 12px;
       border-radius: 14px;
       border: 1px solid var(--border-teal);
       background: var(--panel-dark-teal);
@@ -770,7 +890,7 @@
     }
 
     .btn-tick {
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 14px;
       border: none;
       background: var(--btn-teal);
@@ -794,14 +914,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .stat-card {
       background: var(--card);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
-      padding: 10px 8px;
+      padding: 9px 8px;
       text-align: center;
       cursor: pointer;
     }
@@ -812,7 +932,7 @@
     }
 
     .stat-num {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -823,9 +943,43 @@
       margin-top: 2px;
     }
 
+    /* Status & GetLead Filter Chips */
+    .status-filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .status-filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .s-filter-chip {
+      padding: 6px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border-soft);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .s-filter-chip.active {
+      background: var(--btn-teal);
+      border-color: var(--border-teal);
+      color: var(--on-accent);
+      font-weight: 700;
+    }
+
     .search-box {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 14px;
       border: 1.5px solid var(--border-teal);
       background: var(--input-bg);
@@ -948,13 +1102,21 @@
       min-width: 0;
     }
 
-    /* Card Top: Date badge on left, small Edit & Delete icon buttons on right */
+    /* Card Top: Badges on left, small Edit & Delete icon buttons on right */
     .card-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 8px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
     }
 
     .card-top-actions {
@@ -986,6 +1148,38 @@
       background: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger-text);
+    }
+
+    .status-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .status-tag.interested {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-tag.not_interested {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .status-tag.other {
+      background: var(--other-bg);
+      color: var(--other-text);
+      border: 1px solid var(--other-border);
+    }
+
+    .status-tag.getlead {
+      background: var(--warning-bg);
+      color: var(--warning-soft-text);
+      border: 1px solid var(--warning-border);
     }
 
     .card-fields {
@@ -1053,9 +1247,9 @@
     }
 
     .date-badge {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 3.5px 9px;
+      padding: 3px 8px;
       border-radius: 99px;
       background: var(--panel-dark-teal);
       color: var(--text-primary);
@@ -1149,7 +1343,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .rep-sum-box {
@@ -1174,6 +1368,91 @@
       color: var(--main-teal);
     }
 
+    /* Auto Logged Calls Breakdown Grid */
+    .logged-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .logged-stat {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .logged-stat.int { border-color: var(--success-border); }
+    .logged-stat.notint { border-color: var(--danger-border); }
+    .logged-stat.gl { border-color: var(--warning-border); background: var(--warning-bg); }
+
+    .logged-num {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .logged-stat.int .logged-num { color: var(--success-text); }
+    .logged-stat.notint .logged-num { color: var(--danger-text); }
+    .logged-stat.gl .logged-num { color: var(--warning-soft-text); }
+
+    .logged-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .sync-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-teal);
+      background: var(--panel-dark-teal);
+      color: var(--main-teal);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-btn:active {
+      background: var(--btn-teal);
+      color: var(--on-accent);
+    }
+
+    .gl-mini-box {
+      background: var(--input-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      margin-top: 4px;
+    }
+
+    .gl-mini-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--warning-soft-text);
+      margin-bottom: 6px;
+    }
+
+    .gl-mini-item {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 4px 0;
+      border-top: 1px solid var(--border-subtle);
+      line-height: 1.35;
+    }
+
+    .gl-mini-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .gl-mini-item strong {
+      color: var(--text-primary);
+    }
+
     .report-section {
       background: var(--card);
       border: 1px solid var(--border-soft);
@@ -1192,6 +1471,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .metric-row {
@@ -1330,14 +1610,14 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .rep-act-btn {
-      padding: 13px 10px;
+      padding: 12px 10px;
       border-radius: 13px;
       border: 1px solid var(--border-teal);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -1354,6 +1634,13 @@
     .rep-act-btn.secondary {
       background: var(--panel-dark-teal);
       color: var(--text-primary);
+    }
+
+    .rep-act-btn.full {
+      width: 100%;
+      margin-bottom: 10px;
+      font-size: 13px;
+      padding: 10px;
     }
 
     .rep-act-btn:active {
@@ -1461,7 +1748,6 @@
       color: var(--text-primary);
     }
 
-    /* Theme & Mode Selector inside Menu */
     .theme-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1543,7 +1829,6 @@
       font-weight: 700;
     }
 
-    /* Custom Delete / Confirm Popup */
     .confirm-modal {
       text-align: center;
       max-width: 330px;
@@ -1614,7 +1899,6 @@
       color: var(--on-accent);
     }
 
-    /* Passcode Modal Input */
     .modal-input {
       width: 100%;
       padding: 12px 14px;
@@ -1889,7 +2173,7 @@
     </div>
 
     <main>
-      <!-- STEP-BY-STEP WIZARD VIEW (1: Mobile -> 2: Name -> 3: Purpose -> 4: Date) -->
+      <!-- STEP-BY-STEP WIZARD VIEW (1: Mobile -> 2: Name -> 3: Status, GetLead & Remarks -> 4: Date) -->
       <section id="viewAdd" class="view active">
         <div class="wizard-card">
           <div class="wizard-top">
@@ -1924,12 +2208,21 @@
           </div>
 
           <div class="step-panel" data-step="3">
-            <label class="step-label" for="inputPurpose">Purpose</label>
-            <input id="inputPurpose" class="step-input" type="text" enterkeyhint="next" placeholder="Enter purpose / requirement" autocomplete="off">
+            <label class="step-label" for="inputPurpose">Call Status &amp; What They Said</label>
+            <div class="status-grid">
+              <button type="button" class="status-chip active" data-status="interested">✓ Interested</button>
+              <button type="button" class="status-chip" data-status="not_interested">✕ Not Int.</button>
+              <button type="button" class="status-chip" data-status="other">💬 Other</button>
+            </div>
+            <button type="button" id="getLeadToggleBtn" class="getlead-toggle-btn">
+              <span>⭐ Add to GetLead</span>
+              <span id="getLeadStateBadge" class="gl-check">OFF</span>
+            </button>
+            <input id="inputPurpose" class="step-input" type="text" enterkeyhint="next" placeholder="What did they say? / Reason..." autocomplete="off">
           </div>
 
           <div class="step-panel" data-step="4">
-            <label class="step-label" for="inputDate">Purpose Date</label>
+            <label class="step-label" for="inputDate">Follow-up / Purpose Date</label>
             <input id="inputDate" class="step-input" type="date">
           </div>
 
@@ -1959,7 +2252,15 @@
           </div>
         </div>
 
-        <input id="searchInput" class="search-box" type="search" placeholder="Search mobile, name, or purpose...">
+        <div class="status-filter-row">
+          <button type="button" class="s-filter-chip active" data-sfilter="all">All Status</button>
+          <button type="button" class="s-filter-chip" data-sfilter="interested">✓ Interested</button>
+          <button type="button" class="s-filter-chip" data-sfilter="not_interested">✕ Not Interested</button>
+          <button type="button" class="s-filter-chip" data-sfilter="other">💬 Other</button>
+          <button type="button" class="s-filter-chip" data-sfilter="getlead">⭐ GetLead</button>
+        </div>
+
+        <input id="searchInput" class="search-box" type="search" placeholder="Search mobile, name, status, or remarks...">
 
         <div id="bulkBar" class="bulk-bar">
           <div class="bulk-left">
@@ -1993,6 +2294,35 @@
             <span class="rep-sum-lbl">Total Sales</span>
             <span id="repTotalSales" class="rep-sum-val">0</span>
           </div>
+        </div>
+
+        <!-- Auto-Calculated Today's Calling & GetLead Section -->
+        <div class="report-section">
+          <div class="report-sec-title">
+            <span>📋 Today's Calling Log (<span id="repLoggedCount">0</span>)</span>
+            <button id="syncOutgoingBtn" class="sync-btn" type="button" title="Set Outgoing Calls from logged count">Sync Outgoing</button>
+          </div>
+
+          <div class="logged-grid">
+            <div class="logged-stat int">
+              <div id="repIntCount" class="logged-num">0</div>
+              <div class="logged-lbl">Interested</div>
+            </div>
+            <div class="logged-stat notint">
+              <div id="repNotIntCount" class="logged-num">0</div>
+              <div class="logged-lbl">Not Int.</div>
+            </div>
+            <div class="logged-stat">
+              <div id="repOtherCount" class="logged-num">0</div>
+              <div class="logged-lbl">Other</div>
+            </div>
+            <div class="logged-stat gl">
+              <div id="repGetLeadCount" class="logged-num">0</div>
+              <div class="logged-lbl">⭐ GetLead</div>
+            </div>
+          </div>
+
+          <div id="repGetLeadPreview" class="gl-mini-box" style="display:none;"></div>
         </div>
 
         <!-- Call Metrics -->
@@ -2109,7 +2439,7 @@
         <!-- Reasons / Remarks -->
         <div class="report-section">
           <div class="report-sec-title">
-            <span>📝 Reasons / Remarks</span>
+            <span>📝 Extra Remarks</span>
           </div>
 
           <div class="reason-group">
@@ -2129,13 +2459,14 @@
 
         <!-- Copy & WhatsApp Share for Manager -->
         <div class="report-actions">
-          <button id="copyReportBtn" class="rep-act-btn primary" type="button">📋 Copy Report</button>
+          <button id="copyReportBtn" class="rep-act-btn primary" type="button">📋 Copy Full Report</button>
           <button id="shareReportWaBtn" class="rep-act-btn secondary" type="button">📤 WhatsApp</button>
         </div>
+        <button id="copyCallingOnlyBtn" class="rep-act-btn secondary full" type="button">📋 Copy Today's Calling &amp; GetLead Only</button>
 
         <div id="reportPreview" class="report-preview-box"></div>
 
-        <button id="clearReportBtn" class="report-reset-btn" type="button">Reset This Day's Report</button>
+        <button id="clearReportBtn" class="report-reset-btn" type="button">Reset This Day's Manual Counts</button>
       </section>
     </main>
 
@@ -2265,6 +2596,12 @@
     const EDIT_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
     const DELETE_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>`;
 
+    const STATUS_LABELS = {
+      interested: "Interested",
+      not_interested: "Not Interested",
+      other: "Other Reason"
+    };
+
     // Theme & Mode Config
     const THEME_META = {
       teal: { name: "Teal", dark: "#0F0F0F", light: "#6BAAAE" },
@@ -2305,7 +2642,11 @@
 
     let currentStep = 1;
     let editingId = null;
+    let editingCallDate = null;
+    let currentCallStatus = "interested";
+    let currentGetLead = false;
     let activeFilter = "all";
+    let activeStatusFilter = "all";
     let selectMode = false;
     let selectedIds = new Set();
 
@@ -2393,8 +2734,11 @@
     const cancelEditBtn = document.getElementById("cancelEditBtn");
     const copyMobileInputBtn = document.getElementById("copyMobileInputBtn");
     const copyNameInputBtn = document.getElementById("copyNameInputBtn");
+    const statusChips = document.querySelectorAll(".status-chip");
+    const getLeadToggleBtn = document.getElementById("getLeadToggleBtn");
+    const getLeadStateBadge = document.getElementById("getLeadStateBadge");
 
-    // Step Input Order: 1 = Mobile Number, 2 = Customer Name, 3 = Purpose, 4 = Purpose Date
+    // Step Input Order: 1 = Mobile Number, 2 = Customer Name, 3 = Status/GetLead/Remarks, 4 = Purpose Date
     const inputs = {
       1: document.getElementById("inputMobile"),
       2: document.getElementById("inputName"),
@@ -2422,11 +2766,19 @@
     const repTodayBtn = document.getElementById("repTodayBtn");
     const repTotalCalls = document.getElementById("repTotalCalls");
     const repTotalSales = document.getElementById("repTotalSales");
+    const repLoggedCount = document.getElementById("repLoggedCount");
+    const repIntCount = document.getElementById("repIntCount");
+    const repNotIntCount = document.getElementById("repNotIntCount");
+    const repOtherCount = document.getElementById("repOtherCount");
+    const repGetLeadCount = document.getElementById("repGetLeadCount");
+    const repGetLeadPreview = document.getElementById("repGetLeadPreview");
+    const syncOutgoingBtn = document.getElementById("syncOutgoingBtn");
     const repCallReason = document.getElementById("repCallReason");
     const repWalkinLostReason = document.getElementById("repWalkinLostReason");
     const reportPreview = document.getElementById("reportPreview");
     const copyReportBtn = document.getElementById("copyReportBtn");
     const shareReportWaBtn = document.getElementById("shareReportWaBtn");
+    const copyCallingOnlyBtn = document.getElementById("copyCallingOnlyBtn");
     const clearReportBtn = document.getElementById("clearReportBtn");
     const metricInputs = document.querySelectorAll(".metric-input");
     const stepperButtons = document.querySelectorAll(".step-mini-btn");
@@ -2466,6 +2818,40 @@
       dt.setDate(dt.getDate() + days);
       return dt.toLocaleDateString("en-CA");
     }
+
+    function getRecordStatus(c) {
+      if (c && STATUS_LABELS[c.status]) return c.status;
+      return "interested";
+    }
+
+    function getRecordCallDate(c) {
+      if (c && c.callDate) return c.callDate;
+      if (c && c.createdAt) return c.createdAt.slice(0, 10);
+      if (c && c.updatedAt) return c.updatedAt.slice(0, 10);
+      return (c && c.date) || getTodayISO();
+    }
+
+    /* ================= STATUS & GETLEAD CONTROLS (STEP 3) ================= */
+    function updateStatusAndGetLeadUI() {
+      statusChips.forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.status === currentCallStatus);
+      });
+      getLeadToggleBtn.classList.toggle("active", currentGetLead);
+      getLeadStateBadge.textContent = currentGetLead ? "YES ✓" : "OFF";
+    }
+
+    statusChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        currentCallStatus = chip.dataset.status;
+        updateStatusAndGetLeadUI();
+        inputs[3].focus();
+      });
+    });
+
+    getLeadToggleBtn.addEventListener("click", () => {
+      currentGetLead = !currentGetLead;
+      updateStatusAndGetLeadUI();
+    });
 
     /* ================= COPY HELPERS ================= */
     async function copyToClipboard(text) {
@@ -3102,6 +3488,7 @@
       appShell.classList.add("unlocked");
       syncSecurityUI();
       if (!inputs[4].value) inputs[4].value = getTodayISO();
+      updateStatusAndGetLeadUI();
       updateCounts();
       updateWizardUI(false);
       updateFabVisibility();
@@ -3572,7 +3959,7 @@
       }
     });
 
-    /* ================= DAILY MANAGER REPORT ENGINE ================= */
+    /* ================= DAILY MANAGER REPORT & CALLING LOG ENGINE ================= */
     function createEmptyReport() {
       return {
         outgoingCalls: 0,
@@ -3594,13 +3981,89 @@
       return { ...createEmptyReport(), ...saved };
     }
 
+    function getCallingStatsForDate(isoDate) {
+      const dayEntries = customers.filter(c => getRecordCallDate(c) === isoDate);
+      const interested = [];
+      const notInterested = [];
+      const other = [];
+      const getLeadList = [];
+
+      dayEntries.forEach(c => {
+        const st = getRecordStatus(c);
+        if (st === "interested") interested.push(c);
+        else if (st === "not_interested") notInterested.push(c);
+        else other.push(c);
+        if (c.getLead) getLeadList.push(c);
+      });
+
+      return {
+        all: dayEntries,
+        interested,
+        notInterested,
+        other,
+        getLeadList
+      };
+    }
+
+    function formatPersonLines(list, includeFollowUp = false) {
+      if (!list.length) return ["   Nil"];
+      return list.map((c, idx) => {
+        const glTag = c.getLead ? " [GetLead]" : "";
+        const note = (c.purpose || "").trim() || "-";
+        const line1 = `${idx + 1}. ${c.name} - ${c.mobile}${glTag}`;
+        const line2 = `   Note: ${note}`;
+        if (includeFollowUp && c.date) {
+          return `${line1}\n${line2}\n   Follow-up: ${formatDisplayDate(c.date)}`;
+        }
+        return `${line1}\n${line2}`;
+      });
+    }
+
+    function buildCallingAndGetLeadText(isoDate) {
+      const stats = getCallingStatsForDate(isoDate);
+      const lines = [
+        `📋 *TODAY'S CALLING REPORT*`,
+        `📅 Date: ${formatDisplayDate(isoDate)}`,
+        `• Total Spoken / Logged: ${stats.all.length}`,
+        `• Interested: ${stats.interested.length}`,
+        `• Not Interested: ${stats.notInterested.length}`,
+        `• Other Reason: ${stats.other.length}`,
+        `• ⭐ Add to GetLead: ${stats.getLeadList.length}`,
+        ``,
+        `⭐ *ADD TO GETLEAD (${stats.getLeadList.length})*`
+      ];
+
+      if (!stats.getLeadList.length) {
+        lines.push(`   Nil`);
+      } else {
+        stats.getLeadList.forEach((c, idx) => {
+          const stLabel = STATUS_LABELS[getRecordStatus(c)];
+          const note = (c.purpose || "").trim() || "-";
+          lines.push(`${idx + 1}. ${c.name} - ${c.mobile} (${stLabel})`);
+          lines.push(`   Note: ${note}`);
+        });
+      }
+
+      lines.push(``, `✅ *INTERESTED (${stats.interested.length})*`);
+      lines.push(...formatPersonLines(stats.interested, true));
+
+      lines.push(``, `❌ *NOT INTERESTED (${stats.notInterested.length})*`);
+      lines.push(...formatPersonLines(stats.notInterested, false));
+
+      lines.push(``, `💬 *OTHER REASON (${stats.other.length})*`);
+      lines.push(...formatPersonLines(stats.other, false));
+
+      return lines.join("\n");
+    }
+
     function buildFormattedReportText(isoDate, rep) {
+      const stats = getCallingStatsForDate(isoDate);
       const totalCalls = (Number(rep.outgoingCalls) || 0) + (Number(rep.incomingCalls) || 0);
       const totalSales = (Number(rep.callSales) || 0) + (Number(rep.walkinSales) || 0);
       const callReasonText = (rep.callReason || "").trim() || "Nil";
       const walkinLostText = (rep.walkinLostReason || "").trim() || "Nil";
 
-      return [
+      const lines = [
         `📊 *DAILY REPORT*`,
         `📅 Date: ${formatDisplayDate(isoDate)}`,
         ``,
@@ -3611,6 +4074,37 @@
         `• Outgoing Call Store Visits: ${rep.callVisits}`,
         `• Call Follow-up Sales: ${rep.callSales}`,
         ``,
+        `📋 *TODAY'S CALLING & GETLEAD (Logged: ${stats.all.length})*`,
+        `• Interested: ${stats.interested.length}`,
+        `• Not Interested: ${stats.notInterested.length}`,
+        `• Other Reason: ${stats.other.length}`,
+        `• ⭐ Add to GetLead: ${stats.getLeadList.length}`,
+        ``,
+        `⭐ *GETLEAD TO ADD (${stats.getLeadList.length})*`
+      ];
+
+      if (!stats.getLeadList.length) {
+        lines.push(`   Nil`);
+      } else {
+        stats.getLeadList.forEach((c, idx) => {
+          const stLabel = STATUS_LABELS[getRecordStatus(c)];
+          const note = (c.purpose || "").trim() || "-";
+          lines.push(`${idx + 1}. ${c.name} - ${c.mobile} (${stLabel})`);
+          lines.push(`   Note: ${note}`);
+        });
+      }
+
+      lines.push(``, `✅ *INTERESTED (${stats.interested.length})*`);
+      lines.push(...formatPersonLines(stats.interested, true));
+
+      lines.push(``, `❌ *NOT INTERESTED (${stats.notInterested.length})*`);
+      lines.push(...formatPersonLines(stats.notInterested, false));
+
+      lines.push(``, `💬 *OTHER REASON (${stats.other.length})*`);
+      lines.push(...formatPersonLines(stats.other, false));
+
+      lines.push(
+        ``,
         `🚶 *WALK-IN & STORE*`,
         `• Walk-in Attended: ${rep.walkinAttended}`,
         `• Walk-in Sales: ${rep.walkinSales}`,
@@ -3618,10 +4112,12 @@
         `• Accessories Sold: ${rep.accessoriesSold}`,
         `• Reviews Done: ${rep.reviewsDone}`,
         ``,
-        `📝 *REASONS*`,
+        `📝 *EXTRA REASONS*`,
         `• Call Customer Reason: ${callReasonText}`,
         `• Walk-in Lost Reason: ${walkinLostText}`
-      ].join("\n");
+      );
+
+      return lines.join("\n");
     }
 
     function renderReportUI() {
@@ -3640,10 +4136,31 @@
     }
 
     function updateReportSummaryAndPreview(rep) {
+      const stats = getCallingStatsForDate(selectedReportDate);
       const totalCalls = (Number(rep.outgoingCalls) || 0) + (Number(rep.incomingCalls) || 0);
       const totalSales = (Number(rep.callSales) || 0) + (Number(rep.walkinSales) || 0);
+
       repTotalCalls.textContent = totalCalls;
       repTotalSales.textContent = totalSales;
+
+      repLoggedCount.textContent = stats.all.length;
+      repIntCount.textContent = stats.interested.length;
+      repNotIntCount.textContent = stats.notInterested.length;
+      repOtherCount.textContent = stats.other.length;
+      repGetLeadCount.textContent = stats.getLeadList.length;
+
+      if (stats.getLeadList.length > 0) {
+        repGetLeadPreview.style.display = "block";
+        repGetLeadPreview.innerHTML =
+          `<div class="gl-mini-title">⭐ Add to GetLead (${stats.getLeadList.length})</div>` +
+          stats.getLeadList.map((c, idx) =>
+            `<div class="gl-mini-item">${idx + 1}. <strong>${escapeHtml(c.name)}</strong> (${escapeHtml(c.mobile)}) — ${escapeHtml(c.purpose || "-")}</div>`
+          ).join("");
+      } else {
+        repGetLeadPreview.style.display = "none";
+        repGetLeadPreview.innerHTML = "";
+      }
+
       reportPreview.textContent = buildFormattedReportText(selectedReportDate, rep);
     }
 
@@ -3666,6 +4183,15 @@
         reportSaveTimer = setTimeout(() => persistReports(), 300);
       }
     }
+
+    syncOutgoingBtn.addEventListener("click", () => {
+      const stats = getCallingStatsForDate(selectedReportDate);
+      const count = stats.all.length;
+      const targetInput = document.querySelector(`.metric-input[data-field="outgoingCalls"]`);
+      if (targetInput) targetInput.value = count;
+      saveReportField("outgoingCalls", count, true);
+      showToast(`Outgoing Calls synced (${count}) ✓`);
+    });
 
     stepperButtons.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -3727,7 +4253,13 @@
       const rep = getReportForDate(selectedReportDate);
       const text = buildFormattedReportText(selectedReportDate, rep);
       const ok = await copyToClipboard(text);
-      if (ok) showToast("Daily Report Copied ✓");
+      if (ok) showToast("Full Daily Report Copied ✓");
+    });
+
+    copyCallingOnlyBtn.addEventListener("click", async () => {
+      const text = buildCallingAndGetLeadText(selectedReportDate);
+      const ok = await copyToClipboard(text);
+      if (ok) showToast("Calling & GetLead Report Copied ✓");
     });
 
     shareReportWaBtn.addEventListener("click", () => {
@@ -3739,15 +4271,15 @@
     clearReportBtn.addEventListener("click", () => {
       openConfirmPopup({
         icon: "🗑️",
-        title: "Reset Report?",
-        message: `Clear all report values for ${formatDisplayDate(selectedReportDate)}?`,
+        title: "Reset Manual Counts?",
+        message: `Clear manual report counts & remarks for ${formatDisplayDate(selectedReportDate)}? (Customer entries will not be deleted.)`,
         okText: "Reset",
         danger: true,
         onConfirm: async () => {
           delete dailyReports[selectedReportDate];
           await persistReports();
           renderReportUI();
-          showToast("Report Cleared ✓");
+          showToast("Manual Report Cleared ✓");
         }
       });
     });
@@ -3832,8 +4364,14 @@
       if (currentStep > 2 && inputs[2].value.trim()) {
         pills.push(`<span class="pill">Name: <strong>${escapeHtml(inputs[2].value.trim())}</strong></span>`);
       }
-      if (currentStep > 3 && inputs[3].value.trim()) {
-        pills.push(`<span class="pill">Purpose: <strong>${escapeHtml(inputs[3].value.trim())}</strong></span>`);
+      if (currentStep > 3) {
+        pills.push(`<span class="pill">Status: <strong>${escapeHtml(STATUS_LABELS[currentCallStatus])}</strong></span>`);
+        if (currentGetLead) {
+          pills.push(`<span class="pill getlead-pill">⭐ GetLead</span>`);
+        }
+        if (inputs[3].value.trim()) {
+          pills.push(`<span class="pill">Note: <strong>${escapeHtml(inputs[3].value.trim())}</strong></span>`);
+        }
       }
       summaryPills.innerHTML = pills.join("");
 
@@ -3869,11 +4407,15 @@
 
     function resetWizard(shouldFocus = true) {
       editingId = null;
+      editingCallDate = null;
       currentStep = 1;
+      currentCallStatus = "interested";
+      currentGetLead = false;
       inputs[1].value = "";
       inputs[2].value = "";
       inputs[3].value = "";
       inputs[4].value = getTodayISO();
+      updateStatusAndGetLeadUI();
       updateWizardUI(shouldFocus);
     }
 
@@ -3884,13 +4426,19 @@
         currentStep++;
         updateWizardUI(true);
       } else {
+        const nowISO = new Date().toISOString();
+        const existing = editingId ? customers.find(c => c.id === editingId) : null;
         const record = {
           id: editingId || Date.now().toString(),
           mobile: inputs[1].value.trim(),
           name: inputs[2].value.trim(),
+          status: currentCallStatus,
+          getLead: currentGetLead,
           purpose: inputs[3].value.trim(),
           date: inputs[4].value,
-          updatedAt: new Date().toISOString()
+          callDate: editingCallDate || (existing ? getRecordCallDate(existing) : getTodayISO()),
+          createdAt: existing && existing.createdAt ? existing.createdAt : nowISO,
+          updatedAt: nowISO
         };
 
         if (editingId) {
@@ -3898,7 +4446,7 @@
           showToast("Encrypted & Updated ✓");
         } else {
           customers.unshift(record);
-          showToast("Encrypted & Saved 🔒");
+          showToast(currentGetLead ? "Saved + GetLead ⭐" : "Encrypted & Saved 🔒");
         }
 
         await persistCustomers();
@@ -3931,7 +4479,7 @@
 
     function updateCounts() {
       const today = getTodayISO();
-      const todayCount = customers.filter(c => c.date === today).length;
+      const todayCount = customers.filter(c => c.date === today || getRecordCallDate(c) === today).length;
       const upcomingCount = customers.filter(c => c.date > today).length;
 
       countBadge.textContent = customers.length;
@@ -3951,13 +4499,24 @@
       const q = searchInput.value.trim().toLowerCase();
 
       const filtered = customers.filter(c => {
-        if (activeFilter === "today" && c.date !== today) return false;
+        if (activeFilter === "today" && c.date !== today && getRecordCallDate(c) !== today) return false;
         if (activeFilter === "upcoming" && c.date <= today) return false;
+
+        const st = getRecordStatus(c);
+        if (activeStatusFilter === "interested" && st !== "interested") return false;
+        if (activeStatusFilter === "not_interested" && st !== "not_interested") return false;
+        if (activeStatusFilter === "other" && st !== "other") return false;
+        if (activeStatusFilter === "getlead" && !c.getLead) return false;
+
         if (q) {
+          const stText = (STATUS_LABELS[st] || "").toLowerCase();
+          const glText = c.getLead ? "getlead" : "";
           return (
             c.name.toLowerCase().includes(q) ||
             c.mobile.toLowerCase().includes(q) ||
-            c.purpose.toLowerCase().includes(q)
+            c.purpose.toLowerCase().includes(q) ||
+            stText.includes(q) ||
+            glText.includes(q)
           );
         }
         return true;
@@ -4018,6 +4577,8 @@
           badgeClass = "past";
         }
 
+        const st = getRecordStatus(c);
+        const stLabel = STATUS_LABELS[st];
         const isSelected = selectedIds.has(c.id);
         const cardClasses = `customer-card${selectMode ? " selecting" : ""}${isSelected ? " selected" : ""}`;
         const clickAttr = selectMode ? `onclick="toggleSelect('${c.id}')"` : "";
@@ -4027,7 +4588,11 @@
             ${selectMode ? `<div class="select-check">${isSelected ? "✓" : ""}</div>` : ""}
             <div class="card-body">
               <div class="card-top">
-                <span class="date-badge ${badgeClass}">${badgeText}</span>
+                <div class="card-badges">
+                  <span class="date-badge ${badgeClass}">${badgeText}</span>
+                  <span class="status-tag ${st}">${stLabel}</span>
+                  ${c.getLead ? `<span class="status-tag getlead">⭐ GetLead</span>` : ""}
+                </div>
                 ${!selectMode ? `
                   <div class="card-top-actions">
                     <button type="button" class="top-icon-btn edit" title="Edit" aria-label="Edit Customer" onclick="editCustomer('${c.id}')">${EDIT_ICON_SVG}</button>
@@ -4107,11 +4672,15 @@
       const c = customers.find(x => x.id === id);
       if (!c) return;
       editingId = c.id;
+      editingCallDate = getRecordCallDate(c);
+      currentCallStatus = getRecordStatus(c);
+      currentGetLead = !!c.getLead;
       inputs[1].value = c.mobile;
       inputs[2].value = c.name;
       inputs[3].value = c.purpose;
       inputs[4].value = c.date;
       currentStep = 1;
+      updateStatusAndGetLeadUI();
       switchTab("add");
       updateWizardUI(true);
     };
@@ -4140,6 +4709,15 @@
         document.querySelectorAll(".stat-card").forEach(c => c.classList.remove("active"));
         card.classList.add("active");
         activeFilter = card.dataset.filter;
+        renderList();
+      });
+    });
+
+    document.querySelectorAll(".s-filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".s-filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeStatusFilter = chip.dataset.sfilter;
         renderList();
       });
     });
@@ -4189,8 +4767,16 @@
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       if (!customers.length) return showToast("No data to export");
-      const rows = [["Mobile Number", "Customer Name", "Purpose", "Purpose Date"]];
-      customers.forEach(c => rows.push([c.mobile, c.name, c.purpose, c.date]));
+      const rows = [["Call Date", "Mobile Number", "Customer Name", "Call Status", "GetLead", "Remarks / Purpose", "Follow-up Date"]];
+      customers.forEach(c => rows.push([
+        getRecordCallDate(c),
+        c.mobile,
+        c.name,
+        STATUS_LABELS[getRecordStatus(c)],
+        c.getLead ? "Yes" : "No",
+        c.purpose,
+        c.date
+      ]));
       const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       downloadFile(csv, `crm-export-${getTodayISO()}.csv`, "text/csv;charset=utf-8;");
       dataModal.classList.remove("open");
