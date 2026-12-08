@@ -43,6 +43,9 @@
       --warning-border: rgba(251, 191, 36, 0.5);
       --warning-text: #050D0E;
       --warning-soft-text: #fde68a;
+      --info-bg: rgba(56, 189, 248, 0.15);
+      --info-border: rgba(56, 189, 248, 0.45);
+      --info-text: #7dd3fc;
       --other-bg: rgba(148, 163, 184, 0.16);
       --other-border: rgba(148, 163, 184, 0.45);
       --other-text: #cbd5e1;
@@ -84,6 +87,9 @@
       --warning-border: rgba(217, 119, 6, 0.45);
       --warning-text: #FFFFFF;
       --warning-soft-text: #b45309;
+      --info-bg: rgba(2, 132, 199, 0.1);
+      --info-border: rgba(2, 132, 199, 0.38);
+      --info-text: #0369a1;
       --other-bg: rgba(71, 85, 105, 0.1);
       --other-border: rgba(71, 85, 105, 0.32);
       --other-text: #475569;
@@ -125,6 +131,9 @@
       --warning-border: rgba(217, 119, 6, 0.45);
       --warning-text: #FFFFFF;
       --warning-soft-text: #b45309;
+      --info-bg: rgba(2, 132, 199, 0.1);
+      --info-border: rgba(2, 132, 199, 0.38);
+      --info-text: #0369a1;
       --other-bg: rgba(71, 85, 105, 0.1);
       --other-border: rgba(71, 85, 105, 0.32);
       --other-text: #475569;
@@ -166,6 +175,9 @@
       --warning-border: rgba(251, 191, 36, 0.5);
       --warning-text: #0A0F0D;
       --warning-soft-text: #fde68a;
+      --info-bg: rgba(56, 189, 248, 0.15);
+      --info-border: rgba(56, 189, 248, 0.45);
+      --info-text: #7dd3fc;
       --other-bg: rgba(148, 163, 184, 0.16);
       --other-border: rgba(148, 163, 184, 0.45);
       --other-text: #cbd5e1;
@@ -213,9 +225,7 @@
       position: relative;
     }
 
-    .lock-screen.hidden {
-      display: none;
-    }
+    .lock-screen.hidden { display: none; }
 
     .lock-badge {
       width: 56px;
@@ -257,9 +267,7 @@
       margin-bottom: 18px;
     }
 
-    .lock-switcher.visible {
-      display: grid;
-    }
+    .lock-switcher.visible { display: grid; }
 
     .switch-tab {
       border: none;
@@ -270,7 +278,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .switch-tab.active {
@@ -293,9 +300,7 @@
       align-items: center;
     }
 
-    .pin-area.hidden {
-      display: none;
-    }
+    .pin-area.hidden { display: none; }
 
     .pin-dots {
       display: flex;
@@ -319,9 +324,7 @@
     }
 
     .pin-dots.shake,
-    .pattern-pad.shake {
-      animation: shake 0.28s;
-    }
+    .pattern-pad.shake { animation: shake 0.28s; }
 
     .keypad {
       display: grid;
@@ -363,9 +366,7 @@
       align-items: center;
     }
 
-    .pattern-area.hidden {
-      display: none;
-    }
+    .pattern-area.hidden { display: none; }
 
     .pattern-pad {
       position: relative;
@@ -395,9 +396,7 @@
       stroke-linejoin: round;
     }
 
-    .pattern-pad.error .pattern-line {
-      stroke: var(--danger);
-    }
+    .pattern-pad.error .pattern-line { stroke: var(--danger); }
 
     .p-node {
       position: absolute;
@@ -436,13 +435,8 @@
       transform: scale(1.25);
     }
 
-    .pattern-pad.error .p-node.active {
-      border-color: var(--danger);
-    }
-
-    .pattern-pad.error .p-node.active::after {
-      background: var(--danger);
-    }
+    .pattern-pad.error .p-node.active { border-color: var(--danger); }
+    .pattern-pad.error .p-node.active::after { background: var(--danger); }
 
     .lock-footer {
       margin-top: 20px;
@@ -460,9 +454,7 @@
       cursor: pointer;
     }
 
-    .text-link.danger {
-      color: var(--danger-text);
-    }
+    .text-link.danger { color: var(--danger-text); }
 
     /* ================= MAIN APP SHELL ================= */
     .app-shell {
@@ -479,9 +471,7 @@
       overflow: hidden;
     }
 
-    .app-shell.unlocked {
-      display: flex;
-    }
+    .app-shell.unlocked { display: flex; }
 
     header {
       padding: 16px 14px 12px;
@@ -546,9 +536,7 @@
       line-height: 1.1;
     }
 
-    .outline-btn:active {
-      background: var(--card);
-    }
+    .outline-btn:active { background: var(--card); }
 
     .install-btn {
       background: var(--btn-teal);
@@ -562,7 +550,7 @@
       display: none;
     }
 
-    /* 3 Mode Tabs: + Entry | Customers | Report */
+    /* 3 Mode Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -597,24 +585,16 @@
       flex-direction: column;
     }
 
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    #viewList {
-      padding-bottom: 84px;
-    }
+    .view { display: none; }
+    .view.active { display: block; }
+    #viewList { padding-bottom: 84px; }
 
     /* ================= STEP-BY-STEP WIZARD CARD ================= */
     .wizard-card {
       background: var(--card);
       border: 1.5px solid var(--border-teal);
       border-radius: 20px;
-      padding: 18px 16px;
+      padding: 16px 15px;
       box-shadow: var(--shadow-card);
     }
 
@@ -622,11 +602,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .step-counter {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -644,11 +624,11 @@
     }
 
     .progress-track {
-      height: 10px;
+      height: 9px;
       background: var(--progress-track);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border: 1px solid var(--border-subtle);
     }
 
@@ -663,8 +643,8 @@
     .summary-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      min-height: 8px;
+      gap: 5px;
+      min-height: 6px;
       margin-bottom: 10px;
     }
 
@@ -672,8 +652,8 @@
       background: var(--panel-dark-teal);
       border: 1px solid var(--border-soft);
       color: var(--text-secondary);
-      font-size: 11.5px;
-      padding: 3.5px 9px;
+      font-size: 11px;
+      padding: 3px 8px;
       border-radius: 99px;
       max-width: 100%;
       overflow: hidden;
@@ -681,9 +661,7 @@
       white-space: nowrap;
     }
 
-    .pill strong {
-      color: var(--text-primary);
-    }
+    .pill strong { color: var(--text-primary); }
 
     .pill.getlead-pill {
       background: var(--warning-bg);
@@ -692,14 +670,15 @@
       font-weight: 700;
     }
 
-    .step-panel {
-      display: none;
-      animation: stepIn 0.22s ease;
+    .pill.sale-pill {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
     }
 
-    .step-panel.active {
-      display: block;
-    }
+    .step-panel { display: none; animation: stepIn 0.22s ease; }
+    .step-panel.active { display: block; }
 
     @keyframes stepIn {
       from { opacity: 0; transform: translateX(14px); }
@@ -707,87 +686,202 @@
     }
 
     .step-label {
-      display: block;
-      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 18px;
       font-weight: 600;
       margin-bottom: 10px;
       color: var(--text-primary);
     }
 
-    /* Call Status Selector Pills (Step 3) */
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 10px;
+    .ai-pill-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+      white-space: nowrap;
     }
 
-    .status-chip {
-      padding: 9px 5px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border-soft);
+    /* Step 3 Compact Controls */
+    .seg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .seg-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.3px solid var(--border-soft);
       background: var(--input-bg);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
 
-    .status-chip.active[data-status="interested"] {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
-    }
-
-    .status-chip.active[data-status="not_interested"] {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-    }
-
-    .status-chip.active[data-status="other"] {
+    .seg-btn.active {
       background: var(--panel-dark-teal);
       border-color: var(--border-teal);
       color: var(--text-primary);
     }
 
-    /* GetLead Toggle Row (Step 3) */
-    .getlead-toggle-btn {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border-soft);
-      background: var(--input-bg);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: all 0.16s ease;
+    .seg-btn.active[data-entrytype="outgoing"] {
+      background: var(--btn-teal);
+      border-color: var(--border-teal);
+      color: var(--on-accent);
     }
 
-    .getlead-toggle-btn.active {
+    .seg-btn.active[data-entrytype="incoming"] {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-text);
+    }
+
+    .seg-btn.active[data-entrytype="walkin"] {
       background: var(--warning-bg);
       border-color: var(--warning-border);
       color: var(--warning-soft-text);
     }
 
-    .gl-check {
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 11px;
+    .seg-btn.active[data-status="interested"] {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .seg-btn.active[data-status="not_interested"] {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .seg-btn.active[data-status="other"] {
+      background: var(--other-bg);
+      border-color: var(--other-border);
+      color: var(--other-text);
+    }
+
+    .ai-detect-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--info-text);
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: 10px;
+      padding: 6px 9px;
+      margin: 7px 0 9px;
+      line-height: 1.35;
+    }
+
+    .ai-detect-bar.visible { display: flex; }
+
+    .outcome-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .outcome-chip {
+      flex: 1 1 auto;
+      min-width: 72px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1.2px solid var(--border-soft);
+      background: var(--input-bg);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .outcome-chip.active.gl {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning-soft-text);
+    }
+
+    .outcome-chip.active.visit {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-text);
+    }
+
+    .outcome-chip.active.sale {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .outcome-chip.active.review {
       background: var(--panel-dark-teal);
+      border-color: var(--border-teal);
+      color: var(--main-teal);
+    }
+
+    .acc-inline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 5px 8px;
+      margin-top: 7px;
+    }
+
+    .acc-inline-lbl {
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-secondary);
     }
 
-    .getlead-toggle-btn.active .gl-check {
-      background: var(--warning);
-      color: var(--warning-text);
+    .acc-mini-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .acc-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--panel-dark-teal);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .acc-btn.plus {
+      background: var(--btn-teal);
+      border-color: var(--border-teal);
+      color: var(--on-accent);
+    }
+
+    .acc-val {
+      min-width: 18px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
     .input-copy-wrap {
@@ -798,27 +892,19 @@
 
     .step-input {
       width: 100%;
-      padding: 14px 15px;
-      border-radius: 14px;
+      padding: 13px 14px;
+      border-radius: 13px;
       border: 1.5px solid var(--border-teal);
       background: var(--input-bg);
       color: var(--text-primary);
-      font-size: 16.5px;
+      font-size: 16px;
       outline: none;
       transition: box-shadow 0.2s, border-color 0.2s;
     }
 
-    .step-input.has-copy {
-      padding-right: 48px;
-    }
-
-    .step-input::placeholder {
-      color: var(--text-secondary);
-    }
-
-    .step-input:focus {
-      box-shadow: 0 0 0 3px var(--focus-ring);
-    }
+    .step-input.has-copy { padding-right: 48px; }
+    .step-input::placeholder { color: var(--text-secondary); }
+    .step-input:focus { box-shadow: 0 0 0 3px var(--focus-ring); }
 
     .step-input.error {
       border-color: var(--danger);
@@ -840,13 +926,9 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    .inline-copy-btn:active {
-      transform: translateY(-50%) scale(0.92);
-    }
-
+    .inline-copy-btn:active { transform: translateY(-50%) scale(0.92); }
     .inline-copy-btn.copied {
       background: var(--btn-teal);
       border-color: var(--border-teal);
@@ -861,16 +943,16 @@
 
     .error-msg {
       color: var(--danger);
-      font-size: 13px;
-      margin-top: 8px;
-      min-height: 18px;
+      font-size: 12.5px;
+      margin-top: 7px;
+      min-height: 16px;
     }
 
     .wizard-actions {
       display: grid;
       grid-template-columns: 0.72fr 1.28fr;
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .btn-back {
@@ -884,10 +966,7 @@
       cursor: pointer;
     }
 
-    .btn-back:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .btn-back:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-tick {
       padding: 13px 16px;
@@ -895,7 +974,7 @@
       border: none;
       background: var(--btn-teal);
       color: var(--on-accent);
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -904,10 +983,7 @@
       gap: 8px;
     }
 
-    .btn-tick:active {
-      opacity: 0.88;
-      transform: scale(0.98);
-    }
+    .btn-tick:active { opacity: 0.88; transform: scale(0.98); }
 
     /* ================= CUSTOMERS LIST VIEW ================= */
     .stats-row {
@@ -931,19 +1007,9 @@
       background: var(--panel-dark-teal);
     }
 
-    .stat-num {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
+    .stat-num { font-size: 19px; font-weight: 700; color: var(--text-primary); }
+    .stat-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* Status & GetLead Filter Chips */
     .status-filter-row {
       display: flex;
       gap: 6px;
@@ -953,9 +1019,7 @@
       scrollbar-width: none;
     }
 
-    .status-filter-row::-webkit-scrollbar {
-      display: none;
-    }
+    .status-filter-row::-webkit-scrollbar { display: none; }
 
     .s-filter-chip {
       padding: 6px 10px;
@@ -989,9 +1053,7 @@
       margin-bottom: 10px;
     }
 
-    .search-box::placeholder {
-      color: var(--text-secondary);
-    }
+    .search-box::placeholder { color: var(--text-secondary); }
 
     .bulk-bar {
       display: none;
@@ -1005,9 +1067,7 @@
       margin-bottom: 12px;
     }
 
-    .bulk-bar.visible {
-      display: flex;
-    }
+    .bulk-bar.visible { display: flex; }
 
     .bulk-left,
     .bulk-right {
@@ -1040,10 +1100,7 @@
       color: var(--danger-text);
     }
 
-    .bulk-btn.danger:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .bulk-btn.danger:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .bulk-btn.cancel {
       background: transparent;
@@ -1097,12 +1154,9 @@
       border-color: var(--btn-teal);
     }
 
-    .card-body {
-      flex: 1;
-      min-width: 0;
-    }
+    .card-body { flex: 1; min-width: 0; }
 
-    /* Card Top: Badges on left, small Edit & Delete icon buttons on right */
+    /* Card Top: Badges left, small Edit & Delete icons right */
     .card-top {
       display: flex;
       align-items: flex-start;
@@ -1115,7 +1169,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       min-width: 0;
     }
 
@@ -1137,12 +1191,9 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .top-icon-btn:active {
-      transform: scale(0.9);
-    }
+    .top-icon-btn:active { transform: scale(0.9); }
 
     .top-icon-btn.del {
       background: var(--danger-bg);
@@ -1151,11 +1202,17 @@
     }
 
     .status-tag {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2.5px 7px;
       border-radius: 99px;
       white-space: nowrap;
+    }
+
+    .status-tag.type-tag {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid var(--info-border);
     }
 
     .status-tag.interested {
@@ -1180,6 +1237,11 @@
       background: var(--warning-bg);
       color: var(--warning-soft-text);
       border: 1px solid var(--warning-border);
+    }
+
+    .status-tag.sale {
+      background: var(--success);
+      color: #052e16;
     }
 
     .card-fields {
@@ -1219,13 +1281,9 @@
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    .card-copy-btn:active {
-      transform: scale(0.9);
-    }
-
+    .card-copy-btn:active { transform: scale(0.9); }
     .card-copy-btn.copied {
       background: var(--btn-teal);
       border-color: var(--border-teal);
@@ -1247,9 +1305,9 @@
     }
 
     .date-badge {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2.5px 7px;
       border-radius: 99px;
       background: var(--panel-dark-teal);
       color: var(--text-primary);
@@ -1280,6 +1338,23 @@
       padding: 0 2px;
     }
 
+    .c-meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .mini-meta {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--panel-dark-teal);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
     .empty-state {
       text-align: center;
       color: var(--text-secondary);
@@ -1308,10 +1383,7 @@
       flex-shrink: 0;
     }
 
-    .date-nav-btn:active {
-      background: var(--btn-teal);
-      color: var(--on-accent);
-    }
+    .date-nav-btn:active { background: var(--btn-teal); color: var(--on-accent); }
 
     .report-date-input {
       flex: 1;
@@ -1368,12 +1440,59 @@
       color: var(--main-teal);
     }
 
-    /* Auto Logged Calls Breakdown Grid */
+    /* AI Insights Card in Report */
+    .ai-insight-card {
+      background: var(--card);
+      border: 1.5px solid var(--info-border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ai-insight-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .ai-insight-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--info-text);
+    }
+
+    .ai-inc-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .ai-inc-toggle input { accent-color: var(--main-teal); }
+
+    .ai-insight-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .ai-insight-list strong { color: var(--text-primary); }
+
+    /* Auto Logged Calls Breakdown */
     .logged-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .logged-stat {
@@ -1388,12 +1507,7 @@
     .logged-stat.notint { border-color: var(--danger-border); }
     .logged-stat.gl { border-color: var(--warning-border); background: var(--warning-bg); }
 
-    .logged-num {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
+    .logged-num { font-size: 17px; font-weight: 800; color: var(--text-primary); }
     .logged-stat.int .logged-num { color: var(--success-text); }
     .logged-stat.notint .logged-num { color: var(--danger-text); }
     .logged-stat.gl .logged-num { color: var(--warning-soft-text); }
@@ -1405,20 +1519,14 @@
       margin-top: 2px;
     }
 
-    .sync-btn {
-      padding: 4px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border-teal);
-      background: var(--panel-dark-teal);
-      color: var(--main-teal);
-      font-size: 11px;
+    .auto-live-badge {
+      font-size: 10px;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sync-btn:active {
-      background: var(--btn-teal);
-      color: var(--on-accent);
+      padding: 2.5px 7px;
+      border-radius: 99px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
     }
 
     .gl-mini-box {
@@ -1444,14 +1552,8 @@
       line-height: 1.35;
     }
 
-    .gl-mini-item:first-of-type {
-      border-top: none;
-      padding-top: 0;
-    }
-
-    .gl-mini-item strong {
-      color: var(--text-primary);
-    }
+    .gl-mini-item:first-of-type { border-top: none; padding-top: 0; }
+    .gl-mini-item strong { color: var(--text-primary); }
 
     .report-section {
       background: var(--card);
@@ -1482,14 +1584,12 @@
       padding: 7px 0;
     }
 
-    .metric-row + .metric-row {
-      border-top: 1px solid var(--border-subtle);
-    }
+    .metric-row + .metric-row { border-top: 1px solid var(--border-subtle); }
 
     .metric-info {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
       min-width: 0;
     }
 
@@ -1502,6 +1602,11 @@
     .metric-sub {
       font-size: 11px;
       color: var(--text-secondary);
+    }
+
+    .metric-auto-tag {
+      color: var(--main-teal);
+      font-weight: 700;
     }
 
     .stepper {
@@ -1533,9 +1638,7 @@
       color: var(--on-accent);
     }
 
-    .step-mini-btn:active {
-      transform: scale(0.9);
-    }
+    .step-mini-btn:active { transform: scale(0.9); }
 
     .metric-input {
       width: 48px;
@@ -1557,17 +1660,21 @@
       margin: 0;
     }
 
-    .metric-input:focus {
-      border-color: var(--border-teal);
+    .metric-input:focus { border-color: var(--border-teal); }
+
+    .auto-reason-preview {
+      font-size: 11.5px;
+      color: var(--main-teal);
+      background: var(--panel-dark-teal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
+      line-height: 1.4;
     }
 
-    .reason-group {
-      margin-bottom: 10px;
-    }
-
-    .reason-group:last-child {
-      margin-bottom: 0;
-    }
+    .reason-group { margin-bottom: 10px; }
+    .reason-group:last-child { margin-bottom: 0; }
 
     .reason-label {
       display: block;
@@ -1585,22 +1692,19 @@
 
     .reason-textarea {
       width: 100%;
-      min-height: 62px;
-      padding: 10px 12px;
+      min-height: 56px;
+      padding: 9px 11px;
       border-radius: 12px;
       border: 1.2px solid var(--border-soft);
       background: var(--input-bg);
       color: var(--text-primary);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.4;
       resize: vertical;
       outline: none;
     }
 
-    .reason-textarea::placeholder {
-      color: var(--text-secondary);
-    }
-
+    .reason-textarea::placeholder { color: var(--text-secondary); }
     .reason-textarea:focus {
       border-color: var(--border-teal);
       box-shadow: 0 0 0 2px var(--focus-ring);
@@ -1626,15 +1730,8 @@
       gap: 6px;
     }
 
-    .rep-act-btn.primary {
-      background: var(--btn-teal);
-      color: var(--on-accent);
-    }
-
-    .rep-act-btn.secondary {
-      background: var(--panel-dark-teal);
-      color: var(--text-primary);
-    }
+    .rep-act-btn.primary { background: var(--btn-teal); color: var(--on-accent); }
+    .rep-act-btn.secondary { background: var(--panel-dark-teal); color: var(--text-primary); }
 
     .rep-act-btn.full {
       width: 100%;
@@ -1643,9 +1740,7 @@
       padding: 10px;
     }
 
-    .rep-act-btn:active {
-      transform: scale(0.97);
-    }
+    .rep-act-btn:active { transform: scale(0.97); }
 
     .report-preview-box {
       background: var(--input-bg);
@@ -1673,7 +1768,7 @@
       cursor: pointer;
     }
 
-    /* ================= CENTER QUICK-ADD (+) BUTTON (CUSTOMERS LIST ONLY) ================= */
+    /* ================= CENTER QUICK-ADD (+) BUTTON ================= */
     .center-fab {
       position: fixed;
       bottom: 24px;
@@ -1694,20 +1789,12 @@
       line-height: 1;
       cursor: pointer;
       z-index: 40;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .center-fab.visible {
-      display: flex;
-      animation: popIn 0.18s ease;
-    }
+    .center-fab.visible { display: flex; animation: popIn 0.18s ease; }
+    .center-fab:active { transform: translateX(-50%) scale(0.92); }
 
-    .center-fab:active {
-      transform: translateX(-50%) scale(0.92);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 2px var(--border-teal);
-    }
-
-    /* ================= MODALS & CUSTOM POPUPS ================= */
+    /* ================= MODALS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1720,9 +1807,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--card);
@@ -1742,11 +1827,7 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    .modal h3 {
-      margin-bottom: 10px;
-      font-size: 16px;
-      color: var(--text-primary);
-    }
+    .modal h3 { margin-bottom: 10px; font-size: 16px; color: var(--text-primary); }
 
     .theme-grid {
       display: grid;
@@ -1766,7 +1847,6 @@
       background: var(--input-bg);
       color: var(--text-primary);
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .theme-option.active {
@@ -1775,12 +1855,7 @@
       box-shadow: 0 0 0 2px var(--focus-ring);
     }
 
-    .theme-swatches {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
+    .theme-swatches { display: flex; align-items: center; gap: 5px; }
     .swatch {
       width: 20px;
       height: 20px;
@@ -1788,17 +1863,8 @@
       border: 1.5px solid rgba(128, 128, 128, 0.35);
     }
 
-    .theme-name {
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .theme-badge {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--main-teal);
-      min-height: 14px;
-    }
+    .theme-name { font-size: 12.5px; font-weight: 700; }
+    .theme-badge { font-size: 10.5px; font-weight: 600; color: var(--main-teal); min-height: 14px; }
 
     .mode-switcher {
       display: grid;
@@ -1820,7 +1886,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .mode-btn.active {
@@ -1829,11 +1894,7 @@
       font-weight: 700;
     }
 
-    .confirm-modal {
-      text-align: center;
-      max-width: 330px;
-      padding: 22px 18px 18px;
-    }
+    .confirm-modal { text-align: center; max-width: 330px; padding: 22px 18px 18px; }
 
     .confirm-icon {
       width: 52px;
@@ -1853,26 +1914,10 @@
       border-color: var(--border-teal);
     }
 
-    .confirm-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
+    .confirm-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: var(--text-primary); }
+    .confirm-msg { font-size: 14px; color: var(--text-secondary); line-height: 1.45; margin-bottom: 18px; word-break: break-word; }
 
-    .confirm-msg {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-      margin-bottom: 18px;
-      word-break: break-word;
-    }
-
-    .confirm-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .c-btn {
       padding: 12px;
@@ -1889,15 +1934,8 @@
       color: var(--text-secondary);
     }
 
-    .c-btn-danger {
-      background: var(--danger);
-      color: #ffffff;
-    }
-
-    .c-btn-teal {
-      background: var(--btn-teal);
-      color: var(--on-accent);
-    }
+    .c-btn-danger { background: var(--danger); color: #ffffff; }
+    .c-btn-teal { background: var(--btn-teal); color: var(--on-accent); }
 
     .modal-input {
       width: 100%;
@@ -1911,9 +1949,7 @@
       margin-bottom: 12px;
     }
 
-    .modal-input::placeholder {
-      color: var(--text-secondary);
-    }
+    .modal-input::placeholder { color: var(--text-secondary); }
 
     .sec-section {
       background: var(--input-bg);
@@ -1932,9 +1968,7 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .e2ee-note strong {
-      color: var(--main-teal);
-    }
+    .e2ee-note strong { color: var(--main-teal); }
 
     .sec-row {
       display: flex;
@@ -1944,21 +1978,9 @@
       padding: 8px 0;
     }
 
-    .sec-row + .sec-row {
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .sec-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .sec-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
+    .sec-row + .sec-row { border-top: 1px solid var(--border-subtle); }
+    .sec-info { display: flex; flex-direction: column; gap: 2px; }
+    .sec-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
 
     .sec-change {
       background: transparent;
@@ -1972,9 +1994,7 @@
       display: none;
     }
 
-    .sec-change.visible {
-      display: inline-block;
-    }
+    .sec-change.visible { display: inline-block; }
 
     .switch {
       position: relative;
@@ -1984,11 +2004,7 @@
       flex-shrink: 0;
     }
 
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+    .switch input { opacity: 0; width: 0; height: 0; }
 
     .slider {
       position: absolute;
@@ -2041,9 +2057,7 @@
       font-weight: 700;
     }
 
-    .modal-btn:active {
-      opacity: 0.85;
-    }
+    .modal-btn:active { opacity: 0.85; }
 
     .modal-btn.close {
       background: var(--input-bg);
@@ -2064,8 +2078,8 @@
       background: var(--btn-teal);
       color: var(--on-accent);
       font-weight: 700;
-      font-size: 14px;
-      padding: 10px 22px;
+      font-size: 13.5px;
+      padding: 10px 20px;
       border-radius: 99px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease, opacity 0.25s ease;
@@ -2073,10 +2087,7 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     input[type="date"]::-webkit-calendar-picker-indicator {
       filter: var(--date-icon-filter);
@@ -2155,7 +2166,7 @@
           <span class="brand-dot"></span>
           <span>Simple CRM</span>
         </div>
-        <span class="e2ee-tag">🔒 AES-256 Encrypted</span>
+        <span class="e2ee-tag">🔒 AES-256 • 🤖 Smart AI Auto-Sync</span>
       </div>
       <div class="header-actions">
         <button id="installBtn" class="install-btn">Install</button>
@@ -2173,7 +2184,7 @@
     </div>
 
     <main>
-      <!-- STEP-BY-STEP WIZARD VIEW (1: Mobile -> 2: Name -> 3: Status, GetLead & Remarks -> 4: Date) -->
+      <!-- STEP-BY-STEP WIZARD VIEW (1: Mobile -> 2: Name -> 3: AI Smart Details -> 4: Date) -->
       <section id="viewAdd" class="view active">
         <div class="wizard-card">
           <div class="wizard-top">
@@ -2208,17 +2219,46 @@
           </div>
 
           <div class="step-panel" data-step="3">
-            <label class="step-label" for="inputPurpose">Call Status &amp; What They Said</label>
-            <div class="status-grid">
-              <button type="button" class="status-chip active" data-status="interested">✓ Interested</button>
-              <button type="button" class="status-chip" data-status="not_interested">✕ Not Int.</button>
-              <button type="button" class="status-chip" data-status="other">💬 Other</button>
+            <label class="step-label" for="inputPurpose">
+              <span>Details &amp; Outcome</span>
+              <span class="ai-pill-tag">🤖 AI Auto-Detect</span>
+            </label>
+
+            <!-- Source / Interaction Type -->
+            <div class="seg-grid-3">
+              <button type="button" class="seg-btn active" data-entrytype="outgoing">📤 Outgoing</button>
+              <button type="button" class="seg-btn" data-entrytype="incoming">📥 Incoming</button>
+              <button type="button" class="seg-btn" data-entrytype="walkin">🚶 Walk-in</button>
             </div>
-            <button type="button" id="getLeadToggleBtn" class="getlead-toggle-btn">
-              <span>⭐ Add to GetLead</span>
-              <span id="getLeadStateBadge" class="gl-check">OFF</span>
-            </button>
-            <input id="inputPurpose" class="step-input" type="text" enterkeyhint="next" placeholder="What did they say? / Reason..." autocomplete="off">
+
+            <!-- Remarks Box (Smart AI parses English / Manglish / Malayalam live) -->
+            <input id="inputPurpose" class="step-input" type="text" enterkeyhint="next" placeholder="What did they say? e.g. iPhone 15 interested / sold + 2 acc + review" autocomplete="off">
+
+            <div id="aiDetectBar" class="ai-detect-bar"></div>
+
+            <!-- Status Selector -->
+            <div class="seg-grid-3" style="margin-top:8px; margin-bottom:0;">
+              <button type="button" class="seg-btn active" data-status="interested">✓ Interested</button>
+              <button type="button" class="seg-btn" data-status="not_interested">✕ Not Int.</button>
+              <button type="button" class="seg-btn" data-status="other">💬 Other</button>
+            </div>
+
+            <!-- Quick Outcome Chips (auto-feed Report) -->
+            <div class="outcome-row">
+              <button type="button" id="chipGetLead" class="outcome-chip gl">⭐ GetLead</button>
+              <button type="button" id="chipVisited" class="outcome-chip visit">🏪 Visited</button>
+              <button type="button" id="chipSale" class="outcome-chip sale">💰 Sale</button>
+              <button type="button" id="chipReview" class="outcome-chip review">⭐ Review</button>
+            </div>
+
+            <div class="acc-inline-row">
+              <span class="acc-inline-lbl">🎧 Accessories Sold (ഈ കസ്റ്റമർക്ക്)</span>
+              <div class="acc-mini-ctrl">
+                <button type="button" id="accMinusBtn" class="acc-btn">−</button>
+                <span id="accCountDisplay" class="acc-val">0</span>
+                <button type="button" id="accPlusBtn" class="acc-btn plus">+</button>
+              </div>
+            </div>
           </div>
 
           <div class="step-panel" data-step="4">
@@ -2253,11 +2293,13 @@
         </div>
 
         <div class="status-filter-row">
-          <button type="button" class="s-filter-chip active" data-sfilter="all">All Status</button>
+          <button type="button" class="s-filter-chip active" data-sfilter="all">All</button>
           <button type="button" class="s-filter-chip" data-sfilter="interested">✓ Interested</button>
-          <button type="button" class="s-filter-chip" data-sfilter="not_interested">✕ Not Interested</button>
+          <button type="button" class="s-filter-chip" data-sfilter="not_interested">✕ Not Int.</button>
           <button type="button" class="s-filter-chip" data-sfilter="other">💬 Other</button>
           <button type="button" class="s-filter-chip" data-sfilter="getlead">⭐ GetLead</button>
+          <button type="button" class="s-filter-chip" data-sfilter="walkin">🚶 Walk-in</button>
+          <button type="button" class="s-filter-chip" data-sfilter="sale">💰 Sales</button>
         </div>
 
         <input id="searchInput" class="search-box" type="search" placeholder="Search mobile, name, status, or remarks...">
@@ -2276,7 +2318,7 @@
         <div id="customerList" class="customer-list"></div>
       </section>
 
-      <!-- DAILY MANAGER REPORT VIEW -->
+      <!-- DAILY MANAGER REPORT VIEW (100% AUTO-UPDATED + SMART AI) -->
       <section id="viewReport" class="view">
         <div class="report-date-bar">
           <button id="repPrevDateBtn" class="date-nav-btn" type="button" title="Previous Day">‹</button>
@@ -2296,11 +2338,23 @@
           </div>
         </div>
 
+        <!-- 🤖 AI SMART INSIGHTS -->
+        <div class="ai-insight-card">
+          <div class="ai-insight-head">
+            <span class="ai-insight-title">🤖 AI Daily Analysis</span>
+            <label class="ai-inc-toggle">
+              <input id="includeAiToggle" type="checkbox" checked>
+              <span>Include in Report</span>
+            </label>
+          </div>
+          <div id="aiInsightBody" class="ai-insight-list"></div>
+        </div>
+
         <!-- Auto-Calculated Today's Calling & GetLead Section -->
         <div class="report-section">
           <div class="report-sec-title">
             <span>📋 Today's Calling Log (<span id="repLoggedCount">0</span>)</span>
-            <button id="syncOutgoingBtn" class="sync-btn" type="button" title="Set Outgoing Calls from logged count">Sync Outgoing</button>
+            <span class="auto-live-badge">⚡ Auto-Live</span>
           </div>
 
           <div class="logged-grid">
@@ -2325,17 +2379,17 @@
           <div id="repGetLeadPreview" class="gl-mini-box" style="display:none;"></div>
         </div>
 
-        <!-- Call Metrics -->
+        <!-- Call Metrics (Auto-Updated from Customer Entries + Optional Manual Adjustment) -->
         <div class="report-section">
           <div class="report-sec-title">
             <span>📞 Call Report</span>
-            <span>Auto-saved 🔒</span>
+            <span class="auto-live-badge">⚡ Auto-Synced</span>
           </div>
 
           <div class="metric-row">
             <div class="metric-info">
               <span class="metric-label">Outgoing Calls</span>
-              <span class="metric-sub">അങ്ങോട്ട് വിളിച്ച കോൾ</span>
+              <span class="metric-sub">അങ്ങോട്ട് വിളിച്ചത് • <span class="metric-auto-tag" id="autoTag_outgoingCalls">Auto: 0</span></span>
             </div>
             <div class="stepper">
               <button class="step-mini-btn" type="button" data-field="outgoingCalls" data-delta="-1">−</button>
@@ -2347,7 +2401,7 @@
           <div class="metric-row">
             <div class="metric-info">
               <span class="metric-label">Incoming Calls Attended</span>
-              <span class="metric-sub">ഇങ്ങോട്ട് വന്ന് അറ്റൻഡ് ചെയ്തത്</span>
+              <span class="metric-sub">ഇങ്ങോട്ട് അറ്റൻഡ് ചെയ്തത് • <span class="metric-auto-tag" id="autoTag_incomingCalls">Auto: 0</span></span>
             </div>
             <div class="stepper">
               <button class="step-mini-btn" type="button" data-field="incomingCalls" data-delta="-1">−</button>
@@ -2359,7 +2413,7 @@
           <div class="metric-row">
             <div class="metric-info">
               <span class="metric-label">Outgoing Call Visits</span>
-              <span class="metric-sub">വിളിച്ചതിൽ സ്റ്റോറിൽ വിസിറ്റ് ചെയ്തവർ</span>
+              <span class="metric-sub">വിളിച്ച് വിസിറ്റ് ചെയ്തവർ • <span class="metric-auto-tag" id="autoTag_callVisits">Auto: 0</span></span>
             </div>
             <div class="stepper">
               <button class="step-mini-btn" type="button" data-field="callVisits" data-delta="-1">−</button>
@@ -2371,7 +2425,7 @@
           <div class="metric-row">
             <div class="metric-info">
               <span class="metric-label">Call Follow-up Sales</span>
-              <span class="metric-sub">കോൾ ഫോളോ-അപ്പ് വഴി ലഭിച്ച സെയിൽ</span>
+              <span class="metric-sub">കോൾ വഴി ലഭിച്ച സെയിൽ • <span class="metric-auto-tag" id="autoTag_callSales">Auto: 0</span></span>
             </div>
             <div class="stepper">
               <button class="step-mini-btn" type="button" data-field="callSales" data-delta="-1">−</button>
@@ -2385,12 +2439,13 @@
         <div class="report-section">
           <div class="report-sec-title">
             <span>🚶 Walk-in &amp; Store</span>
+            <span class="auto-live-badge">⚡ Auto-Synced</span>
           </div>
 
           <div class="metric-row">
             <div class="metric-info">
               <span class="metric-label">Walk-in Attended</span>
-              <span class="metric-sub">അറ്റൻഡ് ചെയ്ത വോക്ക്-ഇൻ കസ്റ്റമർ</span>
+              <span class="metric-sub">അറ്റൻഡ് ചെയ്ത വോക്ക്-ഇൻ • <span class="metric-auto-tag" id="autoTag_walkinAttended">Auto: 0</span></span>
             </div>
             <div class="stepper">
               <button class="step-mini-btn" type="button" data-field="walkinAttended" data-delta="-1">−</button>
@@ -2402,7 +2457,7 @@
           <div class="metric-row">
             <div class="metric-info">
               <span class="metric-label">Walk-in Sales</span>
-              <span class="metric-sub">വോക്ക്-ഇൻ സെയിൽ ലഭിച്ചത്</span>
+              <span class="metric-sub">വോക്ക്-ഇൻ സെയിൽ • <span class="metric-auto-tag" id="autoTag_walkinSales">Auto: 0</span></span>
             </div>
             <div class="stepper">
               <button class="step-mini-btn" type="button" data-field="walkinSales" data-delta="-1">−</button>
@@ -2414,7 +2469,7 @@
           <div class="metric-row">
             <div class="metric-info">
               <span class="metric-label">Accessories Sold</span>
-              <span class="metric-sub">വിറ്റ ആക്സസറീസ് എണ്ണം</span>
+              <span class="metric-sub">വിറ്റ ആക്സസറീസ് • <span class="metric-auto-tag" id="autoTag_accessoriesSold">Auto: 0</span></span>
             </div>
             <div class="stepper">
               <button class="step-mini-btn" type="button" data-field="accessoriesSold" data-delta="-1">−</button>
@@ -2426,7 +2481,7 @@
           <div class="metric-row">
             <div class="metric-info">
               <span class="metric-label">Reviews Done</span>
-              <span class="metric-sub">ചെയ്യിപ്പിച്ച റിവ്യൂ എണ്ണം</span>
+              <span class="metric-sub">ചെയ്യിപ്പിച്ച റിവ്യൂ • <span class="metric-auto-tag" id="autoTag_reviewsDone">Auto: 0</span></span>
             </div>
             <div class="stepper">
               <button class="step-mini-btn" type="button" data-field="reviewsDone" data-delta="-1">−</button>
@@ -2436,24 +2491,26 @@
           </div>
         </div>
 
-        <!-- Reasons / Remarks -->
+        <!-- Auto-Extracted Reasons + Optional Extra Remarks -->
         <div class="report-section">
           <div class="report-sec-title">
-            <span>📝 Extra Remarks</span>
+            <span>📝 Reasons (Auto + Extra)</span>
           </div>
 
           <div class="reason-group">
             <label class="reason-label" for="repCallReason">
               Call Customer Reason <span>(കോൾ വഴി വന്ന കസ്റ്റമർ കാരണം)</span>
             </label>
-            <textarea id="repCallReason" class="reason-textarea" placeholder="e.g., Price inquiry, exchange check, stock enquiry..."></textarea>
+            <div id="autoCallReasonBox" class="auto-reason-preview" style="display:none;"></div>
+            <textarea id="repCallReason" class="reason-textarea" placeholder="Optional extra call note... (Customer entries auto-added above)"></textarea>
           </div>
 
           <div class="reason-group">
             <label class="reason-label" for="repWalkinLostReason">
               Walk-in Lost Reason <span>(വോക്ക്-ഇൻ ലോസ്റ്റ് ആയ കാരണം)</span>
             </label>
-            <textarea id="repWalkinLostReason" class="reason-textarea" placeholder="e.g., Color out of stock, budget mismatch, EMI issue..."></textarea>
+            <div id="autoWalkinLostBox" class="auto-reason-preview" style="display:none;"></div>
+            <textarea id="repWalkinLostReason" class="reason-textarea" placeholder="Optional extra walk-in lost note... (Walk-in lost entries auto-added above)"></textarea>
           </div>
         </div>
 
@@ -2466,7 +2523,7 @@
 
         <div id="reportPreview" class="report-preview-box"></div>
 
-        <button id="clearReportBtn" class="report-reset-btn" type="button">Reset This Day's Manual Counts</button>
+        <button id="clearReportBtn" class="report-reset-btn" type="button">Reset Manual Adjustments for This Day</button>
       </section>
     </main>
 
@@ -2506,7 +2563,7 @@
       <h3>Privacy &amp; App Lock</h3>
       <div class="sec-section">
         <div class="e2ee-note">
-          <strong>🔒 Always-On AES-256 Encryption:</strong> Every customer record and daily report is encrypted on this device. No data is ever sent to any server.
+          <strong>🔒 Always-On AES-256 + Offline AI:</strong> All AI analysis runs locally on your phone. Every customer record &amp; report is encrypted with zero server upload.
         </div>
 
         <div class="sec-row">
@@ -2573,7 +2630,7 @@
   <div id="toast" class="toast">Saved ✓</div>
 
   <script>
-    // Storage Keys
+    // Storage Keys (100% compatible with existing data)
     const LEGACY_THEME_KEY = "simple_crm_theme_v1";
     const THEME_STORAGE_KEY = "simple_crm_theme_v2";
     const MODE_STORAGE_KEY = "simple_crm_mode_v2";
@@ -2584,8 +2641,9 @@
     const SEC_CONFIG_KEY = "simple_crm_security_v2";
     const E2EE_RECORDS_KEY = "simple_crm_e2ee_v3";
     const E2EE_REPORTS_KEY = "simple_crm_reports_e2ee_v1";
+    const AI_PREF_KEY = "simple_crm_ai_include_v1";
 
-    // IndexedDB for device-bound non-extractable AES-256 key (when screen lock is OFF)
+    // IndexedDB Device Vault
     const IDB_NAME = "simple_crm_vault_db";
     const IDB_STORE = "keys";
     const IDB_DEVICE_KEY_ID = "device_e2ee_key";
@@ -2602,7 +2660,12 @@
       other: "Other Reason"
     };
 
-    // Theme & Mode Config
+    const TYPE_LABELS = {
+      outgoing: "Outgoing Call",
+      incoming: "Incoming Call",
+      walkin: "Walk-in"
+    };
+
     const THEME_META = {
       teal: { name: "Teal", dark: "#0F0F0F", light: "#6BAAAE" },
       forest: { name: "Forest", dark: "#0A0F0D", light: "#365947" }
@@ -2611,7 +2674,6 @@
     function loadInitialAppearance() {
       let theme = localStorage.getItem(THEME_STORAGE_KEY);
       let mode = localStorage.getItem(MODE_STORAGE_KEY);
-
       if (!theme || !mode) {
         const legacy = localStorage.getItem(LEGACY_THEME_KEY);
         if (legacy === "forest-white") {
@@ -2622,7 +2684,6 @@
           mode = mode || "dark";
         }
       }
-
       if (!THEME_META[theme]) theme = "teal";
       if (mode !== "dark" && mode !== "light") mode = "dark";
       return { theme, mode };
@@ -2643,8 +2704,17 @@
     let currentStep = 1;
     let editingId = null;
     let editingCallDate = null;
-    let currentCallStatus = "interested";
+
+    // Step 3 Smart Entry State
+    let currentEntryType = "outgoing"; // outgoing | incoming | walkin
+    let currentCallStatus = "interested"; // interested | not_interested | other
     let currentGetLead = false;
+    let currentVisited = false;
+    let currentIsSale = false;
+    let currentReviewDone = false;
+    let currentAccessories = 0;
+    let manualOverrides = {}; // tracks fields explicitly tapped by user so AI respects them
+
     let activeFilter = "all";
     let activeStatusFilter = "all";
     let selectMode = false;
@@ -2659,6 +2729,8 @@
     // Report State
     let selectedReportDate = getTodayISO();
     let reportSaveTimer = null;
+    let includeAiInReport = localStorage.getItem(AI_PREF_KEY) !== "false";
+
     const REPORT_NUMERIC_FIELDS = [
       "outgoingCalls",
       "incomingCalls",
@@ -2734,11 +2806,19 @@
     const cancelEditBtn = document.getElementById("cancelEditBtn");
     const copyMobileInputBtn = document.getElementById("copyMobileInputBtn");
     const copyNameInputBtn = document.getElementById("copyNameInputBtn");
-    const statusChips = document.querySelectorAll(".status-chip");
-    const getLeadToggleBtn = document.getElementById("getLeadToggleBtn");
-    const getLeadStateBadge = document.getElementById("getLeadStateBadge");
 
-    // Step Input Order: 1 = Mobile Number, 2 = Customer Name, 3 = Status/GetLead/Remarks, 4 = Purpose Date
+    // Step 3 Smart Controls
+    const entryTypeBtns = document.querySelectorAll("[data-entrytype]");
+    const statusChips = document.querySelectorAll("[data-status]");
+    const chipGetLead = document.getElementById("chipGetLead");
+    const chipVisited = document.getElementById("chipVisited");
+    const chipSale = document.getElementById("chipSale");
+    const chipReview = document.getElementById("chipReview");
+    const accMinusBtn = document.getElementById("accMinusBtn");
+    const accPlusBtn = document.getElementById("accPlusBtn");
+    const accCountDisplay = document.getElementById("accCountDisplay");
+    const aiDetectBar = document.getElementById("aiDetectBar");
+
     const inputs = {
       1: document.getElementById("inputMobile"),
       2: document.getElementById("inputName"),
@@ -2766,13 +2846,16 @@
     const repTodayBtn = document.getElementById("repTodayBtn");
     const repTotalCalls = document.getElementById("repTotalCalls");
     const repTotalSales = document.getElementById("repTotalSales");
+    const includeAiToggle = document.getElementById("includeAiToggle");
+    const aiInsightBody = document.getElementById("aiInsightBody");
     const repLoggedCount = document.getElementById("repLoggedCount");
     const repIntCount = document.getElementById("repIntCount");
     const repNotIntCount = document.getElementById("repNotIntCount");
     const repOtherCount = document.getElementById("repOtherCount");
     const repGetLeadCount = document.getElementById("repGetLeadCount");
     const repGetLeadPreview = document.getElementById("repGetLeadPreview");
-    const syncOutgoingBtn = document.getElementById("syncOutgoingBtn");
+    const autoCallReasonBox = document.getElementById("autoCallReasonBox");
+    const autoWalkinLostBox = document.getElementById("autoWalkinLostBox");
     const repCallReason = document.getElementById("repCallReason");
     const repWalkinLostReason = document.getElementById("repWalkinLostReason");
     const reportPreview = document.getElementById("reportPreview");
@@ -2789,7 +2872,7 @@
     const changePinBtn = document.getElementById("changePinBtn");
     const changePatternBtn = document.getElementById("changePatternBtn");
 
-    // Custom Confirm Modal Elements
+    // Custom Confirm Modal
     const confirmModal = document.getElementById("confirmModal");
     const confirmIcon = document.getElementById("confirmIcon");
     const confirmTitle = document.getElementById("confirmTitle");
@@ -2798,7 +2881,7 @@
     const confirmOkBtn = document.getElementById("confirmOkBtn");
     let confirmCallback = null;
 
-    // Passcode Modal Elements
+    // Passcode Modal
     const passcodeModal = document.getElementById("passcodeModal");
     const passcodeTitle = document.getElementById("passcodeTitle");
     const passcodeSub = document.getElementById("passcodeSub");
@@ -2807,6 +2890,8 @@
     const passcodeCancelBtn = document.getElementById("passcodeCancelBtn");
     const passcodeOkBtn = document.getElementById("passcodeOkBtn");
     let passcodeCallback = null;
+
+    includeAiToggle.checked = includeAiInReport;
 
     function getTodayISO() {
       return new Date().toLocaleDateString("en-CA");
@@ -2817,6 +2902,11 @@
       const dt = new Date(y, m - 1, d);
       dt.setDate(dt.getDate() + days);
       return dt.toLocaleDateString("en-CA");
+    }
+
+    function getRecordType(c) {
+      if (c && TYPE_LABELS[c.entryType]) return c.entryType;
+      return "outgoing";
     }
 
     function getRecordStatus(c) {
@@ -2831,27 +2921,209 @@
       return (c && c.date) || getTodayISO();
     }
 
-    /* ================= STATUS & GETLEAD CONTROLS (STEP 3) ================= */
-    function updateStatusAndGetLeadUI() {
-      statusChips.forEach(chip => {
-        chip.classList.toggle("active", chip.dataset.status === currentCallStatus);
-      });
-      getLeadToggleBtn.classList.toggle("active", currentGetLead);
-      getLeadStateBadge.textContent = currentGetLead ? "YES ✓" : "OFF";
+    function getRecordAccessories(c) {
+      return Math.max(0, parseInt(c && c.accessoriesCount, 10) || 0);
     }
 
-    statusChips.forEach(chip => {
-      chip.addEventListener("click", () => {
-        currentCallStatus = chip.dataset.status;
-        updateStatusAndGetLeadUI();
-        inputs[3].focus();
+    /* ================= BUILT-IN SMART OFFLINE AI ENGINE ================= */
+    function analyzeRemarksWithAI(rawText) {
+      const text = (rawText || "").toLowerCase().trim();
+      if (!text) return null;
+
+      const detected = {};
+      const badges = [];
+
+      // 1. Entry Type Detection (English + Manglish + Malayalam)
+      const isWalkin = /(walk[\s-]?in|walking|direct\s*visit|in[\s-]?store|storeil\s*vannu|shopil\s*vannu|വോക്കിൻ|വാക്കിംഗ്|വോക്ക്|സ്റ്റോറിൽ\s*വന്നു|ഷോപ്പിൽ\s*വന്നു|നേരിട്ട്\s*വന്നു)/i.test(text);
+      const isIncoming = /(incoming|customer\s*called|called\s*me|ingottu|ingott|ഇങ്ങോട്ട്|ഇൻകമിംഗ്|കസ്റ്റമർ\s*വിളിച്ചു)/i.test(text);
+      if (isWalkin) {
+        detected.entryType = "walkin";
+        badges.push("Walk-in");
+      } else if (isIncoming) {
+        detected.entryType = "incoming";
+        badges.push("Incoming");
+      }
+
+      // 2. Sale vs Lost Sale Detection
+      const isBoughtElsewhere = /(already\s*(bought|purchased|taken)|bought\s*(elsewhere|outside|online|from\s*other)|vere\s*(eduthu|vangi)|വേറെ\s*വാങ്ങി|ഓൺലൈൻ\s*വാങ്ങി|വാങ്ങി\s*കഴിഞ്ഞു)/i.test(text);
+      const isSale = !isBoughtElsewhere && /(sold|sale\s*done|\bsale\b|billed|invoice|purchased|bought|delivered|closed\s*deal|സെയിൽ|വിറ്റു|ബിൽ\s*ചെയ്തു|വാങ്ങി\s*പോയി)/i.test(text);
+
+      // 3. Call Status Detection
+      const isNotInt = isBoughtElsewhere || /(not\s*int|not\s*interested|no\s*need|not\s*needed|no\s*interest|lost|cancelled|cancel|rejected|too\s*(high|costly|expensive)|high\s*price|budget\s*(issue|problem|illa|low)|out\s*of\s*stock|no\s*stock|stock\s*illa|color\s*illa|venda|interest\s*illa|വില\s*കൂടുതൽ|വേണ്ട|താൽപര്യമില്ല|താല്പര്യമില്ല|സ്റ്റോക്ക്\s*ഇല്ല|ബജറ്റ്\s*ഇല്ല|ലോസ്റ്റ്)/i.test(text);
+      const isOther = /(switch\s*off|switched\s*off|not\s*reachable|no\s*answer|didn'?t\s*pick|not\s*picked|busy|call\s*(back|later)|callback|wrong\s*number|cut\s*the\s*call|ringing|dnd|service|repair|complaint|pinne\s*vilik|eduthilla|പിന്നെ\s*വിളിക്കാം|എടുത്തില്ല|സ്വിച്ച്\s*ഓഫ്|ബിസി|സർവീസ്|റിപ്പയർ)/i.test(text);
+      const isInt = isSale || /(interested|interest|will\s*(buy|come|visit)|coming|tomorrow|evening|next\s*week|book|booking|confirm|emi|exchange|enquir|inquir|price\s*ask|model|want\s*to\s*buy|ready\s*to\s*buy|താൽപര്യം|വാങ്ങും|വരാം|നാളെ|ബുക്ക്|ഇഎംഐ|എക്സ്ചേഞ്ച്)/i.test(text);
+
+      if (isSale) {
+        detected.status = "interested";
+        detected.isSale = true;
+        badges.push("Sale ✓");
+      } else if (isNotInt) {
+        detected.status = "not_interested";
+        badges.push("Not Interested");
+      } else if (isOther) {
+        detected.status = "other";
+        badges.push("Other Reason");
+      } else if (isInt) {
+        detected.status = "interested";
+        badges.push("Interested");
+      }
+
+      // 4. Visited Store (past/completed visit, avoid "will visit tomorrow")
+      const isFutureVisit = /(will\s*visit|tomorrow\s*visit|coming\s*tomorrow|visit\s*tomorrow|നാളെ\s*വരാം|പിന്നെ\s*വരാം)/i.test(text);
+      const isVisited = !isFutureVisit && (isSale || /(visited|came\s*to\s*(store|shop)|store\s*visit\s*done|reached\s*store|vannirunnu|വിസിറ്റ്\s*ചെയ്തു|സ്റ്റോറിൽ\s*എത്തി)/i.test(text));
+      if (isVisited && detected.entryType !== "walkin") {
+        detected.visited = true;
+        badges.push("Visited Store");
+      }
+
+      // 5. GetLead Detection
+      const explicitGetLead = /(get\s*lead|getlead|ഗെറ്റ്\s*ലീഡ്|ഗെറ്റ്ലീഡ്|hot\s*lead|add\s*lead)/i.test(text);
+      if (explicitGetLead) {
+        detected.getLead = true;
+        badges.push("⭐ GetLead");
+      } else if (detected.status === "interested" && !isSale) {
+        detected.getLead = true;
+        badges.push("⭐ GetLead");
+      } else if (detected.status === "not_interested" || isSale) {
+        detected.getLead = false;
+      }
+
+      // 6. Accessories Detection (with number extraction!)
+      const accKeywords = /(accessor|acc\b|cover|case|temper|glass|charger|adapter|cable|earphone|earbud|buds|airpod|watch|neckband|powerbank|ആക്സസറീസ്|കവർ|ഗ്ലാസ്|ചാർജർ|ഇയർഫോൺ)/i;
+      if (accKeywords.test(text) && !/(no\s*acc|without\s*acc|ആക്സസറീസ്\s*വേണ്ട)/i.test(text)) {
+        const numMatch = text.match(/(\d+)\s*(?:x\s*)?(?:accessor|acc\b|cover|case|temper|glass|charger|adapter|cable|earphone|earbud|buds|item|pcs|ആക്സസറീസ്)/i);
+        const qty = numMatch ? Math.min(20, Math.max(1, parseInt(numMatch[1], 10))) : 1;
+        detected.accessories = qty;
+        badges.push(`Acc: ${qty}`);
+      }
+
+      // 7. Review Done Detection
+      if (/(review|5\s*star|five\s*star|google\s*rating|rating\s*done|റിവ്യൂ|റേറ്റിംഗ്)/i.test(text) && !/(no\s*review|didn'?t\s*review)/i.test(text)) {
+        detected.reviewDone = true;
+        badges.push("Review ✓");
+      }
+
+      return { detected, badges };
+    }
+
+    function classifyObjectionTheme(text) {
+      const t = (text || "").toLowerCase();
+      if (/(price|cost|expensive|rate|budget|discount|offer|വില|പൈസ|ബജറ്റ്)/i.test(t)) return "Price / Budget";
+      if (/(stock|color|colour|model|variant|gb|available|സ്റ്റോക്ക്|കളർ)/i.test(t)) return "Stock / Color";
+      if (/(emi|bajaj|finance|card|down\s*payment|cibil|loan|ഇഎംഐ|ലോൺ)/i.test(t)) return "EMI / Finance";
+      if (/(already|bought|online|amazon|flipkart|other\s*shop|vere|വേറെ|ഓൺലൈൻ)/i.test(t)) return "Bought Elsewhere";
+      if (/(switch|busy|not\s*reachable|no\s*answer|callback|later|pinne|എടുത്തില്ല|ബിസി|പിന്നെ)/i.test(t)) return "Callback / Unreachable";
+      if (/(exchange|old\s*phone|value|എക്സ്ചേഞ്ച്)/i.test(t)) return "Exchange Value";
+      if (/(service|repair|complaint|warranty|സർവീസ്|റിപ്പയർ)/i.test(t)) return "Service / Repair";
+      return "General Enquiry";
+    }
+
+    function applyLiveAIAnalysis() {
+      const res = analyzeRemarksWithAI(inputs[3].value);
+      if (!res || !res.badges.length) {
+        aiDetectBar.classList.remove("visible");
+        aiDetectBar.textContent = "";
+        return;
+      }
+
+      const d = res.detected;
+      if (d.entryType && !manualOverrides.entryType) currentEntryType = d.entryType;
+      if (d.status && !manualOverrides.status) currentCallStatus = d.status;
+      if (typeof d.getLead === "boolean" && !manualOverrides.getLead) currentGetLead = d.getLead;
+      if (typeof d.visited === "boolean" && !manualOverrides.visited) currentVisited = d.visited;
+      if (typeof d.isSale === "boolean" && !manualOverrides.isSale) currentIsSale = d.isSale;
+      if (typeof d.reviewDone === "boolean" && !manualOverrides.reviewDone) currentReviewDone = d.reviewDone;
+      if (typeof d.accessories === "number" && !manualOverrides.accessories) currentAccessories = d.accessories;
+
+      aiDetectBar.innerHTML = `<span>🤖 <strong>AI Auto-Tagged:</strong> ${escapeHtml(res.badges.join(" • "))}</span>`;
+      aiDetectBar.classList.add("visible");
+      updateStep3ControlsUI();
+    }
+
+    function updateStep3ControlsUI() {
+      entryTypeBtns.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.entrytype === currentEntryType);
+      });
+      statusChips.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.status === currentCallStatus);
+      });
+
+      chipGetLead.classList.toggle("active", currentGetLead);
+      chipSale.classList.toggle("active", currentIsSale);
+      chipReview.classList.toggle("active", currentReviewDone);
+
+      // Visited chip is only relevant for Calls (Walk-ins are already in store)
+      if (currentEntryType === "walkin") {
+        chipVisited.style.display = "none";
+      } else {
+        chipVisited.style.display = "block";
+        chipVisited.classList.toggle("active", currentVisited);
+      }
+
+      accCountDisplay.textContent = currentAccessories;
+    }
+
+    entryTypeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        manualOverrides.entryType = true;
+        currentEntryType = btn.dataset.entrytype;
+        if (currentEntryType === "walkin") currentVisited = false;
+        updateStep3ControlsUI();
       });
     });
 
-    getLeadToggleBtn.addEventListener("click", () => {
-      currentGetLead = !currentGetLead;
-      updateStatusAndGetLeadUI();
+    statusChips.forEach(btn => {
+      btn.addEventListener("click", () => {
+        manualOverrides.status = true;
+        currentCallStatus = btn.dataset.status;
+        if (!manualOverrides.getLead) {
+          currentGetLead = (currentCallStatus === "interested" && !currentIsSale);
+        }
+        updateStep3ControlsUI();
+      });
     });
+
+    chipGetLead.addEventListener("click", () => {
+      manualOverrides.getLead = true;
+      currentGetLead = !currentGetLead;
+      updateStep3ControlsUI();
+    });
+
+    chipVisited.addEventListener("click", () => {
+      manualOverrides.visited = true;
+      currentVisited = !currentVisited;
+      updateStep3ControlsUI();
+    });
+
+    chipSale.addEventListener("click", () => {
+      manualOverrides.isSale = true;
+      currentIsSale = !currentIsSale;
+      if (currentIsSale) {
+        if (!manualOverrides.status) currentCallStatus = "interested";
+        if (currentEntryType === "outgoing" && !manualOverrides.visited) currentVisited = true;
+      }
+      updateStep3ControlsUI();
+    });
+
+    chipReview.addEventListener("click", () => {
+      manualOverrides.reviewDone = true;
+      currentReviewDone = !currentReviewDone;
+      updateStep3ControlsUI();
+    });
+
+    accMinusBtn.addEventListener("click", () => {
+      manualOverrides.accessories = true;
+      currentAccessories = Math.max(0, currentAccessories - 1);
+      updateStep3ControlsUI();
+    });
+
+    accPlusBtn.addEventListener("click", () => {
+      manualOverrides.accessories = true;
+      currentAccessories = Math.min(50, currentAccessories + 1);
+      updateStep3ControlsUI();
+    });
+
+    inputs[3].addEventListener("input", applyLiveAIAnalysis);
 
     /* ================= COPY HELPERS ================= */
     async function copyToClipboard(text) {
@@ -2921,13 +3193,12 @@
       }
     };
 
-    // Keep mobile number strictly numeric (allow optional leading +)
     inputs[1].addEventListener("input", (e) => {
       const cleaned = e.target.value.replace(/(?!^\+)[^\d]/g, "");
       if (e.target.value !== cleaned) e.target.value = cleaned;
     });
 
-    /* ================= THEME & DARK/LIGHT MODE ENGINE ================= */
+    /* ================= THEME & MODE ENGINE ================= */
     function applyAppearance(themeKey, modeKey, notify = false) {
       if (!THEME_META[themeKey]) themeKey = "teal";
       if (modeKey !== "dark" && modeKey !== "light") modeKey = "dark";
@@ -2954,23 +3225,18 @@
       modeLightBtn.classList.toggle("active", modeKey === "light");
 
       if (notify) {
-        const modeLabel = modeKey === "dark" ? "Dark" : "Light";
-        showToast(`${THEME_META[themeKey].name} • ${modeLabel}`);
+        showToast(`${THEME_META[themeKey].name} • ${modeKey === "dark" ? "Dark" : "Light"}`);
       }
     }
 
     applyAppearance(currentTheme, currentMode, false);
 
     quickThemeBtn.addEventListener("click", () => {
-      const nextTheme = currentTheme === "teal" ? "forest" : "teal";
-      applyAppearance(nextTheme, currentMode, true);
+      applyAppearance(currentTheme === "teal" ? "forest" : "teal", currentMode, true);
     });
-
     quickModeBtn.addEventListener("click", () => {
-      const nextMode = currentMode === "dark" ? "light" : "dark";
-      applyAppearance(currentTheme, nextMode, true);
+      applyAppearance(currentTheme, currentMode === "dark" ? "light" : "dark", true);
     });
-
     themeTealBtn.addEventListener("click", () => applyAppearance("teal", currentMode, true));
     themeForestBtn.addEventListener("click", () => applyAppearance("forest", currentMode, true));
     modeDarkBtn.addEventListener("click", () => applyAppearance(currentTheme, "dark", true));
@@ -3276,6 +3542,8 @@
       localStorage.removeItem(LEGACY_PLAIN_KEY);
       localStorage.removeItem(LEGACY_PLAIN_V2_KEY);
       localStorage.removeItem(LEGACY_SECURE_V2_KEY);
+      // Automatically keep Report view 100% updated in real time
+      renderReportUI();
     }
 
     async function persistReports() {
@@ -3488,12 +3756,12 @@
       appShell.classList.add("unlocked");
       syncSecurityUI();
       if (!inputs[4].value) inputs[4].value = getTodayISO();
-      updateStatusAndGetLeadUI();
+      updateStep3ControlsUI();
       updateCounts();
       updateWizardUI(false);
       updateFabVisibility();
+      renderReportUI();
       if (viewList.classList.contains("active")) renderList();
-      if (viewReport.classList.contains("active")) renderReportUI();
     }
 
     function lockAppNow() {
@@ -3959,58 +4227,209 @@
       }
     });
 
-    /* ================= DAILY MANAGER REPORT & CALLING LOG ENGINE ================= */
-    function createEmptyReport() {
-      return {
-        outgoingCalls: 0,
-        incomingCalls: 0,
-        callVisits: 0,
-        callSales: 0,
-        walkinAttended: 0,
-        walkinSales: 0,
-        accessoriesSold: 0,
-        reviewsDone: 0,
-        callReason: "",
-        walkinLostReason: ""
-      };
-    }
-
-    function getReportForDate(isoDate) {
-      const saved = dailyReports[isoDate];
-      if (!saved || typeof saved !== "object") return createEmptyReport();
-      return { ...createEmptyReport(), ...saved };
-    }
-
-    function getCallingStatsForDate(isoDate) {
+    /* ================= AUTO-SYNCED DAILY MANAGER REPORT & AI ENGINE ================= */
+    function getAutoMetricsForDate(isoDate) {
       const dayEntries = customers.filter(c => getRecordCallDate(c) === isoDate);
       const interested = [];
       const notInterested = [];
       const other = [];
       const getLeadList = [];
+      const callEntries = [];
+      const walkinEntries = [];
+      const walkinLostEntries = [];
+
+      let outgoingCalls = 0;
+      let incomingCalls = 0;
+      let callVisits = 0;
+      let callSales = 0;
+      let walkinAttended = 0;
+      let walkinSales = 0;
+      let accessoriesSold = 0;
+      let reviewsDone = 0;
 
       dayEntries.forEach(c => {
+        const type = getRecordType(c);
         const st = getRecordStatus(c);
+        const acc = getRecordAccessories(c);
+
         if (st === "interested") interested.push(c);
         else if (st === "not_interested") notInterested.push(c);
         else other.push(c);
+
         if (c.getLead) getLeadList.push(c);
+
+        accessoriesSold += acc;
+        if (c.reviewDone) reviewsDone++;
+
+        if (type === "walkin") {
+          walkinEntries.push(c);
+          walkinAttended++;
+          if (c.isSale) {
+            walkinSales++;
+          } else if (st === "not_interested" || st === "other") {
+            walkinLostEntries.push(c);
+          }
+        } else {
+          callEntries.push(c);
+          if (type === "incoming") incomingCalls++;
+          else outgoingCalls++;
+
+          if (c.visited && type === "outgoing") callVisits++;
+          if (c.isSale) callSales++;
+        }
       });
 
       return {
         all: dayEntries,
+        callEntries,
+        walkinEntries,
+        walkinLostEntries,
         interested,
         notInterested,
         other,
-        getLeadList
+        getLeadList,
+        counts: {
+          outgoingCalls,
+          incomingCalls,
+          callVisits,
+          callSales,
+          walkinAttended,
+          walkinSales,
+          accessoriesSold,
+          reviewsDone
+        }
       };
+    }
+
+    function getManualReportObj(isoDate) {
+      const saved = dailyReports[isoDate];
+      if (!saved || typeof saved !== "object") {
+        return { v: 2, offsets: {}, callReason: "", walkinLostReason: "" };
+      }
+      if (saved.v === 2 && saved.offsets) {
+        return {
+          v: 2,
+          offsets: { ...saved.offsets },
+          callReason: saved.callReason || "",
+          walkinLostReason: saved.walkinLostReason || ""
+        };
+      }
+      // Migrate older manual-only reports cleanly into offsets
+      const offsets = {};
+      REPORT_NUMERIC_FIELDS.forEach(f => {
+        if (typeof saved[f] === "number" && saved[f] > 0) offsets[f] = saved[f];
+      });
+      return {
+        v: 2,
+        offsets,
+        callReason: saved.callReason || "",
+        walkinLostReason: saved.walkinLostReason || ""
+      };
+    }
+
+    function getEffectiveReport(isoDate) {
+      const auto = getAutoMetricsForDate(isoDate);
+      const manual = getManualReportObj(isoDate);
+      const effective = {};
+
+      REPORT_NUMERIC_FIELDS.forEach(f => {
+        const autoVal = auto.counts[f] || 0;
+        const offset = Number(manual.offsets[f]) || 0;
+        effective[f] = Math.max(0, autoVal + offset);
+      });
+
+      // Auto-build concise Call Reasons & Walk-in Lost Reasons from entries
+      const autoCallReasons = auto.callEntries
+        .filter(c => (c.purpose || "").trim())
+        .map(c => `${c.name}: ${c.purpose.trim()}`);
+
+      const autoWalkinLostReasons = auto.walkinLostEntries
+        .filter(c => (c.purpose || "").trim())
+        .map(c => `${c.name}: ${c.purpose.trim()}`);
+
+      const combinedCallReasonParts = [];
+      if (autoCallReasons.length) combinedCallReasonParts.push(autoCallReasons.join(" | "));
+      if ((manual.callReason || "").trim()) combinedCallReasonParts.push(manual.callReason.trim());
+
+      const combinedWalkinLostParts = [];
+      if (autoWalkinLostReasons.length) combinedWalkinLostParts.push(autoWalkinLostReasons.join(" | "));
+      if ((manual.walkinLostReason || "").trim()) combinedWalkinLostParts.push(manual.walkinLostReason.trim());
+
+      return {
+        auto,
+        manual,
+        effective,
+        autoCallReasons,
+        autoWalkinLostReasons,
+        finalCallReason: combinedCallReasonParts.join(" ; ") || "Nil",
+        finalWalkinLostReason: combinedWalkinLostParts.join(" ; ") || "Nil"
+      };
+    }
+
+    function buildAIInsights(data) {
+      const { auto, effective } = data;
+      const totalCalls = effective.outgoingCalls + effective.incomingCalls;
+      const totalSales = effective.callSales + effective.walkinSales;
+      const bullets = [];
+
+      if (totalCalls === 0 && effective.walkinAttended === 0 && auto.all.length === 0) {
+        return ["No entries yet for this date. Add a customer to auto-generate live AI insights & report."];
+      }
+
+      if (totalCalls > 0) {
+        const visitRate = effective.outgoingCalls > 0
+          ? Math.round((effective.callVisits / effective.outgoingCalls) * 100)
+          : 0;
+        const callConv = Math.round((effective.callSales / totalCalls) * 100);
+        bullets.push(`Call Performance: ${totalCalls} total calls (${effective.outgoingCalls} out / ${effective.incomingCalls} in), ${visitRate}% visit rate, ${callConv}% call-to-sale.`);
+      }
+
+      if (effective.walkinAttended > 0) {
+        const walkConv = Math.round((effective.walkinSales / effective.walkinAttended) * 100);
+        const lostCount = Math.max(0, effective.walkinAttended - effective.walkinSales);
+        bullets.push(`Walk-in Conversion: ${effective.walkinSales}/${effective.walkinAttended} closed (${walkConv}%), ${lostCount} non-converted.`);
+      }
+
+      // Cluster objection/enquiry themes using AI classifier
+      const lostAndOther = [...auto.notInterested, ...auto.walkinLostEntries, ...auto.other];
+      const themeMap = {};
+      lostAndOther.forEach(c => {
+        if (!(c.purpose || "").trim()) return;
+        const theme = classifyObjectionTheme(c.purpose);
+        themeMap[theme] = (themeMap[theme] || 0) + 1;
+      });
+      const topThemes = Object.entries(themeMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 2)
+        .map(([k, v]) => `${k} (${v})`);
+      if (topThemes.length) {
+        bullets.push(`Top AI-Detected Reasons: ${topThemes.join(", ")}.`);
+      }
+
+      if (auto.getLeadList.length > 0) {
+        bullets.push(`Action Priority: Add ${auto.getLeadList.length} hot lead${auto.getLeadList.length > 1 ? "s" : ""} to GetLead for follow-up.`);
+      }
+
+      if (totalSales > 0 && effective.reviewsDone < totalSales) {
+        bullets.push(`Store Tip: ${totalSales} sale${totalSales > 1 ? "s" : ""} closed with ${effective.reviewsDone} review${effective.reviewsDone === 1 ? "" : "s"} & ${effective.accessoriesSold} accessories.`);
+      }
+
+      return bullets;
     }
 
     function formatPersonLines(list, includeFollowUp = false) {
       if (!list.length) return ["   Nil"];
       return list.map((c, idx) => {
-        const glTag = c.getLead ? " [GetLead]" : "";
+        const typeShort = getRecordType(c) === "walkin" ? "Walk-in" : (getRecordType(c) === "incoming" ? "In-Call" : "Out-Call");
+        const flags = [];
+        if (c.getLead) flags.push("GetLead");
+        if (c.isSale) flags.push("Sale");
+        if (c.visited && getRecordType(c) !== "walkin") flags.push("Visited");
+        if (getRecordAccessories(c) > 0) flags.push(`Acc:${getRecordAccessories(c)}`);
+        if (c.reviewDone) flags.push("Review");
+        const tagStr = flags.length ? ` [${typeShort} • ${flags.join(", ")}]` : ` [${typeShort}]`;
         const note = (c.purpose || "").trim() || "-";
-        const line1 = `${idx + 1}. ${c.name} - ${c.mobile}${glTag}`;
+        const line1 = `${idx + 1}. ${c.name} - ${c.mobile}${tagStr}`;
         const line2 = `   Note: ${note}`;
         if (includeFollowUp && c.date) {
           return `${line1}\n${line2}\n   Follow-up: ${formatDisplayDate(c.date)}`;
@@ -4020,23 +4439,23 @@
     }
 
     function buildCallingAndGetLeadText(isoDate) {
-      const stats = getCallingStatsForDate(isoDate);
+      const auto = getAutoMetricsForDate(isoDate);
       const lines = [
         `📋 *TODAY'S CALLING REPORT*`,
         `📅 Date: ${formatDisplayDate(isoDate)}`,
-        `• Total Spoken / Logged: ${stats.all.length}`,
-        `• Interested: ${stats.interested.length}`,
-        `• Not Interested: ${stats.notInterested.length}`,
-        `• Other Reason: ${stats.other.length}`,
-        `• ⭐ Add to GetLead: ${stats.getLeadList.length}`,
+        `• Total Spoken / Logged: ${auto.all.length}`,
+        `• Interested: ${auto.interested.length}`,
+        `• Not Interested: ${auto.notInterested.length}`,
+        `• Other Reason: ${auto.other.length}`,
+        `• ⭐ Add to GetLead: ${auto.getLeadList.length}`,
         ``,
-        `⭐ *ADD TO GETLEAD (${stats.getLeadList.length})*`
+        `⭐ *ADD TO GETLEAD (${auto.getLeadList.length})*`
       ];
 
-      if (!stats.getLeadList.length) {
+      if (!auto.getLeadList.length) {
         lines.push(`   Nil`);
       } else {
-        stats.getLeadList.forEach((c, idx) => {
+        auto.getLeadList.forEach((c, idx) => {
           const stLabel = STATUS_LABELS[getRecordStatus(c)];
           const note = (c.purpose || "").trim() || "-";
           lines.push(`${idx + 1}. ${c.name} - ${c.mobile} (${stLabel})`);
@@ -4044,49 +4463,48 @@
         });
       }
 
-      lines.push(``, `✅ *INTERESTED (${stats.interested.length})*`);
-      lines.push(...formatPersonLines(stats.interested, true));
+      lines.push(``, `✅ *INTERESTED (${auto.interested.length})*`);
+      lines.push(...formatPersonLines(auto.interested, true));
 
-      lines.push(``, `❌ *NOT INTERESTED (${stats.notInterested.length})*`);
-      lines.push(...formatPersonLines(stats.notInterested, false));
+      lines.push(``, `❌ *NOT INTERESTED (${auto.notInterested.length})*`);
+      lines.push(...formatPersonLines(auto.notInterested, false));
 
-      lines.push(``, `💬 *OTHER REASON (${stats.other.length})*`);
-      lines.push(...formatPersonLines(stats.other, false));
+      lines.push(``, `💬 *OTHER REASON (${auto.other.length})*`);
+      lines.push(...formatPersonLines(auto.other, false));
 
       return lines.join("\n");
     }
 
-    function buildFormattedReportText(isoDate, rep) {
-      const stats = getCallingStatsForDate(isoDate);
-      const totalCalls = (Number(rep.outgoingCalls) || 0) + (Number(rep.incomingCalls) || 0);
-      const totalSales = (Number(rep.callSales) || 0) + (Number(rep.walkinSales) || 0);
-      const callReasonText = (rep.callReason || "").trim() || "Nil";
-      const walkinLostText = (rep.walkinLostReason || "").trim() || "Nil";
+    function buildFormattedReportText(isoDate) {
+      const data = getEffectiveReport(isoDate);
+      const { auto, effective, finalCallReason, finalWalkinLostReason } = data;
+      const totalCalls = effective.outgoingCalls + effective.incomingCalls;
+      const totalSales = effective.callSales + effective.walkinSales;
 
       const lines = [
-        `📊 *DAILY REPORT*`,
+        `📊 *DAILY MANAGER REPORT*`,
         `📅 Date: ${formatDisplayDate(isoDate)}`,
         ``,
         `📞 *CALL SUMMARY*`,
         `• Total Calls: ${totalCalls}`,
-        `• Outgoing Calls: ${rep.outgoingCalls}`,
-        `• Incoming Calls Attended: ${rep.incomingCalls}`,
-        `• Outgoing Call Store Visits: ${rep.callVisits}`,
-        `• Call Follow-up Sales: ${rep.callSales}`,
+        `• Outgoing Calls: ${effective.outgoingCalls}`,
+        `• Incoming Calls Attended: ${effective.incomingCalls}`,
+        `• Outgoing Call Store Visits: ${effective.callVisits}`,
+        `• Call Follow-up Sales: ${effective.callSales}`,
         ``,
-        `📋 *TODAY'S CALLING & GETLEAD (Logged: ${stats.all.length})*`,
-        `• Interested: ${stats.interested.length}`,
-        `• Not Interested: ${stats.notInterested.length}`,
-        `• Other Reason: ${stats.other.length}`,
-        `• ⭐ Add to GetLead: ${stats.getLeadList.length}`,
+        `📋 *TODAY'S CALLING & GETLEAD (Logged: ${auto.all.length})*`,
+        `• Interested: ${auto.interested.length}`,
+        `• Not Interested: ${auto.notInterested.length}`,
+        `• Other Reason: ${auto.other.length}`,
+        `• ⭐ Add to GetLead: ${auto.getLeadList.length}`,
         ``,
-        `⭐ *GETLEAD TO ADD (${stats.getLeadList.length})*`
+        `⭐ *GETLEAD TO ADD (${auto.getLeadList.length})*`
       ];
 
-      if (!stats.getLeadList.length) {
+      if (!auto.getLeadList.length) {
         lines.push(`   Nil`);
       } else {
-        stats.getLeadList.forEach((c, idx) => {
+        auto.getLeadList.forEach((c, idx) => {
           const stLabel = STATUS_LABELS[getRecordStatus(c)];
           const note = (c.purpose || "").trim() || "-";
           lines.push(`${idx + 1}. ${c.name} - ${c.mobile} (${stLabel})`);
@@ -4094,66 +4512,74 @@
         });
       }
 
-      lines.push(``, `✅ *INTERESTED (${stats.interested.length})*`);
-      lines.push(...formatPersonLines(stats.interested, true));
+      lines.push(``, `✅ *INTERESTED (${auto.interested.length})*`);
+      lines.push(...formatPersonLines(auto.interested, true));
 
-      lines.push(``, `❌ *NOT INTERESTED (${stats.notInterested.length})*`);
-      lines.push(...formatPersonLines(stats.notInterested, false));
+      lines.push(``, `❌ *NOT INTERESTED (${auto.notInterested.length})*`);
+      lines.push(...formatPersonLines(auto.notInterested, false));
 
-      lines.push(``, `💬 *OTHER REASON (${stats.other.length})*`);
-      lines.push(...formatPersonLines(stats.other, false));
+      lines.push(``, `💬 *OTHER REASON (${auto.other.length})*`);
+      lines.push(...formatPersonLines(auto.other, false));
 
       lines.push(
         ``,
         `🚶 *WALK-IN & STORE*`,
-        `• Walk-in Attended: ${rep.walkinAttended}`,
-        `• Walk-in Sales: ${rep.walkinSales}`,
+        `• Walk-in Attended: ${effective.walkinAttended}`,
+        `• Walk-in Sales: ${effective.walkinSales}`,
         `• Total Sales: ${totalSales}`,
-        `• Accessories Sold: ${rep.accessoriesSold}`,
-        `• Reviews Done: ${rep.reviewsDone}`,
+        `• Accessories Sold: ${effective.accessoriesSold}`,
+        `• Reviews Done: ${effective.reviewsDone}`,
         ``,
-        `📝 *EXTRA REASONS*`,
-        `• Call Customer Reason: ${callReasonText}`,
-        `• Walk-in Lost Reason: ${walkinLostText}`
+        `📝 *REASONS*`,
+        `• Call Customer Reason: ${finalCallReason}`,
+        `• Walk-in Lost Reason: ${finalWalkinLostReason}`
       );
+
+      if (includeAiInReport) {
+        const aiBullets = buildAIInsights(data);
+        if (aiBullets.length && !(totalCalls === 0 && effective.walkinAttended === 0 && auto.all.length === 0)) {
+          lines.push(``, `🤖 *AI SUMMARY*`);
+          aiBullets.forEach(b => lines.push(`• ${b}`));
+        }
+      }
 
       return lines.join("\n");
     }
 
     function renderReportUI() {
       reportDateInput.value = selectedReportDate;
-      const rep = getReportForDate(selectedReportDate);
+      const data = getEffectiveReport(selectedReportDate);
+      const { auto, manual, effective, autoCallReasons, autoWalkinLostReasons } = data;
 
-      metricInputs.forEach(inp => {
-        const field = inp.dataset.field;
-        inp.value = Number(rep[field]) || 0;
-      });
-
-      repCallReason.value = rep.callReason || "";
-      repWalkinLostReason.value = rep.walkinLostReason || "";
-
-      updateReportSummaryAndPreview(rep);
-    }
-
-    function updateReportSummaryAndPreview(rep) {
-      const stats = getCallingStatsForDate(selectedReportDate);
-      const totalCalls = (Number(rep.outgoingCalls) || 0) + (Number(rep.incomingCalls) || 0);
-      const totalSales = (Number(rep.callSales) || 0) + (Number(rep.walkinSales) || 0);
-
+      const totalCalls = effective.outgoingCalls + effective.incomingCalls;
+      const totalSales = effective.callSales + effective.walkinSales;
       repTotalCalls.textContent = totalCalls;
       repTotalSales.textContent = totalSales;
 
-      repLoggedCount.textContent = stats.all.length;
-      repIntCount.textContent = stats.interested.length;
-      repNotIntCount.textContent = stats.notInterested.length;
-      repOtherCount.textContent = stats.other.length;
-      repGetLeadCount.textContent = stats.getLeadList.length;
+      repLoggedCount.textContent = auto.all.length;
+      repIntCount.textContent = auto.interested.length;
+      repNotIntCount.textContent = auto.notInterested.length;
+      repOtherCount.textContent = auto.other.length;
+      repGetLeadCount.textContent = auto.getLeadList.length;
 
-      if (stats.getLeadList.length > 0) {
+      // Update each metric input & Auto tag
+      metricInputs.forEach(inp => {
+        const f = inp.dataset.field;
+        inp.value = effective[f];
+        const tag = document.getElementById(`autoTag_${f}`);
+        if (tag) {
+          const offset = Number(manual.offsets[f]) || 0;
+          const offStr = offset > 0 ? ` (+${offset})` : (offset < 0 ? ` (${offset})` : "");
+          tag.textContent = `Auto: ${auto.counts[f]}${offStr}`;
+        }
+      });
+
+      // Auto GetLead preview
+      if (auto.getLeadList.length > 0) {
         repGetLeadPreview.style.display = "block";
         repGetLeadPreview.innerHTML =
-          `<div class="gl-mini-title">⭐ Add to GetLead (${stats.getLeadList.length})</div>` +
-          stats.getLeadList.map((c, idx) =>
+          `<div class="gl-mini-title">⭐ Add to GetLead (${auto.getLeadList.length})</div>` +
+          auto.getLeadList.map((c, idx) =>
             `<div class="gl-mini-item">${idx + 1}. <strong>${escapeHtml(c.name)}</strong> (${escapeHtml(c.mobile)}) — ${escapeHtml(c.purpose || "-")}</div>`
           ).join("");
       } else {
@@ -4161,47 +4587,74 @@
         repGetLeadPreview.innerHTML = "";
       }
 
-      reportPreview.textContent = buildFormattedReportText(selectedReportDate, rep);
+      // Auto Reason Previews
+      if (autoCallReasons.length > 0) {
+        autoCallReasonBox.style.display = "block";
+        autoCallReasonBox.textContent = `⚡ Auto from Calls: ${autoCallReasons.join(" | ")}`;
+      } else {
+        autoCallReasonBox.style.display = "none";
+      }
+
+      if (autoWalkinLostReasons.length > 0) {
+        autoWalkinLostBox.style.display = "block";
+        autoWalkinLostBox.textContent = `⚡ Auto from Walk-in Lost: ${autoWalkinLostReasons.join(" | ")}`;
+      } else {
+        autoWalkinLostBox.style.display = "none";
+      }
+
+      if (document.activeElement !== repCallReason) {
+        repCallReason.value = manual.callReason || "";
+      }
+      if (document.activeElement !== repWalkinLostReason) {
+        repWalkinLostReason.value = manual.walkinLostReason || "";
+      }
+
+      // AI Insights Card
+      const bullets = buildAIInsights(data);
+      aiInsightBody.innerHTML = bullets
+        .map(b => `<div>• ${escapeHtml(b).replace(/^([^:]+:)/, "<strong>$1</strong>")}</div>`)
+        .join("");
+
+      reportPreview.textContent = buildFormattedReportText(selectedReportDate);
     }
 
-    function saveReportField(field, value, immediate = false) {
-      const rep = getReportForDate(selectedReportDate);
-      if (REPORT_NUMERIC_FIELDS.includes(field)) {
-        const num = Math.max(0, parseInt(value, 10) || 0);
-        rep[field] = num;
-      } else {
-        rep[field] = String(value || "");
-      }
-      rep.updatedAt = new Date().toISOString();
-      dailyReports[selectedReportDate] = rep;
-      updateReportSummaryAndPreview(rep);
+    function setManualMetricTotal(field, desiredTotal, immediate = false) {
+      const auto = getAutoMetricsForDate(selectedReportDate);
+      const manual = getManualReportObj(selectedReportDate);
+      const clampedTotal = Math.max(0, parseInt(desiredTotal, 10) || 0);
+      const autoVal = auto.counts[field] || 0;
+      const offset = clampedTotal - autoVal;
+
+      if (offset === 0) delete manual.offsets[field];
+      else manual.offsets[field] = offset;
+
+      manual.updatedAt = new Date().toISOString();
+      dailyReports[selectedReportDate] = manual;
+      renderReportUI();
 
       clearTimeout(reportSaveTimer);
-      if (immediate) {
-        persistReports();
-      } else {
-        reportSaveTimer = setTimeout(() => persistReports(), 300);
-      }
+      if (immediate) persistReports();
+      else reportSaveTimer = setTimeout(() => persistReports(), 300);
     }
 
-    syncOutgoingBtn.addEventListener("click", () => {
-      const stats = getCallingStatsForDate(selectedReportDate);
-      const count = stats.all.length;
-      const targetInput = document.querySelector(`.metric-input[data-field="outgoingCalls"]`);
-      if (targetInput) targetInput.value = count;
-      saveReportField("outgoingCalls", count, true);
-      showToast(`Outgoing Calls synced (${count}) ✓`);
-    });
+    function setManualReasonField(field, value) {
+      const manual = getManualReportObj(selectedReportDate);
+      manual[field] = String(value || "");
+      manual.updatedAt = new Date().toISOString();
+      dailyReports[selectedReportDate] = manual;
+      reportPreview.textContent = buildFormattedReportText(selectedReportDate);
+
+      clearTimeout(reportSaveTimer);
+      reportSaveTimer = setTimeout(() => persistReports(), 300);
+    }
 
     stepperButtons.forEach(btn => {
       btn.addEventListener("click", () => {
         const field = btn.dataset.field;
         const delta = parseInt(btn.dataset.delta, 10) || 0;
-        const rep = getReportForDate(selectedReportDate);
-        const nextVal = Math.max(0, (Number(rep[field]) || 0) + delta);
-        const targetInput = document.querySelector(`.metric-input[data-field="${field}"]`);
-        if (targetInput) targetInput.value = nextVal;
-        saveReportField(field, nextVal, true);
+        const data = getEffectiveReport(selectedReportDate);
+        const nextTotal = Math.max(0, (data.effective[field] || 0) + delta);
+        setManualMetricTotal(field, nextTotal, true);
       });
     });
 
@@ -4210,21 +4663,25 @@
         const field = inp.dataset.field;
         const raw = inp.value.replace(/\D/g, "");
         const num = raw === "" ? 0 : parseInt(raw, 10);
-        saveReportField(field, num, false);
+        setManualMetricTotal(field, num, false);
       });
       inp.addEventListener("blur", () => {
-        const field = inp.dataset.field;
-        const rep = getReportForDate(selectedReportDate);
-        inp.value = Number(rep[field]) || 0;
+        renderReportUI();
       });
     });
 
     repCallReason.addEventListener("input", () => {
-      saveReportField("callReason", repCallReason.value, false);
+      setManualReasonField("callReason", repCallReason.value);
     });
 
     repWalkinLostReason.addEventListener("input", () => {
-      saveReportField("walkinLostReason", repWalkinLostReason.value, false);
+      setManualReasonField("walkinLostReason", repWalkinLostReason.value);
+    });
+
+    includeAiToggle.addEventListener("change", () => {
+      includeAiInReport = includeAiToggle.checked;
+      localStorage.setItem(AI_PREF_KEY, includeAiInReport ? "true" : "false");
+      reportPreview.textContent = buildFormattedReportText(selectedReportDate);
     });
 
     reportDateInput.addEventListener("change", () => {
@@ -4250,8 +4707,7 @@
     });
 
     copyReportBtn.addEventListener("click", async () => {
-      const rep = getReportForDate(selectedReportDate);
-      const text = buildFormattedReportText(selectedReportDate, rep);
+      const text = buildFormattedReportText(selectedReportDate);
       const ok = await copyToClipboard(text);
       if (ok) showToast("Full Daily Report Copied ✓");
     });
@@ -4263,23 +4719,22 @@
     });
 
     shareReportWaBtn.addEventListener("click", () => {
-      const rep = getReportForDate(selectedReportDate);
-      const text = buildFormattedReportText(selectedReportDate, rep);
+      const text = buildFormattedReportText(selectedReportDate);
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
 
     clearReportBtn.addEventListener("click", () => {
       openConfirmPopup({
         icon: "🗑️",
-        title: "Reset Manual Counts?",
-        message: `Clear manual report counts & remarks for ${formatDisplayDate(selectedReportDate)}? (Customer entries will not be deleted.)`,
+        title: "Reset Manual Adjustments?",
+        message: `Reset manual count adjustments & extra notes for ${formatDisplayDate(selectedReportDate)}? (Auto-synced customer counts will stay.)`,
         okText: "Reset",
         danger: true,
         onConfirm: async () => {
           delete dailyReports[selectedReportDate];
           await persistReports();
           renderReportUI();
-          showToast("Manual Report Cleared ✓");
+          showToast("Manual Adjustments Reset ✓");
         }
       });
     });
@@ -4365,13 +4820,11 @@
         pills.push(`<span class="pill">Name: <strong>${escapeHtml(inputs[2].value.trim())}</strong></span>`);
       }
       if (currentStep > 3) {
-        pills.push(`<span class="pill">Status: <strong>${escapeHtml(STATUS_LABELS[currentCallStatus])}</strong></span>`);
-        if (currentGetLead) {
-          pills.push(`<span class="pill getlead-pill">⭐ GetLead</span>`);
-        }
-        if (inputs[3].value.trim()) {
-          pills.push(`<span class="pill">Note: <strong>${escapeHtml(inputs[3].value.trim())}</strong></span>`);
-        }
+        pills.push(`<span class="pill"><strong>${escapeHtml(TYPE_LABELS[currentEntryType])}</strong> • ${escapeHtml(STATUS_LABELS[currentCallStatus])}</span>`);
+        if (currentGetLead) pills.push(`<span class="pill getlead-pill">⭐ GetLead</span>`);
+        if (currentIsSale) pills.push(`<span class="pill sale-pill">💰 Sale</span>`);
+        if (currentAccessories > 0) pills.push(`<span class="pill">🎧 Acc: <strong>${currentAccessories}</strong></span>`);
+        if (currentReviewDone) pills.push(`<span class="pill">⭐ Review</span>`);
       }
       summaryPills.innerHTML = pills.join("");
 
@@ -4409,13 +4862,21 @@
       editingId = null;
       editingCallDate = null;
       currentStep = 1;
+      currentEntryType = "outgoing";
       currentCallStatus = "interested";
       currentGetLead = false;
+      currentVisited = false;
+      currentIsSale = false;
+      currentReviewDone = false;
+      currentAccessories = 0;
+      manualOverrides = {};
       inputs[1].value = "";
       inputs[2].value = "";
       inputs[3].value = "";
       inputs[4].value = getTodayISO();
-      updateStatusAndGetLeadUI();
+      aiDetectBar.classList.remove("visible");
+      aiDetectBar.textContent = "";
+      updateStep3ControlsUI();
       updateWizardUI(shouldFocus);
     }
 
@@ -4428,27 +4889,36 @@
       } else {
         const nowISO = new Date().toISOString();
         const existing = editingId ? customers.find(c => c.id === editingId) : null;
+        const callDate = editingCallDate || (existing ? getRecordCallDate(existing) : getTodayISO());
+
         const record = {
           id: editingId || Date.now().toString(),
           mobile: inputs[1].value.trim(),
           name: inputs[2].value.trim(),
+          entryType: currentEntryType,
           status: currentCallStatus,
           getLead: currentGetLead,
+          visited: currentEntryType === "walkin" ? false : currentVisited,
+          isSale: currentIsSale,
+          reviewDone: currentReviewDone,
+          accessoriesCount: currentAccessories,
           purpose: inputs[3].value.trim(),
           date: inputs[4].value,
-          callDate: editingCallDate || (existing ? getRecordCallDate(existing) : getTodayISO()),
+          callDate,
           createdAt: existing && existing.createdAt ? existing.createdAt : nowISO,
           updatedAt: nowISO
         };
 
         if (editingId) {
           customers = customers.map(c => c.id === editingId ? record : c);
-          showToast("Encrypted & Updated ✓");
+          showToast("Updated & Report Synced ⚡");
         } else {
           customers.unshift(record);
-          showToast(currentGetLead ? "Saved + GetLead ⭐" : "Encrypted & Saved 🔒");
+          showToast("Saved & Report Auto-Updated 🤖✓");
         }
 
+        // Sync report date to today if new entry added
+        if (!editingId) selectedReportDate = callDate;
         await persistCustomers();
         resetWizard(true);
       }
@@ -4503,26 +4973,33 @@
         if (activeFilter === "upcoming" && c.date <= today) return false;
 
         const st = getRecordStatus(c);
+        const type = getRecordType(c);
         if (activeStatusFilter === "interested" && st !== "interested") return false;
         if (activeStatusFilter === "not_interested" && st !== "not_interested") return false;
         if (activeStatusFilter === "other" && st !== "other") return false;
         if (activeStatusFilter === "getlead" && !c.getLead) return false;
+        if (activeStatusFilter === "walkin" && type !== "walkin") return false;
+        if (activeStatusFilter === "sale" && !c.isSale) return false;
 
         if (q) {
           const stText = (STATUS_LABELS[st] || "").toLowerCase();
+          const typeText = (TYPE_LABELS[type] || "").toLowerCase();
           const glText = c.getLead ? "getlead" : "";
+          const saleText = c.isSale ? "sale" : "";
           return (
             c.name.toLowerCase().includes(q) ||
             c.mobile.toLowerCase().includes(q) ||
             c.purpose.toLowerCase().includes(q) ||
             stText.includes(q) ||
-            glText.includes(q)
+            typeText.includes(q) ||
+            glText.includes(q) ||
+            saleText.includes(q)
           );
         }
         return true;
       });
 
-      filtered.sort((a, b) => a.date.localeCompare(b.date));
+      filtered.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
       return filtered;
     }
 
@@ -4578,10 +5055,18 @@
         }
 
         const st = getRecordStatus(c);
+        const type = getRecordType(c);
+        const typeShort = type === "walkin" ? "🚶 Walk-in" : (type === "incoming" ? "📥 In" : "📤 Out");
         const stLabel = STATUS_LABELS[st];
+        const acc = getRecordAccessories(c);
         const isSelected = selectedIds.has(c.id);
         const cardClasses = `customer-card${selectMode ? " selecting" : ""}${isSelected ? " selected" : ""}`;
         const clickAttr = selectMode ? `onclick="toggleSelect('${c.id}')"` : "";
+
+        const extraMeta = [];
+        if (c.visited && type !== "walkin") extraMeta.push("🏪 Visited");
+        if (acc > 0) extraMeta.push(`🎧 Acc: ${acc}`);
+        if (c.reviewDone) extraMeta.push("⭐ Review");
 
         return `
           <div class="${cardClasses}" ${clickAttr}>
@@ -4590,8 +5075,10 @@
               <div class="card-top">
                 <div class="card-badges">
                   <span class="date-badge ${badgeClass}">${badgeText}</span>
+                  <span class="status-tag type-tag">${typeShort}</span>
                   <span class="status-tag ${st}">${stLabel}</span>
                   ${c.getLead ? `<span class="status-tag getlead">⭐ GetLead</span>` : ""}
+                  ${c.isSale ? `<span class="status-tag sale">💰 Sale</span>` : ""}
                 </div>
                 ${!selectMode ? `
                   <div class="card-top-actions">
@@ -4611,6 +5098,7 @@
                 </div>
               </div>
               <div class="c-purpose">${escapeHtml(c.purpose)}</div>
+              ${extraMeta.length ? `<div class="c-meta-chips">${extraMeta.map(m => `<span class="mini-meta">${m}</span>`).join("")}</div>` : ""}
             </div>
           </div>
         `;
@@ -4648,7 +5136,7 @@
       openConfirmPopup({
         icon: "🗑️",
         title: `Delete ${count} Customer${count > 1 ? "s" : ""}?`,
-        message: `Selected ${count} customer record${count > 1 ? "s" : ""} will be permanently deleted.`,
+        message: `Selected ${count} customer record${count > 1 ? "s" : ""} will be permanently deleted & report will auto-update.`,
         okText: `Delete (${count})`,
         danger: true,
         onConfirm: async () => {
@@ -4656,7 +5144,7 @@
           exitSelectMode();
           await persistCustomers();
           renderList();
-          showToast(`${count} Deleted ✓`);
+          showToast(`${count} Deleted & Report Synced ✓`);
         }
       });
     });
@@ -4673,14 +5161,25 @@
       if (!c) return;
       editingId = c.id;
       editingCallDate = getRecordCallDate(c);
+      currentEntryType = getRecordType(c);
       currentCallStatus = getRecordStatus(c);
       currentGetLead = !!c.getLead;
+      currentVisited = !!c.visited;
+      currentIsSale = !!c.isSale;
+      currentReviewDone = !!c.reviewDone;
+      currentAccessories = getRecordAccessories(c);
+      // Mark existing values as locked against accidental AI overwrite during edit
+      manualOverrides = {
+        entryType: true, status: true, getLead: true,
+        visited: true, isSale: true, reviewDone: true, accessories: true
+      };
       inputs[1].value = c.mobile;
       inputs[2].value = c.name;
       inputs[3].value = c.purpose;
       inputs[4].value = c.date;
       currentStep = 1;
-      updateStatusAndGetLeadUI();
+      aiDetectBar.classList.remove("visible");
+      updateStep3ControlsUI();
       switchTab("add");
       updateWizardUI(true);
     };
@@ -4699,7 +5198,7 @@
           selectedIds.delete(id);
           await persistCustomers();
           renderList();
-          showToast("Deleted ✓");
+          showToast("Deleted & Report Synced ✓");
         }
       });
     };
@@ -4767,13 +5266,18 @@
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       if (!customers.length) return showToast("No data to export");
-      const rows = [["Call Date", "Mobile Number", "Customer Name", "Call Status", "GetLead", "Remarks / Purpose", "Follow-up Date"]];
+      const rows = [["Call Date", "Type", "Mobile Number", "Customer Name", "Status", "GetLead", "Visited", "Sale", "Accessories", "Review", "Remarks / Purpose", "Follow-up Date"]];
       customers.forEach(c => rows.push([
         getRecordCallDate(c),
+        TYPE_LABELS[getRecordType(c)],
         c.mobile,
         c.name,
         STATUS_LABELS[getRecordStatus(c)],
         c.getLead ? "Yes" : "No",
+        c.visited ? "Yes" : "No",
+        c.isSale ? "Yes" : "No",
+        getRecordAccessories(c),
+        c.reviewDone ? "Yes" : "No",
         c.purpose,
         c.date
       ]));
@@ -4806,7 +5310,6 @@
                   exitSelectMode();
                   await persistAllData();
                   renderList();
-                  if (viewReport.classList.contains("active")) renderReportUI();
                   showToast("Encrypted Backup Restored ✓");
                   return true;
                 } catch {
